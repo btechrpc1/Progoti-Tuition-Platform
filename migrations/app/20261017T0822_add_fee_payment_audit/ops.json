@@ -1,0 +1,242 @@
+[
+  {
+    "id": "table.feePaymentAudit",
+    "label": "Create table \"feePaymentAudit\"",
+    "summary": "Creates table \"feePaymentAudit\"",
+    "operationClass": "additive",
+    "target": {
+      "id": "postgres",
+      "details": {
+        "schema": "public",
+        "objectType": "table",
+        "name": "feePaymentAudit"
+      }
+    },
+    "precheck": [
+      {
+        "description": "ensure table \"feePaymentAudit\" does not exist",
+        "sql": "SELECT (to_regclass($1)) IS NULL AS \"result\"",
+        "params": [
+          "\"public\".\"feePaymentAudit\""
+        ]
+      }
+    ],
+    "execute": [
+      {
+        "description": "create table \"feePaymentAudit\"",
+        "sql": "CREATE TABLE \"public\".\"feePaymentAudit\" (\n  \"action\" text NOT NULL,\n  \"actorId\" text NOT NULL,\n  \"createdAt\" timestamptz DEFAULT (now()) NOT NULL,\n  \"id\" text NOT NULL,\n  \"newStatus\" text NOT NULL,\n  \"note\" text,\n  \"paymentId\" text NOT NULL,\n  \"paymentMethod\" text,\n  \"previousStatus\" text,\n  \"reference\" text,\n  PRIMARY KEY (\"id\")\n)",
+        "params": []
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "verify table \"feePaymentAudit\" exists",
+        "sql": "SELECT (to_regclass($1)) IS NOT NULL AS \"result\"",
+        "params": [
+          "\"public\".\"feePaymentAudit\""
+        ]
+      }
+    ]
+  },
+  {
+    "id": "index.feePaymentAudit.feePaymentAudit_actorId_idx_a58f6b4b",
+    "label": "Create index \"feePaymentAudit_actorId_idx_a58f6b4b\" on \"feePaymentAudit\"",
+    "operationClass": "additive",
+    "target": {
+      "id": "postgres",
+      "details": {
+        "schema": "public",
+        "objectType": "index",
+        "name": "feePaymentAudit_actorId_idx_a58f6b4b",
+        "table": "feePaymentAudit"
+      }
+    },
+    "precheck": [
+      {
+        "description": "ensure index \"feePaymentAudit_actorId_idx_a58f6b4b\" does not exist",
+        "sql": "SELECT (to_regclass($1)) IS NULL AS \"result\"",
+        "params": [
+          "\"public\".\"feePaymentAudit_actorId_idx_a58f6b4b\""
+        ]
+      }
+    ],
+    "execute": [
+      {
+        "description": "create index \"feePaymentAudit_actorId_idx_a58f6b4b\"",
+        "sql": "CREATE INDEX \"feePaymentAudit_actorId_idx_a58f6b4b\" ON \"public\".\"feePaymentAudit\" (\"actorId\")",
+        "params": []
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "verify index \"feePaymentAudit_actorId_idx_a58f6b4b\" exists",
+        "sql": "SELECT (to_regclass($1)) IS NOT NULL AS \"result\"",
+        "params": [
+          "\"public\".\"feePaymentAudit_actorId_idx_a58f6b4b\""
+        ]
+      }
+    ]
+  },
+  {
+    "id": "index.feePaymentAudit.feePaymentAudit_createdAt_idx_9575dbd7",
+    "label": "Create index \"feePaymentAudit_createdAt_idx_9575dbd7\" on \"feePaymentAudit\"",
+    "operationClass": "additive",
+    "target": {
+      "id": "postgres",
+      "details": {
+        "schema": "public",
+        "objectType": "index",
+        "name": "feePaymentAudit_createdAt_idx_9575dbd7",
+        "table": "feePaymentAudit"
+      }
+    },
+    "precheck": [
+      {
+        "description": "ensure index \"feePaymentAudit_createdAt_idx_9575dbd7\" does not exist",
+        "sql": "SELECT (to_regclass($1)) IS NULL AS \"result\"",
+        "params": [
+          "\"public\".\"feePaymentAudit_createdAt_idx_9575dbd7\""
+        ]
+      }
+    ],
+    "execute": [
+      {
+        "description": "create index \"feePaymentAudit_createdAt_idx_9575dbd7\"",
+        "sql": "CREATE INDEX \"feePaymentAudit_createdAt_idx_9575dbd7\" ON \"public\".\"feePaymentAudit\" (\"createdAt\")",
+        "params": []
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "verify index \"feePaymentAudit_createdAt_idx_9575dbd7\" exists",
+        "sql": "SELECT (to_regclass($1)) IS NOT NULL AS \"result\"",
+        "params": [
+          "\"public\".\"feePaymentAudit_createdAt_idx_9575dbd7\""
+        ]
+      }
+    ]
+  },
+  {
+    "id": "index.feePaymentAudit.feePaymentAudit_paymentId_idx_b2fe9a10",
+    "label": "Create index \"feePaymentAudit_paymentId_idx_b2fe9a10\" on \"feePaymentAudit\"",
+    "operationClass": "additive",
+    "target": {
+      "id": "postgres",
+      "details": {
+        "schema": "public",
+        "objectType": "index",
+        "name": "feePaymentAudit_paymentId_idx_b2fe9a10",
+        "table": "feePaymentAudit"
+      }
+    },
+    "precheck": [
+      {
+        "description": "ensure index \"feePaymentAudit_paymentId_idx_b2fe9a10\" does not exist",
+        "sql": "SELECT (to_regclass($1)) IS NULL AS \"result\"",
+        "params": [
+          "\"public\".\"feePaymentAudit_paymentId_idx_b2fe9a10\""
+        ]
+      }
+    ],
+    "execute": [
+      {
+        "description": "create index \"feePaymentAudit_paymentId_idx_b2fe9a10\"",
+        "sql": "CREATE INDEX \"feePaymentAudit_paymentId_idx_b2fe9a10\" ON \"public\".\"feePaymentAudit\" (\"paymentId\")",
+        "params": []
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "verify index \"feePaymentAudit_paymentId_idx_b2fe9a10\" exists",
+        "sql": "SELECT (to_regclass($1)) IS NOT NULL AS \"result\"",
+        "params": [
+          "\"public\".\"feePaymentAudit_paymentId_idx_b2fe9a10\""
+        ]
+      }
+    ]
+  },
+  {
+    "id": "foreignKey.feePaymentAudit.feePaymentAudit_paymentId_fkey",
+    "label": "Add foreign key \"feePaymentAudit_paymentId_fkey\" on \"feePaymentAudit\"",
+    "operationClass": "additive",
+    "target": {
+      "id": "postgres",
+      "details": {
+        "schema": "public",
+        "objectType": "foreignKey",
+        "name": "feePaymentAudit_paymentId_fkey",
+        "table": "feePaymentAudit"
+      }
+    },
+    "precheck": [
+      {
+        "description": "ensure FK \"feePaymentAudit_paymentId_fkey\" does not exist",
+        "sql": "SELECT NOT EXISTS (SELECT 1 AS \"one\" FROM \"pg_constraint\" AS \"c\" INNER JOIN \"pg_namespace\" AS \"n\" ON \"n\".\"oid\" = \"c\".\"connamespace\" WHERE (\"c\".\"conname\" = $1 AND \"n\".\"nspname\" = $2 AND \"c\".\"conrelid\" = to_regclass($3))) AS \"result\"",
+        "params": [
+          "feePaymentAudit_paymentId_fkey",
+          "public",
+          "\"public\".\"feePaymentAudit\""
+        ]
+      }
+    ],
+    "execute": [
+      {
+        "description": "add FK \"feePaymentAudit_paymentId_fkey\"",
+        "sql": "ALTER TABLE \"public\".\"feePaymentAudit\"\nADD CONSTRAINT \"feePaymentAudit_paymentId_fkey\"\nFOREIGN KEY (\"paymentId\")\nREFERENCES \"public\".\"feePayment\" (\"id\")"
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "verify FK \"feePaymentAudit_paymentId_fkey\" exists",
+        "sql": "SELECT EXISTS (SELECT 1 AS \"one\" FROM \"pg_constraint\" AS \"c\" INNER JOIN \"pg_namespace\" AS \"n\" ON \"n\".\"oid\" = \"c\".\"connamespace\" WHERE (\"c\".\"conname\" = $1 AND \"n\".\"nspname\" = $2 AND \"c\".\"conrelid\" = to_regclass($3))) AS \"result\"",
+        "params": [
+          "feePaymentAudit_paymentId_fkey",
+          "public",
+          "\"public\".\"feePaymentAudit\""
+        ]
+      }
+    ]
+  },
+  {
+    "id": "foreignKey.feePaymentAudit.feePaymentAudit_actorId_fkey",
+    "label": "Add foreign key \"feePaymentAudit_actorId_fkey\" on \"feePaymentAudit\"",
+    "operationClass": "additive",
+    "target": {
+      "id": "postgres",
+      "details": {
+        "schema": "public",
+        "objectType": "foreignKey",
+        "name": "feePaymentAudit_actorId_fkey",
+        "table": "feePaymentAudit"
+      }
+    },
+    "precheck": [
+      {
+        "description": "ensure FK \"feePaymentAudit_actorId_fkey\" does not exist",
+        "sql": "SELECT NOT EXISTS (SELECT 1 AS \"one\" FROM \"pg_constraint\" AS \"c\" INNER JOIN \"pg_namespace\" AS \"n\" ON \"n\".\"oid\" = \"c\".\"connamespace\" WHERE (\"c\".\"conname\" = $1 AND \"n\".\"nspname\" = $2 AND \"c\".\"conrelid\" = to_regclass($3))) AS \"result\"",
+        "params": [
+          "feePaymentAudit_actorId_fkey",
+          "public",
+          "\"public\".\"feePaymentAudit\""
+        ]
+      }
+    ],
+    "execute": [
+      {
+        "description": "add FK \"feePaymentAudit_actorId_fkey\"",
+        "sql": "ALTER TABLE \"public\".\"feePaymentAudit\"\nADD CONSTRAINT \"feePaymentAudit_actorId_fkey\"\nFOREIGN KEY (\"actorId\")\nREFERENCES \"public\".\"user\" (\"id\")"
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "verify FK \"feePaymentAudit_actorId_fkey\" exists",
+        "sql": "SELECT EXISTS (SELECT 1 AS \"one\" FROM \"pg_constraint\" AS \"c\" INNER JOIN \"pg_namespace\" AS \"n\" ON \"n\".\"oid\" = \"c\".\"connamespace\" WHERE (\"c\".\"conname\" = $1 AND \"n\".\"nspname\" = $2 AND \"c\".\"conrelid\" = to_regclass($3))) AS \"result\"",
+        "params": [
+          "feePaymentAudit_actorId_fkey",
+          "public",
+          "\"public\".\"feePaymentAudit\""
+        ]
+      }
+    ]
+  }
+]

@@ -1,0 +1,482 @@
+[
+  {
+    "id": "table.assignment",
+    "label": "Create table \"assignment\"",
+    "summary": "Creates table \"assignment\"",
+    "operationClass": "additive",
+    "target": {
+      "id": "postgres",
+      "details": {
+        "schema": "public",
+        "objectType": "table",
+        "name": "assignment"
+      }
+    },
+    "precheck": [
+      {
+        "description": "ensure table \"assignment\" does not exist",
+        "sql": "SELECT (to_regclass($1)) IS NULL AS \"result\"",
+        "params": [
+          "\"public\".\"assignment\""
+        ]
+      }
+    ],
+    "execute": [
+      {
+        "description": "create table \"assignment\"",
+        "sql": "CREATE TABLE \"public\".\"assignment\" (\n  \"batchId\" text NOT NULL,\n  \"createdAt\" timestamptz DEFAULT (now()) NOT NULL,\n  \"description\" text,\n  \"dueAt\" timestamptz,\n  \"id\" text NOT NULL,\n  \"maxMarks\" int4 DEFAULT 100 NOT NULL,\n  \"status\" text DEFAULT 'DRAFT' NOT NULL,\n  \"title\" text NOT NULL,\n  \"updatedAt\" timestamptz DEFAULT (now()) NOT NULL,\n  PRIMARY KEY (\"id\")\n)",
+        "params": []
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "verify table \"assignment\" exists",
+        "sql": "SELECT (to_regclass($1)) IS NOT NULL AS \"result\"",
+        "params": [
+          "\"public\".\"assignment\""
+        ]
+      }
+    ]
+  },
+  {
+    "id": "table.assignmentSubmission",
+    "label": "Create table \"assignmentSubmission\"",
+    "summary": "Creates table \"assignmentSubmission\"",
+    "operationClass": "additive",
+    "target": {
+      "id": "postgres",
+      "details": {
+        "schema": "public",
+        "objectType": "table",
+        "name": "assignmentSubmission"
+      }
+    },
+    "precheck": [
+      {
+        "description": "ensure table \"assignmentSubmission\" does not exist",
+        "sql": "SELECT (to_regclass($1)) IS NULL AS \"result\"",
+        "params": [
+          "\"public\".\"assignmentSubmission\""
+        ]
+      }
+    ],
+    "execute": [
+      {
+        "description": "create table \"assignmentSubmission\"",
+        "sql": "CREATE TABLE \"public\".\"assignmentSubmission\" (\n  \"answerText\" text,\n  \"assignmentId\" text NOT NULL,\n  \"createdAt\" timestamptz DEFAULT (now()) NOT NULL,\n  \"feedback\" text,\n  \"id\" text NOT NULL,\n  \"marksAwarded\" int4,\n  \"reviewedAt\" timestamptz,\n  \"studentId\" text NOT NULL,\n  \"submittedAt\" timestamptz,\n  \"updatedAt\" timestamptz DEFAULT (now()) NOT NULL,\n  PRIMARY KEY (\"id\")\n)",
+        "params": []
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "verify table \"assignmentSubmission\" exists",
+        "sql": "SELECT (to_regclass($1)) IS NOT NULL AS \"result\"",
+        "params": [
+          "\"public\".\"assignmentSubmission\""
+        ]
+      }
+    ]
+  },
+  {
+    "id": "unique.assignmentSubmission.assignmentSubmission_assignmentId_studentId_key",
+    "label": "Add unique constraint on \"assignmentSubmission\" (assignmentId, studentId)",
+    "operationClass": "additive",
+    "target": {
+      "id": "postgres",
+      "details": {
+        "schema": "public",
+        "objectType": "unique",
+        "name": "assignmentSubmission_assignmentId_studentId_key",
+        "table": "assignmentSubmission"
+      }
+    },
+    "precheck": [
+      {
+        "description": "ensure constraint \"assignmentSubmission_assignmentId_studentId_key\" does not exist",
+        "sql": "SELECT NOT EXISTS (SELECT 1 AS \"one\" FROM \"pg_constraint\" AS \"c\" INNER JOIN \"pg_namespace\" AS \"n\" ON \"n\".\"oid\" = \"c\".\"connamespace\" WHERE (\"c\".\"conname\" = $1 AND \"n\".\"nspname\" = $2 AND \"c\".\"conrelid\" = to_regclass($3))) AS \"result\"",
+        "params": [
+          "assignmentSubmission_assignmentId_studentId_key",
+          "public",
+          "\"public\".\"assignmentSubmission\""
+        ]
+      }
+    ],
+    "execute": [
+      {
+        "description": "add unique constraint \"assignmentSubmission_assignmentId_studentId_key\"",
+        "sql": "ALTER TABLE \"public\".\"assignmentSubmission\" ADD CONSTRAINT \"assignmentSubmission_assignmentId_studentId_key\" UNIQUE (\"assignmentId\", \"studentId\")"
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "verify constraint \"assignmentSubmission_assignmentId_studentId_key\" exists",
+        "sql": "SELECT EXISTS (SELECT 1 AS \"one\" FROM \"pg_constraint\" AS \"c\" INNER JOIN \"pg_namespace\" AS \"n\" ON \"n\".\"oid\" = \"c\".\"connamespace\" WHERE (\"c\".\"conname\" = $1 AND \"n\".\"nspname\" = $2 AND \"c\".\"conrelid\" = to_regclass($3))) AS \"result\"",
+        "params": [
+          "assignmentSubmission_assignmentId_studentId_key",
+          "public",
+          "\"public\".\"assignmentSubmission\""
+        ]
+      }
+    ]
+  },
+  {
+    "id": "index.assignment.assignment_batchId_idx_84d4b0b9",
+    "label": "Create index \"assignment_batchId_idx_84d4b0b9\" on \"assignment\"",
+    "operationClass": "additive",
+    "target": {
+      "id": "postgres",
+      "details": {
+        "schema": "public",
+        "objectType": "index",
+        "name": "assignment_batchId_idx_84d4b0b9",
+        "table": "assignment"
+      }
+    },
+    "precheck": [
+      {
+        "description": "ensure index \"assignment_batchId_idx_84d4b0b9\" does not exist",
+        "sql": "SELECT (to_regclass($1)) IS NULL AS \"result\"",
+        "params": [
+          "\"public\".\"assignment_batchId_idx_84d4b0b9\""
+        ]
+      }
+    ],
+    "execute": [
+      {
+        "description": "create index \"assignment_batchId_idx_84d4b0b9\"",
+        "sql": "CREATE INDEX \"assignment_batchId_idx_84d4b0b9\" ON \"public\".\"assignment\" (\"batchId\")",
+        "params": []
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "verify index \"assignment_batchId_idx_84d4b0b9\" exists",
+        "sql": "SELECT (to_regclass($1)) IS NOT NULL AS \"result\"",
+        "params": [
+          "\"public\".\"assignment_batchId_idx_84d4b0b9\""
+        ]
+      }
+    ]
+  },
+  {
+    "id": "index.assignment.assignment_batchId_status_idx_a1ac997b",
+    "label": "Create index \"assignment_batchId_status_idx_a1ac997b\" on \"assignment\"",
+    "operationClass": "additive",
+    "target": {
+      "id": "postgres",
+      "details": {
+        "schema": "public",
+        "objectType": "index",
+        "name": "assignment_batchId_status_idx_a1ac997b",
+        "table": "assignment"
+      }
+    },
+    "precheck": [
+      {
+        "description": "ensure index \"assignment_batchId_status_idx_a1ac997b\" does not exist",
+        "sql": "SELECT (to_regclass($1)) IS NULL AS \"result\"",
+        "params": [
+          "\"public\".\"assignment_batchId_status_idx_a1ac997b\""
+        ]
+      }
+    ],
+    "execute": [
+      {
+        "description": "create index \"assignment_batchId_status_idx_a1ac997b\"",
+        "sql": "CREATE INDEX \"assignment_batchId_status_idx_a1ac997b\" ON \"public\".\"assignment\" (\"batchId\", \"status\")",
+        "params": []
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "verify index \"assignment_batchId_status_idx_a1ac997b\" exists",
+        "sql": "SELECT (to_regclass($1)) IS NOT NULL AS \"result\"",
+        "params": [
+          "\"public\".\"assignment_batchId_status_idx_a1ac997b\""
+        ]
+      }
+    ]
+  },
+  {
+    "id": "index.assignment.assignment_dueAt_idx_08d8815e",
+    "label": "Create index \"assignment_dueAt_idx_08d8815e\" on \"assignment\"",
+    "operationClass": "additive",
+    "target": {
+      "id": "postgres",
+      "details": {
+        "schema": "public",
+        "objectType": "index",
+        "name": "assignment_dueAt_idx_08d8815e",
+        "table": "assignment"
+      }
+    },
+    "precheck": [
+      {
+        "description": "ensure index \"assignment_dueAt_idx_08d8815e\" does not exist",
+        "sql": "SELECT (to_regclass($1)) IS NULL AS \"result\"",
+        "params": [
+          "\"public\".\"assignment_dueAt_idx_08d8815e\""
+        ]
+      }
+    ],
+    "execute": [
+      {
+        "description": "create index \"assignment_dueAt_idx_08d8815e\"",
+        "sql": "CREATE INDEX \"assignment_dueAt_idx_08d8815e\" ON \"public\".\"assignment\" (\"dueAt\")",
+        "params": []
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "verify index \"assignment_dueAt_idx_08d8815e\" exists",
+        "sql": "SELECT (to_regclass($1)) IS NOT NULL AS \"result\"",
+        "params": [
+          "\"public\".\"assignment_dueAt_idx_08d8815e\""
+        ]
+      }
+    ]
+  },
+  {
+    "id": "index.assignmentSubmission.assignmentSubmission_assignmentId_idx_8cfb4ac4",
+    "label": "Create index \"assignmentSubmission_assignmentId_idx_8cfb4ac4\" on \"assignmentSubmission\"",
+    "operationClass": "additive",
+    "target": {
+      "id": "postgres",
+      "details": {
+        "schema": "public",
+        "objectType": "index",
+        "name": "assignmentSubmission_assignmentId_idx_8cfb4ac4",
+        "table": "assignmentSubmission"
+      }
+    },
+    "precheck": [
+      {
+        "description": "ensure index \"assignmentSubmission_assignmentId_idx_8cfb4ac4\" does not exist",
+        "sql": "SELECT (to_regclass($1)) IS NULL AS \"result\"",
+        "params": [
+          "\"public\".\"assignmentSubmission_assignmentId_idx_8cfb4ac4\""
+        ]
+      }
+    ],
+    "execute": [
+      {
+        "description": "create index \"assignmentSubmission_assignmentId_idx_8cfb4ac4\"",
+        "sql": "CREATE INDEX \"assignmentSubmission_assignmentId_idx_8cfb4ac4\" ON \"public\".\"assignmentSubmission\" (\"assignmentId\")",
+        "params": []
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "verify index \"assignmentSubmission_assignmentId_idx_8cfb4ac4\" exists",
+        "sql": "SELECT (to_regclass($1)) IS NOT NULL AS \"result\"",
+        "params": [
+          "\"public\".\"assignmentSubmission_assignmentId_idx_8cfb4ac4\""
+        ]
+      }
+    ]
+  },
+  {
+    "id": "index.assignmentSubmission.assignmentSubmission_studentId_idx_bf255322",
+    "label": "Create index \"assignmentSubmission_studentId_idx_bf255322\" on \"assignmentSubmission\"",
+    "operationClass": "additive",
+    "target": {
+      "id": "postgres",
+      "details": {
+        "schema": "public",
+        "objectType": "index",
+        "name": "assignmentSubmission_studentId_idx_bf255322",
+        "table": "assignmentSubmission"
+      }
+    },
+    "precheck": [
+      {
+        "description": "ensure index \"assignmentSubmission_studentId_idx_bf255322\" does not exist",
+        "sql": "SELECT (to_regclass($1)) IS NULL AS \"result\"",
+        "params": [
+          "\"public\".\"assignmentSubmission_studentId_idx_bf255322\""
+        ]
+      }
+    ],
+    "execute": [
+      {
+        "description": "create index \"assignmentSubmission_studentId_idx_bf255322\"",
+        "sql": "CREATE INDEX \"assignmentSubmission_studentId_idx_bf255322\" ON \"public\".\"assignmentSubmission\" (\"studentId\")",
+        "params": []
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "verify index \"assignmentSubmission_studentId_idx_bf255322\" exists",
+        "sql": "SELECT (to_regclass($1)) IS NOT NULL AS \"result\"",
+        "params": [
+          "\"public\".\"assignmentSubmission_studentId_idx_bf255322\""
+        ]
+      }
+    ]
+  },
+  {
+    "id": "index.assignmentSubmission.assignmentSubmission_studentId_submittedAt_idx_39a4bfc4",
+    "label": "Create index \"assignmentSubmission_studentId_submittedAt_idx_39a4bfc4\" on \"assignmentSubmission\"",
+    "operationClass": "additive",
+    "target": {
+      "id": "postgres",
+      "details": {
+        "schema": "public",
+        "objectType": "index",
+        "name": "assignmentSubmission_studentId_submittedAt_idx_39a4bfc4",
+        "table": "assignmentSubmission"
+      }
+    },
+    "precheck": [
+      {
+        "description": "ensure index \"assignmentSubmission_studentId_submittedAt_idx_39a4bfc4\" does not exist",
+        "sql": "SELECT (to_regclass($1)) IS NULL AS \"result\"",
+        "params": [
+          "\"public\".\"assignmentSubmission_studentId_submittedAt_idx_39a4bfc4\""
+        ]
+      }
+    ],
+    "execute": [
+      {
+        "description": "create index \"assignmentSubmission_studentId_submittedAt_idx_39a4bfc4\"",
+        "sql": "CREATE INDEX \"assignmentSubmission_studentId_submittedAt_idx_39a4bfc4\" ON \"public\".\"assignmentSubmission\" (\"studentId\", \"submittedAt\")",
+        "params": []
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "verify index \"assignmentSubmission_studentId_submittedAt_idx_39a4bfc4\" exists",
+        "sql": "SELECT (to_regclass($1)) IS NOT NULL AS \"result\"",
+        "params": [
+          "\"public\".\"assignmentSubmission_studentId_submittedAt_idx_39a4bfc4\""
+        ]
+      }
+    ]
+  },
+  {
+    "id": "foreignKey.assignment.assignment_batchId_fkey",
+    "label": "Add foreign key \"assignment_batchId_fkey\" on \"assignment\"",
+    "operationClass": "additive",
+    "target": {
+      "id": "postgres",
+      "details": {
+        "schema": "public",
+        "objectType": "foreignKey",
+        "name": "assignment_batchId_fkey",
+        "table": "assignment"
+      }
+    },
+    "precheck": [
+      {
+        "description": "ensure FK \"assignment_batchId_fkey\" does not exist",
+        "sql": "SELECT NOT EXISTS (SELECT 1 AS \"one\" FROM \"pg_constraint\" AS \"c\" INNER JOIN \"pg_namespace\" AS \"n\" ON \"n\".\"oid\" = \"c\".\"connamespace\" WHERE (\"c\".\"conname\" = $1 AND \"n\".\"nspname\" = $2 AND \"c\".\"conrelid\" = to_regclass($3))) AS \"result\"",
+        "params": [
+          "assignment_batchId_fkey",
+          "public",
+          "\"public\".\"assignment\""
+        ]
+      }
+    ],
+    "execute": [
+      {
+        "description": "add FK \"assignment_batchId_fkey\"",
+        "sql": "ALTER TABLE \"public\".\"assignment\"\nADD CONSTRAINT \"assignment_batchId_fkey\"\nFOREIGN KEY (\"batchId\")\nREFERENCES \"public\".\"batch\" (\"id\")"
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "verify FK \"assignment_batchId_fkey\" exists",
+        "sql": "SELECT EXISTS (SELECT 1 AS \"one\" FROM \"pg_constraint\" AS \"c\" INNER JOIN \"pg_namespace\" AS \"n\" ON \"n\".\"oid\" = \"c\".\"connamespace\" WHERE (\"c\".\"conname\" = $1 AND \"n\".\"nspname\" = $2 AND \"c\".\"conrelid\" = to_regclass($3))) AS \"result\"",
+        "params": [
+          "assignment_batchId_fkey",
+          "public",
+          "\"public\".\"assignment\""
+        ]
+      }
+    ]
+  },
+  {
+    "id": "foreignKey.assignmentSubmission.assignmentSubmission_assignmentId_fkey",
+    "label": "Add foreign key \"assignmentSubmission_assignmentId_fkey\" on \"assignmentSubmission\"",
+    "operationClass": "additive",
+    "target": {
+      "id": "postgres",
+      "details": {
+        "schema": "public",
+        "objectType": "foreignKey",
+        "name": "assignmentSubmission_assignmentId_fkey",
+        "table": "assignmentSubmission"
+      }
+    },
+    "precheck": [
+      {
+        "description": "ensure FK \"assignmentSubmission_assignmentId_fkey\" does not exist",
+        "sql": "SELECT NOT EXISTS (SELECT 1 AS \"one\" FROM \"pg_constraint\" AS \"c\" INNER JOIN \"pg_namespace\" AS \"n\" ON \"n\".\"oid\" = \"c\".\"connamespace\" WHERE (\"c\".\"conname\" = $1 AND \"n\".\"nspname\" = $2 AND \"c\".\"conrelid\" = to_regclass($3))) AS \"result\"",
+        "params": [
+          "assignmentSubmission_assignmentId_fkey",
+          "public",
+          "\"public\".\"assignmentSubmission\""
+        ]
+      }
+    ],
+    "execute": [
+      {
+        "description": "add FK \"assignmentSubmission_assignmentId_fkey\"",
+        "sql": "ALTER TABLE \"public\".\"assignmentSubmission\"\nADD CONSTRAINT \"assignmentSubmission_assignmentId_fkey\"\nFOREIGN KEY (\"assignmentId\")\nREFERENCES \"public\".\"assignment\" (\"id\")"
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "verify FK \"assignmentSubmission_assignmentId_fkey\" exists",
+        "sql": "SELECT EXISTS (SELECT 1 AS \"one\" FROM \"pg_constraint\" AS \"c\" INNER JOIN \"pg_namespace\" AS \"n\" ON \"n\".\"oid\" = \"c\".\"connamespace\" WHERE (\"c\".\"conname\" = $1 AND \"n\".\"nspname\" = $2 AND \"c\".\"conrelid\" = to_regclass($3))) AS \"result\"",
+        "params": [
+          "assignmentSubmission_assignmentId_fkey",
+          "public",
+          "\"public\".\"assignmentSubmission\""
+        ]
+      }
+    ]
+  },
+  {
+    "id": "foreignKey.assignmentSubmission.assignmentSubmission_studentId_fkey",
+    "label": "Add foreign key \"assignmentSubmission_studentId_fkey\" on \"assignmentSubmission\"",
+    "operationClass": "additive",
+    "target": {
+      "id": "postgres",
+      "details": {
+        "schema": "public",
+        "objectType": "foreignKey",
+        "name": "assignmentSubmission_studentId_fkey",
+        "table": "assignmentSubmission"
+      }
+    },
+    "precheck": [
+      {
+        "description": "ensure FK \"assignmentSubmission_studentId_fkey\" does not exist",
+        "sql": "SELECT NOT EXISTS (SELECT 1 AS \"one\" FROM \"pg_constraint\" AS \"c\" INNER JOIN \"pg_namespace\" AS \"n\" ON \"n\".\"oid\" = \"c\".\"connamespace\" WHERE (\"c\".\"conname\" = $1 AND \"n\".\"nspname\" = $2 AND \"c\".\"conrelid\" = to_regclass($3))) AS \"result\"",
+        "params": [
+          "assignmentSubmission_studentId_fkey",
+          "public",
+          "\"public\".\"assignmentSubmission\""
+        ]
+      }
+    ],
+    "execute": [
+      {
+        "description": "add FK \"assignmentSubmission_studentId_fkey\"",
+        "sql": "ALTER TABLE \"public\".\"assignmentSubmission\"\nADD CONSTRAINT \"assignmentSubmission_studentId_fkey\"\nFOREIGN KEY (\"studentId\")\nREFERENCES \"public\".\"user\" (\"id\")"
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "verify FK \"assignmentSubmission_studentId_fkey\" exists",
+        "sql": "SELECT EXISTS (SELECT 1 AS \"one\" FROM \"pg_constraint\" AS \"c\" INNER JOIN \"pg_namespace\" AS \"n\" ON \"n\".\"oid\" = \"c\".\"connamespace\" WHERE (\"c\".\"conname\" = $1 AND \"n\".\"nspname\" = $2 AND \"c\".\"conrelid\" = to_regclass($3))) AS \"result\"",
+        "params": [
+          "assignmentSubmission_studentId_fkey",
+          "public",
+          "\"public\".\"assignmentSubmission\""
+        ]
+      }
+    ]
+  }
+]

@@ -22,5 +22,55 @@
 body {
   background: var(--background);
   color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  font-family: var(--font-geist-sans), sans-serif;
+}
+
+
+/* Progoti role-based design foundation */
+.progoti-dashboard {
+  --role-primary: #087b55;
+  --role-primary-soft: #e4f5ed;
+  --role-accent: #d6a441;
+  --role-border: #d8e8df;
+}
+
+.progoti-dashboard--tutor {
+  --role-primary: #087b55;
+  --role-primary-soft: #e4f5ed;
+  --role-accent: #d6a441;
+  --role-border: #d8e8df;
+}
+
+.progoti-dashboard--student {
+  --role-primary: #315ebd;
+  --role-primary-soft: #eaf1ff;
+  --role-accent: #7656d6;
+  --role-border: #dce5f7;
+}
+
+.progoti-dashboard--parent {
+  --role-primary: #b66a35;
+  --role-primary-soft: #fff1e5;
+  --role-accent: #267c78;
+  --role-border: #f0dfd1;
+}
+
+
+/* Role-aware dashboard navigation */
+.progoti-dashboard .progoti-nav-active {
+  background: var(--role-primary-soft);
+  color: var(--role-primary);
+}
+
+.progoti-dashboard .progoti-role-text {
+  color: var(--role-primary);
+}
+
+.progoti-dashboard .progoti-role-avatar {
+  background: var(--role-primary);
+}
+
+.progoti-dashboard .progoti-nav-active:focus-visible {
+  outline: 2px solid var(--role-primary);
+  outline-offset: 2px;
 }

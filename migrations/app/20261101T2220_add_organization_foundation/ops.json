@@ -1,0 +1,842 @@
+[
+  {
+    "id": "table.organization",
+    "label": "Create table \"organization\"",
+    "summary": "Creates table \"organization\"",
+    "operationClass": "additive",
+    "target": {
+      "id": "postgres",
+      "details": {
+        "schema": "public",
+        "objectType": "table",
+        "name": "organization"
+      }
+    },
+    "precheck": [
+      {
+        "description": "ensure table \"organization\" does not exist",
+        "sql": "SELECT (to_regclass($1)) IS NULL AS \"result\"",
+        "params": [
+          "\"public\".\"organization\""
+        ]
+      }
+    ],
+    "execute": [
+      {
+        "description": "create table \"organization\"",
+        "sql": "CREATE TABLE \"public\".\"organization\" (\n  \"address\" text,\n  \"city\" text,\n  \"createdAt\" timestamptz DEFAULT (now()) NOT NULL,\n  \"createdById\" text NOT NULL,\n  \"description\" text,\n  \"district\" text,\n  \"email\" text,\n  \"id\" text NOT NULL,\n  \"name\" text NOT NULL,\n  \"phone\" text,\n  \"postalCode\" text,\n  \"slug\" text NOT NULL,\n  \"state\" text,\n  \"status\" text DEFAULT 'DRAFT' NOT NULL,\n  \"type\" text NOT NULL,\n  \"updatedAt\" timestamptz DEFAULT (now()) NOT NULL,\n  \"verificationStatus\" text DEFAULT 'PENDING' NOT NULL,\n  \"website\" text,\n  PRIMARY KEY (\"id\"),\n  CONSTRAINT \"organization_status_check_7c32a1fc\" CHECK (\"status\" IN ('DRAFT', 'ACTIVE', 'SUSPENDED', 'ARCHIVED')),\n  CONSTRAINT \"organization_type_check_f77eea66\" CHECK (\"type\" IN ('COACHING_INSTITUTE', 'SCHOOL', 'COLLEGE')),\n  CONSTRAINT \"organization_verificationStatus_check_c2f2b79a\" CHECK (\"verificationStatus\" IN ('PENDING', 'VERIFIED', 'REJECTED'))\n)",
+        "params": []
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "verify table \"organization\" exists",
+        "sql": "SELECT (to_regclass($1)) IS NOT NULL AS \"result\"",
+        "params": [
+          "\"public\".\"organization\""
+        ]
+      }
+    ]
+  },
+  {
+    "id": "table.organizationBranch",
+    "label": "Create table \"organizationBranch\"",
+    "summary": "Creates table \"organizationBranch\"",
+    "operationClass": "additive",
+    "target": {
+      "id": "postgres",
+      "details": {
+        "schema": "public",
+        "objectType": "table",
+        "name": "organizationBranch"
+      }
+    },
+    "precheck": [
+      {
+        "description": "ensure table \"organizationBranch\" does not exist",
+        "sql": "SELECT (to_regclass($1)) IS NULL AS \"result\"",
+        "params": [
+          "\"public\".\"organizationBranch\""
+        ]
+      }
+    ],
+    "execute": [
+      {
+        "description": "create table \"organizationBranch\"",
+        "sql": "CREATE TABLE \"public\".\"organizationBranch\" (\n  \"address\" text,\n  \"city\" text,\n  \"createdAt\" timestamptz DEFAULT (now()) NOT NULL,\n  \"district\" text,\n  \"email\" text,\n  \"id\" text NOT NULL,\n  \"isActive\" bool DEFAULT true NOT NULL,\n  \"isHeadquarters\" bool DEFAULT false NOT NULL,\n  \"name\" text NOT NULL,\n  \"organizationId\" text NOT NULL,\n  \"phone\" text,\n  \"postalCode\" text,\n  \"state\" text,\n  \"updatedAt\" timestamptz DEFAULT (now()) NOT NULL,\n  PRIMARY KEY (\"id\")\n)",
+        "params": []
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "verify table \"organizationBranch\" exists",
+        "sql": "SELECT (to_regclass($1)) IS NOT NULL AS \"result\"",
+        "params": [
+          "\"public\".\"organizationBranch\""
+        ]
+      }
+    ]
+  },
+  {
+    "id": "table.organizationMember",
+    "label": "Create table \"organizationMember\"",
+    "summary": "Creates table \"organizationMember\"",
+    "operationClass": "additive",
+    "target": {
+      "id": "postgres",
+      "details": {
+        "schema": "public",
+        "objectType": "table",
+        "name": "organizationMember"
+      }
+    },
+    "precheck": [
+      {
+        "description": "ensure table \"organizationMember\" does not exist",
+        "sql": "SELECT (to_regclass($1)) IS NULL AS \"result\"",
+        "params": [
+          "\"public\".\"organizationMember\""
+        ]
+      }
+    ],
+    "execute": [
+      {
+        "description": "create table \"organizationMember\"",
+        "sql": "CREATE TABLE \"public\".\"organizationMember\" (\n  \"createdAt\" timestamptz DEFAULT (now()) NOT NULL,\n  \"id\" text NOT NULL,\n  \"joinedAt\" timestamptz,\n  \"organizationId\" text NOT NULL,\n  \"role\" text NOT NULL,\n  \"status\" text DEFAULT 'INVITED' NOT NULL,\n  \"updatedAt\" timestamptz DEFAULT (now()) NOT NULL,\n  \"userId\" text NOT NULL,\n  PRIMARY KEY (\"id\"),\n  CONSTRAINT \"organizationMember_role_check_3af0e148\" CHECK (\"role\" IN ('OWNER', 'ADMIN', 'MANAGER', 'TEACHER', 'STAFF')),\n  CONSTRAINT \"organizationMember_status_check_23076947\" CHECK (\"status\" IN ('INVITED', 'ACTIVE', 'SUSPENDED', 'LEFT'))\n)",
+        "params": []
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "verify table \"organizationMember\" exists",
+        "sql": "SELECT (to_regclass($1)) IS NOT NULL AS \"result\"",
+        "params": [
+          "\"public\".\"organizationMember\""
+        ]
+      }
+    ]
+  },
+  {
+    "id": "unique.organization.organization_slug_key",
+    "label": "Add unique constraint on \"organization\" (slug)",
+    "operationClass": "additive",
+    "target": {
+      "id": "postgres",
+      "details": {
+        "schema": "public",
+        "objectType": "unique",
+        "name": "organization_slug_key",
+        "table": "organization"
+      }
+    },
+    "precheck": [
+      {
+        "description": "ensure constraint \"organization_slug_key\" does not exist",
+        "sql": "SELECT NOT EXISTS (SELECT 1 AS \"one\" FROM \"pg_constraint\" AS \"c\" INNER JOIN \"pg_namespace\" AS \"n\" ON \"n\".\"oid\" = \"c\".\"connamespace\" WHERE (\"c\".\"conname\" = $1 AND \"n\".\"nspname\" = $2 AND \"c\".\"conrelid\" = to_regclass($3))) AS \"result\"",
+        "params": [
+          "organization_slug_key",
+          "public",
+          "\"public\".\"organization\""
+        ]
+      }
+    ],
+    "execute": [
+      {
+        "description": "add unique constraint \"organization_slug_key\"",
+        "sql": "ALTER TABLE \"public\".\"organization\" ADD CONSTRAINT \"organization_slug_key\" UNIQUE (\"slug\")"
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "verify constraint \"organization_slug_key\" exists",
+        "sql": "SELECT EXISTS (SELECT 1 AS \"one\" FROM \"pg_constraint\" AS \"c\" INNER JOIN \"pg_namespace\" AS \"n\" ON \"n\".\"oid\" = \"c\".\"connamespace\" WHERE (\"c\".\"conname\" = $1 AND \"n\".\"nspname\" = $2 AND \"c\".\"conrelid\" = to_regclass($3))) AS \"result\"",
+        "params": [
+          "organization_slug_key",
+          "public",
+          "\"public\".\"organization\""
+        ]
+      }
+    ]
+  },
+  {
+    "id": "unique.organizationBranch.organizationBranch_organizationId_name_key",
+    "label": "Add unique constraint on \"organizationBranch\" (organizationId, name)",
+    "operationClass": "additive",
+    "target": {
+      "id": "postgres",
+      "details": {
+        "schema": "public",
+        "objectType": "unique",
+        "name": "organizationBranch_organizationId_name_key",
+        "table": "organizationBranch"
+      }
+    },
+    "precheck": [
+      {
+        "description": "ensure constraint \"organizationBranch_organizationId_name_key\" does not exist",
+        "sql": "SELECT NOT EXISTS (SELECT 1 AS \"one\" FROM \"pg_constraint\" AS \"c\" INNER JOIN \"pg_namespace\" AS \"n\" ON \"n\".\"oid\" = \"c\".\"connamespace\" WHERE (\"c\".\"conname\" = $1 AND \"n\".\"nspname\" = $2 AND \"c\".\"conrelid\" = to_regclass($3))) AS \"result\"",
+        "params": [
+          "organizationBranch_organizationId_name_key",
+          "public",
+          "\"public\".\"organizationBranch\""
+        ]
+      }
+    ],
+    "execute": [
+      {
+        "description": "add unique constraint \"organizationBranch_organizationId_name_key\"",
+        "sql": "ALTER TABLE \"public\".\"organizationBranch\" ADD CONSTRAINT \"organizationBranch_organizationId_name_key\" UNIQUE (\"organizationId\", \"name\")"
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "verify constraint \"organizationBranch_organizationId_name_key\" exists",
+        "sql": "SELECT EXISTS (SELECT 1 AS \"one\" FROM \"pg_constraint\" AS \"c\" INNER JOIN \"pg_namespace\" AS \"n\" ON \"n\".\"oid\" = \"c\".\"connamespace\" WHERE (\"c\".\"conname\" = $1 AND \"n\".\"nspname\" = $2 AND \"c\".\"conrelid\" = to_regclass($3))) AS \"result\"",
+        "params": [
+          "organizationBranch_organizationId_name_key",
+          "public",
+          "\"public\".\"organizationBranch\""
+        ]
+      }
+    ]
+  },
+  {
+    "id": "unique.organizationMember.organizationMember_organizationId_userId_key",
+    "label": "Add unique constraint on \"organizationMember\" (organizationId, userId)",
+    "operationClass": "additive",
+    "target": {
+      "id": "postgres",
+      "details": {
+        "schema": "public",
+        "objectType": "unique",
+        "name": "organizationMember_organizationId_userId_key",
+        "table": "organizationMember"
+      }
+    },
+    "precheck": [
+      {
+        "description": "ensure constraint \"organizationMember_organizationId_userId_key\" does not exist",
+        "sql": "SELECT NOT EXISTS (SELECT 1 AS \"one\" FROM \"pg_constraint\" AS \"c\" INNER JOIN \"pg_namespace\" AS \"n\" ON \"n\".\"oid\" = \"c\".\"connamespace\" WHERE (\"c\".\"conname\" = $1 AND \"n\".\"nspname\" = $2 AND \"c\".\"conrelid\" = to_regclass($3))) AS \"result\"",
+        "params": [
+          "organizationMember_organizationId_userId_key",
+          "public",
+          "\"public\".\"organizationMember\""
+        ]
+      }
+    ],
+    "execute": [
+      {
+        "description": "add unique constraint \"organizationMember_organizationId_userId_key\"",
+        "sql": "ALTER TABLE \"public\".\"organizationMember\" ADD CONSTRAINT \"organizationMember_organizationId_userId_key\" UNIQUE (\"organizationId\", \"userId\")"
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "verify constraint \"organizationMember_organizationId_userId_key\" exists",
+        "sql": "SELECT EXISTS (SELECT 1 AS \"one\" FROM \"pg_constraint\" AS \"c\" INNER JOIN \"pg_namespace\" AS \"n\" ON \"n\".\"oid\" = \"c\".\"connamespace\" WHERE (\"c\".\"conname\" = $1 AND \"n\".\"nspname\" = $2 AND \"c\".\"conrelid\" = to_regclass($3))) AS \"result\"",
+        "params": [
+          "organizationMember_organizationId_userId_key",
+          "public",
+          "\"public\".\"organizationMember\""
+        ]
+      }
+    ]
+  },
+  {
+    "id": "index.organization.organization_createdById_idx_8bf640ed",
+    "label": "Create index \"organization_createdById_idx_8bf640ed\" on \"organization\"",
+    "operationClass": "additive",
+    "target": {
+      "id": "postgres",
+      "details": {
+        "schema": "public",
+        "objectType": "index",
+        "name": "organization_createdById_idx_8bf640ed",
+        "table": "organization"
+      }
+    },
+    "precheck": [
+      {
+        "description": "ensure index \"organization_createdById_idx_8bf640ed\" does not exist",
+        "sql": "SELECT (to_regclass($1)) IS NULL AS \"result\"",
+        "params": [
+          "\"public\".\"organization_createdById_idx_8bf640ed\""
+        ]
+      }
+    ],
+    "execute": [
+      {
+        "description": "create index \"organization_createdById_idx_8bf640ed\"",
+        "sql": "CREATE INDEX \"organization_createdById_idx_8bf640ed\" ON \"public\".\"organization\" (\"createdById\")",
+        "params": []
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "verify index \"organization_createdById_idx_8bf640ed\" exists",
+        "sql": "SELECT (to_regclass($1)) IS NOT NULL AS \"result\"",
+        "params": [
+          "\"public\".\"organization_createdById_idx_8bf640ed\""
+        ]
+      }
+    ]
+  },
+  {
+    "id": "index.organization.organization_district_city_idx_0c0aa65c",
+    "label": "Create index \"organization_district_city_idx_0c0aa65c\" on \"organization\"",
+    "operationClass": "additive",
+    "target": {
+      "id": "postgres",
+      "details": {
+        "schema": "public",
+        "objectType": "index",
+        "name": "organization_district_city_idx_0c0aa65c",
+        "table": "organization"
+      }
+    },
+    "precheck": [
+      {
+        "description": "ensure index \"organization_district_city_idx_0c0aa65c\" does not exist",
+        "sql": "SELECT (to_regclass($1)) IS NULL AS \"result\"",
+        "params": [
+          "\"public\".\"organization_district_city_idx_0c0aa65c\""
+        ]
+      }
+    ],
+    "execute": [
+      {
+        "description": "create index \"organization_district_city_idx_0c0aa65c\"",
+        "sql": "CREATE INDEX \"organization_district_city_idx_0c0aa65c\" ON \"public\".\"organization\" (\"district\", \"city\")",
+        "params": []
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "verify index \"organization_district_city_idx_0c0aa65c\" exists",
+        "sql": "SELECT (to_regclass($1)) IS NOT NULL AS \"result\"",
+        "params": [
+          "\"public\".\"organization_district_city_idx_0c0aa65c\""
+        ]
+      }
+    ]
+  },
+  {
+    "id": "index.organization.organization_type_status_idx_f045f361",
+    "label": "Create index \"organization_type_status_idx_f045f361\" on \"organization\"",
+    "operationClass": "additive",
+    "target": {
+      "id": "postgres",
+      "details": {
+        "schema": "public",
+        "objectType": "index",
+        "name": "organization_type_status_idx_f045f361",
+        "table": "organization"
+      }
+    },
+    "precheck": [
+      {
+        "description": "ensure index \"organization_type_status_idx_f045f361\" does not exist",
+        "sql": "SELECT (to_regclass($1)) IS NULL AS \"result\"",
+        "params": [
+          "\"public\".\"organization_type_status_idx_f045f361\""
+        ]
+      }
+    ],
+    "execute": [
+      {
+        "description": "create index \"organization_type_status_idx_f045f361\"",
+        "sql": "CREATE INDEX \"organization_type_status_idx_f045f361\" ON \"public\".\"organization\" (\"type\", \"status\")",
+        "params": []
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "verify index \"organization_type_status_idx_f045f361\" exists",
+        "sql": "SELECT (to_regclass($1)) IS NOT NULL AS \"result\"",
+        "params": [
+          "\"public\".\"organization_type_status_idx_f045f361\""
+        ]
+      }
+    ]
+  },
+  {
+    "id": "index.organization.organization_verificationStatus_idx_d9c050e0",
+    "label": "Create index \"organization_verificationStatus_idx_d9c050e0\" on \"organization\"",
+    "operationClass": "additive",
+    "target": {
+      "id": "postgres",
+      "details": {
+        "schema": "public",
+        "objectType": "index",
+        "name": "organization_verificationStatus_idx_d9c050e0",
+        "table": "organization"
+      }
+    },
+    "precheck": [
+      {
+        "description": "ensure index \"organization_verificationStatus_idx_d9c050e0\" does not exist",
+        "sql": "SELECT (to_regclass($1)) IS NULL AS \"result\"",
+        "params": [
+          "\"public\".\"organization_verificationStatus_idx_d9c050e0\""
+        ]
+      }
+    ],
+    "execute": [
+      {
+        "description": "create index \"organization_verificationStatus_idx_d9c050e0\"",
+        "sql": "CREATE INDEX \"organization_verificationStatus_idx_d9c050e0\" ON \"public\".\"organization\" (\"verificationStatus\")",
+        "params": []
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "verify index \"organization_verificationStatus_idx_d9c050e0\" exists",
+        "sql": "SELECT (to_regclass($1)) IS NOT NULL AS \"result\"",
+        "params": [
+          "\"public\".\"organization_verificationStatus_idx_d9c050e0\""
+        ]
+      }
+    ]
+  },
+  {
+    "id": "index.organizationBranch.organizationBranch_district_city_idx_0c0aa65c",
+    "label": "Create index \"organizationBranch_district_city_idx_0c0aa65c\" on \"organizationBranch\"",
+    "operationClass": "additive",
+    "target": {
+      "id": "postgres",
+      "details": {
+        "schema": "public",
+        "objectType": "index",
+        "name": "organizationBranch_district_city_idx_0c0aa65c",
+        "table": "organizationBranch"
+      }
+    },
+    "precheck": [
+      {
+        "description": "ensure index \"organizationBranch_district_city_idx_0c0aa65c\" does not exist",
+        "sql": "SELECT (to_regclass($1)) IS NULL AS \"result\"",
+        "params": [
+          "\"public\".\"organizationBranch_district_city_idx_0c0aa65c\""
+        ]
+      }
+    ],
+    "execute": [
+      {
+        "description": "create index \"organizationBranch_district_city_idx_0c0aa65c\"",
+        "sql": "CREATE INDEX \"organizationBranch_district_city_idx_0c0aa65c\" ON \"public\".\"organizationBranch\" (\"district\", \"city\")",
+        "params": []
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "verify index \"organizationBranch_district_city_idx_0c0aa65c\" exists",
+        "sql": "SELECT (to_regclass($1)) IS NOT NULL AS \"result\"",
+        "params": [
+          "\"public\".\"organizationBranch_district_city_idx_0c0aa65c\""
+        ]
+      }
+    ]
+  },
+  {
+    "id": "index.organizationBranch.organizationBranch_organizationId_idx_2e17ef41",
+    "label": "Create index \"organizationBranch_organizationId_idx_2e17ef41\" on \"organizationBranch\"",
+    "operationClass": "additive",
+    "target": {
+      "id": "postgres",
+      "details": {
+        "schema": "public",
+        "objectType": "index",
+        "name": "organizationBranch_organizationId_idx_2e17ef41",
+        "table": "organizationBranch"
+      }
+    },
+    "precheck": [
+      {
+        "description": "ensure index \"organizationBranch_organizationId_idx_2e17ef41\" does not exist",
+        "sql": "SELECT (to_regclass($1)) IS NULL AS \"result\"",
+        "params": [
+          "\"public\".\"organizationBranch_organizationId_idx_2e17ef41\""
+        ]
+      }
+    ],
+    "execute": [
+      {
+        "description": "create index \"organizationBranch_organizationId_idx_2e17ef41\"",
+        "sql": "CREATE INDEX \"organizationBranch_organizationId_idx_2e17ef41\" ON \"public\".\"organizationBranch\" (\"organizationId\")",
+        "params": []
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "verify index \"organizationBranch_organizationId_idx_2e17ef41\" exists",
+        "sql": "SELECT (to_regclass($1)) IS NOT NULL AS \"result\"",
+        "params": [
+          "\"public\".\"organizationBranch_organizationId_idx_2e17ef41\""
+        ]
+      }
+    ]
+  },
+  {
+    "id": "index.organizationBranch.organizationBranch_organizationId_isActive_idx_c89f2a48",
+    "label": "Create index \"organizationBranch_organizationId_isActive_idx_c89f2a48\" on \"organizationBranch\"",
+    "operationClass": "additive",
+    "target": {
+      "id": "postgres",
+      "details": {
+        "schema": "public",
+        "objectType": "index",
+        "name": "organizationBranch_organizationId_isActive_idx_c89f2a48",
+        "table": "organizationBranch"
+      }
+    },
+    "precheck": [
+      {
+        "description": "ensure index \"organizationBranch_organizationId_isActive_idx_c89f2a48\" does not exist",
+        "sql": "SELECT (to_regclass($1)) IS NULL AS \"result\"",
+        "params": [
+          "\"public\".\"organizationBranch_organizationId_isActive_idx_c89f2a48\""
+        ]
+      }
+    ],
+    "execute": [
+      {
+        "description": "create index \"organizationBranch_organizationId_isActive_idx_c89f2a48\"",
+        "sql": "CREATE INDEX \"organizationBranch_organizationId_isActive_idx_c89f2a48\" ON \"public\".\"organizationBranch\" (\"organizationId\", \"isActive\")",
+        "params": []
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "verify index \"organizationBranch_organizationId_isActive_idx_c89f2a48\" exists",
+        "sql": "SELECT (to_regclass($1)) IS NOT NULL AS \"result\"",
+        "params": [
+          "\"public\".\"organizationBranch_organizationId_isActive_idx_c89f2a48\""
+        ]
+      }
+    ]
+  },
+  {
+    "id": "index.organizationMember.organizationMember_organizationId_idx_2e17ef41",
+    "label": "Create index \"organizationMember_organizationId_idx_2e17ef41\" on \"organizationMember\"",
+    "operationClass": "additive",
+    "target": {
+      "id": "postgres",
+      "details": {
+        "schema": "public",
+        "objectType": "index",
+        "name": "organizationMember_organizationId_idx_2e17ef41",
+        "table": "organizationMember"
+      }
+    },
+    "precheck": [
+      {
+        "description": "ensure index \"organizationMember_organizationId_idx_2e17ef41\" does not exist",
+        "sql": "SELECT (to_regclass($1)) IS NULL AS \"result\"",
+        "params": [
+          "\"public\".\"organizationMember_organizationId_idx_2e17ef41\""
+        ]
+      }
+    ],
+    "execute": [
+      {
+        "description": "create index \"organizationMember_organizationId_idx_2e17ef41\"",
+        "sql": "CREATE INDEX \"organizationMember_organizationId_idx_2e17ef41\" ON \"public\".\"organizationMember\" (\"organizationId\")",
+        "params": []
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "verify index \"organizationMember_organizationId_idx_2e17ef41\" exists",
+        "sql": "SELECT (to_regclass($1)) IS NOT NULL AS \"result\"",
+        "params": [
+          "\"public\".\"organizationMember_organizationId_idx_2e17ef41\""
+        ]
+      }
+    ]
+  },
+  {
+    "id": "index.organizationMember.organizationMember_organizationId_role_status_idx_19518581",
+    "label": "Create index \"organizationMember_organizationId_role_status_idx_19518581\" on \"organizationMember\"",
+    "operationClass": "additive",
+    "target": {
+      "id": "postgres",
+      "details": {
+        "schema": "public",
+        "objectType": "index",
+        "name": "organizationMember_organizationId_role_status_idx_19518581",
+        "table": "organizationMember"
+      }
+    },
+    "precheck": [
+      {
+        "description": "ensure index \"organizationMember_organizationId_role_status_idx_19518581\" does not exist",
+        "sql": "SELECT (to_regclass($1)) IS NULL AS \"result\"",
+        "params": [
+          "\"public\".\"organizationMember_organizationId_role_status_idx_19518581\""
+        ]
+      }
+    ],
+    "execute": [
+      {
+        "description": "create index \"organizationMember_organizationId_role_status_idx_19518581\"",
+        "sql": "CREATE INDEX \"organizationMember_organizationId_role_status_idx_19518581\" ON \"public\".\"organizationMember\" (\"organizationId\", \"role\", \"status\")",
+        "params": []
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "verify index \"organizationMember_organizationId_role_status_idx_19518581\" exists",
+        "sql": "SELECT (to_regclass($1)) IS NOT NULL AS \"result\"",
+        "params": [
+          "\"public\".\"organizationMember_organizationId_role_status_idx_19518581\""
+        ]
+      }
+    ]
+  },
+  {
+    "id": "index.organizationMember.organizationMember_userId_idx_a489d58a",
+    "label": "Create index \"organizationMember_userId_idx_a489d58a\" on \"organizationMember\"",
+    "operationClass": "additive",
+    "target": {
+      "id": "postgres",
+      "details": {
+        "schema": "public",
+        "objectType": "index",
+        "name": "organizationMember_userId_idx_a489d58a",
+        "table": "organizationMember"
+      }
+    },
+    "precheck": [
+      {
+        "description": "ensure index \"organizationMember_userId_idx_a489d58a\" does not exist",
+        "sql": "SELECT (to_regclass($1)) IS NULL AS \"result\"",
+        "params": [
+          "\"public\".\"organizationMember_userId_idx_a489d58a\""
+        ]
+      }
+    ],
+    "execute": [
+      {
+        "description": "create index \"organizationMember_userId_idx_a489d58a\"",
+        "sql": "CREATE INDEX \"organizationMember_userId_idx_a489d58a\" ON \"public\".\"organizationMember\" (\"userId\")",
+        "params": []
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "verify index \"organizationMember_userId_idx_a489d58a\" exists",
+        "sql": "SELECT (to_regclass($1)) IS NOT NULL AS \"result\"",
+        "params": [
+          "\"public\".\"organizationMember_userId_idx_a489d58a\""
+        ]
+      }
+    ]
+  },
+  {
+    "id": "index.organizationMember.organizationMember_userId_status_idx_e4a128ba",
+    "label": "Create index \"organizationMember_userId_status_idx_e4a128ba\" on \"organizationMember\"",
+    "operationClass": "additive",
+    "target": {
+      "id": "postgres",
+      "details": {
+        "schema": "public",
+        "objectType": "index",
+        "name": "organizationMember_userId_status_idx_e4a128ba",
+        "table": "organizationMember"
+      }
+    },
+    "precheck": [
+      {
+        "description": "ensure index \"organizationMember_userId_status_idx_e4a128ba\" does not exist",
+        "sql": "SELECT (to_regclass($1)) IS NULL AS \"result\"",
+        "params": [
+          "\"public\".\"organizationMember_userId_status_idx_e4a128ba\""
+        ]
+      }
+    ],
+    "execute": [
+      {
+        "description": "create index \"organizationMember_userId_status_idx_e4a128ba\"",
+        "sql": "CREATE INDEX \"organizationMember_userId_status_idx_e4a128ba\" ON \"public\".\"organizationMember\" (\"userId\", \"status\")",
+        "params": []
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "verify index \"organizationMember_userId_status_idx_e4a128ba\" exists",
+        "sql": "SELECT (to_regclass($1)) IS NOT NULL AS \"result\"",
+        "params": [
+          "\"public\".\"organizationMember_userId_status_idx_e4a128ba\""
+        ]
+      }
+    ]
+  },
+  {
+    "id": "foreignKey.organization.organization_createdById_fkey",
+    "label": "Add foreign key \"organization_createdById_fkey\" on \"organization\"",
+    "operationClass": "additive",
+    "target": {
+      "id": "postgres",
+      "details": {
+        "schema": "public",
+        "objectType": "foreignKey",
+        "name": "organization_createdById_fkey",
+        "table": "organization"
+      }
+    },
+    "precheck": [
+      {
+        "description": "ensure FK \"organization_createdById_fkey\" does not exist",
+        "sql": "SELECT NOT EXISTS (SELECT 1 AS \"one\" FROM \"pg_constraint\" AS \"c\" INNER JOIN \"pg_namespace\" AS \"n\" ON \"n\".\"oid\" = \"c\".\"connamespace\" WHERE (\"c\".\"conname\" = $1 AND \"n\".\"nspname\" = $2 AND \"c\".\"conrelid\" = to_regclass($3))) AS \"result\"",
+        "params": [
+          "organization_createdById_fkey",
+          "public",
+          "\"public\".\"organization\""
+        ]
+      }
+    ],
+    "execute": [
+      {
+        "description": "add FK \"organization_createdById_fkey\"",
+        "sql": "ALTER TABLE \"public\".\"organization\"\nADD CONSTRAINT \"organization_createdById_fkey\"\nFOREIGN KEY (\"createdById\")\nREFERENCES \"public\".\"user\" (\"id\")"
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "verify FK \"organization_createdById_fkey\" exists",
+        "sql": "SELECT EXISTS (SELECT 1 AS \"one\" FROM \"pg_constraint\" AS \"c\" INNER JOIN \"pg_namespace\" AS \"n\" ON \"n\".\"oid\" = \"c\".\"connamespace\" WHERE (\"c\".\"conname\" = $1 AND \"n\".\"nspname\" = $2 AND \"c\".\"conrelid\" = to_regclass($3))) AS \"result\"",
+        "params": [
+          "organization_createdById_fkey",
+          "public",
+          "\"public\".\"organization\""
+        ]
+      }
+    ]
+  },
+  {
+    "id": "foreignKey.organizationBranch.organizationBranch_organizationId_fkey",
+    "label": "Add foreign key \"organizationBranch_organizationId_fkey\" on \"organizationBranch\"",
+    "operationClass": "additive",
+    "target": {
+      "id": "postgres",
+      "details": {
+        "schema": "public",
+        "objectType": "foreignKey",
+        "name": "organizationBranch_organizationId_fkey",
+        "table": "organizationBranch"
+      }
+    },
+    "precheck": [
+      {
+        "description": "ensure FK \"organizationBranch_organizationId_fkey\" does not exist",
+        "sql": "SELECT NOT EXISTS (SELECT 1 AS \"one\" FROM \"pg_constraint\" AS \"c\" INNER JOIN \"pg_namespace\" AS \"n\" ON \"n\".\"oid\" = \"c\".\"connamespace\" WHERE (\"c\".\"conname\" = $1 AND \"n\".\"nspname\" = $2 AND \"c\".\"conrelid\" = to_regclass($3))) AS \"result\"",
+        "params": [
+          "organizationBranch_organizationId_fkey",
+          "public",
+          "\"public\".\"organizationBranch\""
+        ]
+      }
+    ],
+    "execute": [
+      {
+        "description": "add FK \"organizationBranch_organizationId_fkey\"",
+        "sql": "ALTER TABLE \"public\".\"organizationBranch\"\nADD CONSTRAINT \"organizationBranch_organizationId_fkey\"\nFOREIGN KEY (\"organizationId\")\nREFERENCES \"public\".\"organization\" (\"id\")"
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "verify FK \"organizationBranch_organizationId_fkey\" exists",
+        "sql": "SELECT EXISTS (SELECT 1 AS \"one\" FROM \"pg_constraint\" AS \"c\" INNER JOIN \"pg_namespace\" AS \"n\" ON \"n\".\"oid\" = \"c\".\"connamespace\" WHERE (\"c\".\"conname\" = $1 AND \"n\".\"nspname\" = $2 AND \"c\".\"conrelid\" = to_regclass($3))) AS \"result\"",
+        "params": [
+          "organizationBranch_organizationId_fkey",
+          "public",
+          "\"public\".\"organizationBranch\""
+        ]
+      }
+    ]
+  },
+  {
+    "id": "foreignKey.organizationMember.organizationMember_organizationId_fkey",
+    "label": "Add foreign key \"organizationMember_organizationId_fkey\" on \"organizationMember\"",
+    "operationClass": "additive",
+    "target": {
+      "id": "postgres",
+      "details": {
+        "schema": "public",
+        "objectType": "foreignKey",
+        "name": "organizationMember_organizationId_fkey",
+        "table": "organizationMember"
+      }
+    },
+    "precheck": [
+      {
+        "description": "ensure FK \"organizationMember_organizationId_fkey\" does not exist",
+        "sql": "SELECT NOT EXISTS (SELECT 1 AS \"one\" FROM \"pg_constraint\" AS \"c\" INNER JOIN \"pg_namespace\" AS \"n\" ON \"n\".\"oid\" = \"c\".\"connamespace\" WHERE (\"c\".\"conname\" = $1 AND \"n\".\"nspname\" = $2 AND \"c\".\"conrelid\" = to_regclass($3))) AS \"result\"",
+        "params": [
+          "organizationMember_organizationId_fkey",
+          "public",
+          "\"public\".\"organizationMember\""
+        ]
+      }
+    ],
+    "execute": [
+      {
+        "description": "add FK \"organizationMember_organizationId_fkey\"",
+        "sql": "ALTER TABLE \"public\".\"organizationMember\"\nADD CONSTRAINT \"organizationMember_organizationId_fkey\"\nFOREIGN KEY (\"organizationId\")\nREFERENCES \"public\".\"organization\" (\"id\")"
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "verify FK \"organizationMember_organizationId_fkey\" exists",
+        "sql": "SELECT EXISTS (SELECT 1 AS \"one\" FROM \"pg_constraint\" AS \"c\" INNER JOIN \"pg_namespace\" AS \"n\" ON \"n\".\"oid\" = \"c\".\"connamespace\" WHERE (\"c\".\"conname\" = $1 AND \"n\".\"nspname\" = $2 AND \"c\".\"conrelid\" = to_regclass($3))) AS \"result\"",
+        "params": [
+          "organizationMember_organizationId_fkey",
+          "public",
+          "\"public\".\"organizationMember\""
+        ]
+      }
+    ]
+  },
+  {
+    "id": "foreignKey.organizationMember.organizationMember_userId_fkey",
+    "label": "Add foreign key \"organizationMember_userId_fkey\" on \"organizationMember\"",
+    "operationClass": "additive",
+    "target": {
+      "id": "postgres",
+      "details": {
+        "schema": "public",
+        "objectType": "foreignKey",
+        "name": "organizationMember_userId_fkey",
+        "table": "organizationMember"
+      }
+    },
+    "precheck": [
+      {
+        "description": "ensure FK \"organizationMember_userId_fkey\" does not exist",
+        "sql": "SELECT NOT EXISTS (SELECT 1 AS \"one\" FROM \"pg_constraint\" AS \"c\" INNER JOIN \"pg_namespace\" AS \"n\" ON \"n\".\"oid\" = \"c\".\"connamespace\" WHERE (\"c\".\"conname\" = $1 AND \"n\".\"nspname\" = $2 AND \"c\".\"conrelid\" = to_regclass($3))) AS \"result\"",
+        "params": [
+          "organizationMember_userId_fkey",
+          "public",
+          "\"public\".\"organizationMember\""
+        ]
+      }
+    ],
+    "execute": [
+      {
+        "description": "add FK \"organizationMember_userId_fkey\"",
+        "sql": "ALTER TABLE \"public\".\"organizationMember\"\nADD CONSTRAINT \"organizationMember_userId_fkey\"\nFOREIGN KEY (\"userId\")\nREFERENCES \"public\".\"user\" (\"id\")"
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "verify FK \"organizationMember_userId_fkey\" exists",
+        "sql": "SELECT EXISTS (SELECT 1 AS \"one\" FROM \"pg_constraint\" AS \"c\" INNER JOIN \"pg_namespace\" AS \"n\" ON \"n\".\"oid\" = \"c\".\"connamespace\" WHERE (\"c\".\"conname\" = $1 AND \"n\".\"nspname\" = $2 AND \"c\".\"conrelid\" = to_regclass($3))) AS \"result\"",
+        "params": [
+          "organizationMember_userId_fkey",
+          "public",
+          "\"public\".\"organizationMember\""
+        ]
+      }
+    ]
+  }
+]

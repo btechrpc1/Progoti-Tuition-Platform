@@ -1,0 +1,164 @@
+[
+  {
+    "id": "table.schedule",
+    "label": "Create table \"schedule\"",
+    "summary": "Creates table \"schedule\"",
+    "operationClass": "additive",
+    "target": {
+      "id": "postgres",
+      "details": {
+        "schema": "public",
+        "objectType": "table",
+        "name": "schedule"
+      }
+    },
+    "precheck": [
+      {
+        "description": "ensure table \"schedule\" does not exist",
+        "sql": "SELECT (to_regclass($1)) IS NULL AS \"result\"",
+        "params": [
+          "\"public\".\"schedule\""
+        ]
+      }
+    ],
+    "execute": [
+      {
+        "description": "create table \"schedule\"",
+        "sql": "CREATE TABLE \"public\".\"schedule\" (\n  \"batchId\" text NOT NULL,\n  \"createdAt\" timestamptz DEFAULT (now()) NOT NULL,\n  \"dayOfWeek\" text NOT NULL,\n  \"endTime\" text NOT NULL,\n  \"id\" text NOT NULL,\n  \"location\" text,\n  \"meetingUrl\" text,\n  \"mode\" text DEFAULT 'OFFLINE' NOT NULL,\n  \"startTime\" text NOT NULL,\n  \"status\" text DEFAULT 'ACTIVE' NOT NULL,\n  \"updatedAt\" timestamptz DEFAULT (now()) NOT NULL,\n  PRIMARY KEY (\"id\")\n)",
+        "params": []
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "verify table \"schedule\" exists",
+        "sql": "SELECT (to_regclass($1)) IS NOT NULL AS \"result\"",
+        "params": [
+          "\"public\".\"schedule\""
+        ]
+      }
+    ]
+  },
+  {
+    "id": "unique.schedule.schedule_batchId_dayOfWeek_startTime_key",
+    "label": "Add unique constraint on \"schedule\" (batchId, dayOfWeek, startTime)",
+    "operationClass": "additive",
+    "target": {
+      "id": "postgres",
+      "details": {
+        "schema": "public",
+        "objectType": "unique",
+        "name": "schedule_batchId_dayOfWeek_startTime_key",
+        "table": "schedule"
+      }
+    },
+    "precheck": [
+      {
+        "description": "ensure constraint \"schedule_batchId_dayOfWeek_startTime_key\" does not exist",
+        "sql": "SELECT NOT EXISTS (SELECT 1 AS \"one\" FROM \"pg_constraint\" AS \"c\" INNER JOIN \"pg_namespace\" AS \"n\" ON \"n\".\"oid\" = \"c\".\"connamespace\" WHERE (\"c\".\"conname\" = $1 AND \"n\".\"nspname\" = $2 AND \"c\".\"conrelid\" = to_regclass($3))) AS \"result\"",
+        "params": [
+          "schedule_batchId_dayOfWeek_startTime_key",
+          "public",
+          "\"public\".\"schedule\""
+        ]
+      }
+    ],
+    "execute": [
+      {
+        "description": "add unique constraint \"schedule_batchId_dayOfWeek_startTime_key\"",
+        "sql": "ALTER TABLE \"public\".\"schedule\" ADD CONSTRAINT \"schedule_batchId_dayOfWeek_startTime_key\" UNIQUE (\"batchId\", \"dayOfWeek\", \"startTime\")"
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "verify constraint \"schedule_batchId_dayOfWeek_startTime_key\" exists",
+        "sql": "SELECT EXISTS (SELECT 1 AS \"one\" FROM \"pg_constraint\" AS \"c\" INNER JOIN \"pg_namespace\" AS \"n\" ON \"n\".\"oid\" = \"c\".\"connamespace\" WHERE (\"c\".\"conname\" = $1 AND \"n\".\"nspname\" = $2 AND \"c\".\"conrelid\" = to_regclass($3))) AS \"result\"",
+        "params": [
+          "schedule_batchId_dayOfWeek_startTime_key",
+          "public",
+          "\"public\".\"schedule\""
+        ]
+      }
+    ]
+  },
+  {
+    "id": "index.schedule.schedule_batchId_idx_84d4b0b9",
+    "label": "Create index \"schedule_batchId_idx_84d4b0b9\" on \"schedule\"",
+    "operationClass": "additive",
+    "target": {
+      "id": "postgres",
+      "details": {
+        "schema": "public",
+        "objectType": "index",
+        "name": "schedule_batchId_idx_84d4b0b9",
+        "table": "schedule"
+      }
+    },
+    "precheck": [
+      {
+        "description": "ensure index \"schedule_batchId_idx_84d4b0b9\" does not exist",
+        "sql": "SELECT (to_regclass($1)) IS NULL AS \"result\"",
+        "params": [
+          "\"public\".\"schedule_batchId_idx_84d4b0b9\""
+        ]
+      }
+    ],
+    "execute": [
+      {
+        "description": "create index \"schedule_batchId_idx_84d4b0b9\"",
+        "sql": "CREATE INDEX \"schedule_batchId_idx_84d4b0b9\" ON \"public\".\"schedule\" (\"batchId\")",
+        "params": []
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "verify index \"schedule_batchId_idx_84d4b0b9\" exists",
+        "sql": "SELECT (to_regclass($1)) IS NOT NULL AS \"result\"",
+        "params": [
+          "\"public\".\"schedule_batchId_idx_84d4b0b9\""
+        ]
+      }
+    ]
+  },
+  {
+    "id": "foreignKey.schedule.schedule_batchId_fkey",
+    "label": "Add foreign key \"schedule_batchId_fkey\" on \"schedule\"",
+    "operationClass": "additive",
+    "target": {
+      "id": "postgres",
+      "details": {
+        "schema": "public",
+        "objectType": "foreignKey",
+        "name": "schedule_batchId_fkey",
+        "table": "schedule"
+      }
+    },
+    "precheck": [
+      {
+        "description": "ensure FK \"schedule_batchId_fkey\" does not exist",
+        "sql": "SELECT NOT EXISTS (SELECT 1 AS \"one\" FROM \"pg_constraint\" AS \"c\" INNER JOIN \"pg_namespace\" AS \"n\" ON \"n\".\"oid\" = \"c\".\"connamespace\" WHERE (\"c\".\"conname\" = $1 AND \"n\".\"nspname\" = $2 AND \"c\".\"conrelid\" = to_regclass($3))) AS \"result\"",
+        "params": [
+          "schedule_batchId_fkey",
+          "public",
+          "\"public\".\"schedule\""
+        ]
+      }
+    ],
+    "execute": [
+      {
+        "description": "add FK \"schedule_batchId_fkey\"",
+        "sql": "ALTER TABLE \"public\".\"schedule\"\nADD CONSTRAINT \"schedule_batchId_fkey\"\nFOREIGN KEY (\"batchId\")\nREFERENCES \"public\".\"batch\" (\"id\")"
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "verify FK \"schedule_batchId_fkey\" exists",
+        "sql": "SELECT EXISTS (SELECT 1 AS \"one\" FROM \"pg_constraint\" AS \"c\" INNER JOIN \"pg_namespace\" AS \"n\" ON \"n\".\"oid\" = \"c\".\"connamespace\" WHERE (\"c\".\"conname\" = $1 AND \"n\".\"nspname\" = $2 AND \"c\".\"conrelid\" = to_regclass($3))) AS \"result\"",
+        "params": [
+          "schedule_batchId_fkey",
+          "public",
+          "\"public\".\"schedule\""
+        ]
+      }
+    ]
+  }
+]

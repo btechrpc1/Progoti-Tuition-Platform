@@ -1,0 +1,732 @@
+// use prisma-next
+enum UserRole {
+  TUTOR
+  STUDENT
+  PARENT
+  ADMIN
+}
+
+enum UserAccountStatus {
+  ACTIVE
+  SUSPENDED
+  DELETED
+}
+
+enum TutorAchievementCategory {
+  QUALIFICATION_AWARD
+  COMPETITIVE_EXAM
+  STUDENT_SUCCESS
+}
+
+enum AchievementVerificationStatus {
+  PENDING
+  VERIFIED
+  UNVERIFIED
+}
+
+model User {
+  id                            String                              @id @default(uuid())
+  name                          String
+  email                         String                              @unique
+  phone                         String?                             @unique
+  passwordHash                  String
+  role                          UserRole
+  status                        UserAccountStatus                  @default(ACTIVE)
+  createdAt                     DateTime                            @default(now())
+  updatedAt                     DateTime                            @default(now())
+  sessionVersion                Int                                 @default(0)
+
+  tutorStudents                 TutorStudent[]                      @relation("TutorStudentTutor")
+  studentTutors                 TutorStudent[]                      @relation("TutorStudentStudent")
+  sentConnectionRequests        TutorStudentRequest[]               @relation("ConnectionRequestSender")
+  receivedConnectionRequests    TutorStudentRequest[]               @relation("ConnectionRequestRecipient")
+  tutorBatches                  Batch[]                             @relation("TutorBatches")
+  batchStudents                 BatchStudent[]                      @relation("BatchStudentStudent")
+  attendances                   Attendance[]                        @relation("StudentAttendance")
+  assignmentSubmissions         AssignmentSubmission[]
+  assignmentAttempts            AssignmentAttempt[]
+  assignmentAttachments         AssignmentAttachment[]              @relation("AssignmentAttachmentUploader")
+  reviewedExtractionJobs        AssignmentExtractionJob[]           @relation("AssignmentExtractionReviewer")
+  feePlans                      FeePlan[]                           @relation("FeePlanStudent")
+  feePayments                   FeePayment[]                        @relation("FeePaymentStudent")
+  feePaymentAudits              FeePaymentAudit[]                   @relation("FeePaymentAuditActor")
+  achievementVerificationAudits TutorAchievementVerificationAudit[] @relation("AchievementVerificationReviewer")
+  sentMessages                  DirectMessage[]                     @relation("DirectMessageSender")
+  receivedMessages              DirectMessage[]                     @relation("DirectMessageRecipient")
+  createdOrganizations          Organization[]                      @relation("OrganizationCreator")
+  organizationMemberships       OrganizationMember[]
+  questionBankItems             TutorQuestionBankItem[]
+}
+
+enum OrganizationType {
+  COACHING_INSTITUTE
+  SCHOOL
+  COLLEGE
+}
+
+enum OrganizationMemberRole {
+  OWNER
+  ADMIN
+  MANAGER
+  TEACHER
+  STAFF
+}
+
+enum OrganizationMemberStatus {
+  INVITED
+  ACTIVE
+  SUSPENDED
+  LEFT
+}
+
+enum OrganizationStatus {
+  DRAFT
+  ACTIVE
+  SUSPENDED
+  ARCHIVED
+}
+
+enum OrganizationVerificationStatus {
+  PENDING
+  VERIFIED
+  REJECTED
+}
+
+model Organization {
+  id                 String                         @id @default(uuid())
+  createdById        String
+  name               String
+  slug               String                         @unique
+  type               OrganizationType
+  description        String?
+  email              String?
+  phone              String?
+  website            String?
+  address            String?
+  city               String?
+  district           String?
+  state              String?
+  postalCode         String?
+  status             OrganizationStatus             @default(DRAFT)
+  verificationStatus OrganizationVerificationStatus @default(PENDING)
+  createdAt          DateTime                       @default(now())
+  updatedAt          DateTime                       @default(now())
+
+  createdBy          User                           @relation("OrganizationCreator", fields:[createdById], references:[id])
+  members            OrganizationMember[]
+  branches           OrganizationBranch[]
+
+  @@index([createdById])
+  @@index([type, status])
+  @@index([district, city])
+  @@index([verificationStatus])
+}
+
+model OrganizationMember {
+  id             String                   @id @default(uuid())
+  organizationId String
+  userId         String
+  role           OrganizationMemberRole
+  status         OrganizationMemberStatus @default(INVITED)
+  joinedAt       DateTime?
+  createdAt      DateTime                 @default(now())
+  updatedAt      DateTime                 @default(now())
+
+  organization   Organization             @relation(fields:[organizationId], references:[id])
+  user           User                     @relation(fields:[userId], references:[id])
+
+  @@unique([organizationId, userId])
+  @@index([userId, status])
+  @@index([organizationId, role, status])
+}
+
+model OrganizationBranch {
+  id             String       @id @default(uuid())
+  organizationId String
+  name           String
+  address        String?
+  city           String?
+  district       String?
+  state          String?
+  postalCode     String?
+  phone          String?
+  email          String?
+  isHeadquarters Boolean      @default(false)
+  isActive       Boolean      @default(true)
+  createdAt      DateTime     @default(now())
+  updatedAt      DateTime     @default(now())
+
+  organization   Organization @relation(fields:[organizationId], references:[id])
+
+  @@unique([organizationId, name])
+  @@index([organizationId, isActive])
+  @@index([district, city])
+  @@index([organizationId], name: "organizationBranch_one_headquarters_per_org_key", unique: true, where: "\"isHeadquarters\" = true")
+}
+
+model TutorProfile {
+  id               String             @id @default(uuid())
+  userId           String             @unique
+  bio              String?
+  subjects         String?
+  experienceYears  Int?
+  qualification    String?
+  teachingLanguage String?
+
+  user             User               @relation(fields:[userId], references:[id])
+  achievements     TutorAchievement[]
+}
+
+model TutorAchievement {
+  id                       String                              @id @default(uuid())
+  tutorProfileId           String
+  category                 TutorAchievementCategory
+  title                    String
+  institution              String?
+  examName                 String?
+  year                     Int?
+  result                   String?
+  description              String?
+  evidenceRef              String?
+  verificationStatus       AchievementVerificationStatus       @default(PENDING)
+  isPublic                 Boolean                             @default(false)
+  studentDisplayName       String?
+  studentConsentGranted    Boolean                             @default(false)
+  studentConsentRecordedAt DateTime?
+  createdAt                DateTime                            @default(now())
+  updatedAt                DateTime                            @default(now())
+  archivedAt               DateTime?
+
+  tutorProfile             TutorProfile                        @relation(fields:[tutorProfileId], references:[id])
+  verificationAudits       TutorAchievementVerificationAudit[]
+
+  @@index([tutorProfileId])
+  @@index([category])
+  @@index([verificationStatus])
+  @@index([isPublic])
+}
+
+model TutorAchievementVerificationAudit {
+  id             String                        @id @default(uuid())
+  achievementId  String
+  reviewerId     String
+  previousStatus AchievementVerificationStatus
+  newStatus      AchievementVerificationStatus
+  note           String?
+  createdAt      DateTime                      @default(now())
+
+  achievement    TutorAchievement              @relation(fields:[achievementId], references:[id])
+  reviewer       User                          @relation("AchievementVerificationReviewer", fields:[reviewerId], references:[id])
+
+  @@index([achievementId, createdAt], map: "tav_audit_achievement_created_idx")
+  @@index([reviewerId])
+}
+
+model StudentProfile {
+  id        String  @id @default(uuid())
+  userId    String  @unique
+  className String?
+  school    String?
+
+  user      User    @relation(fields:[userId], references:[id])
+}
+
+model ParentProfile {
+  id     String @id @default(uuid())
+  userId String @unique
+
+  user   User   @relation(fields:[userId], references:[id])
+}
+
+model TutorStudent {
+  id        String   @id @default(uuid())
+  tutorId   String
+  studentId String
+  status    String   @default("ACTIVE")
+  joinedAt  DateTime @default(now())
+
+  tutor     User     @relation("TutorStudentTutor", fields:[tutorId], references:[id])
+  student   User     @relation("TutorStudentStudent", fields:[studentId], references:[id])
+
+  @@unique([tutorId, studentId])
+}
+
+enum TutorStudentRequestStatus {
+  PENDING
+  ACCEPTED
+  REJECTED
+  CANCELLED
+}
+
+model TutorStudentRequest {
+  id          String                    @id @default(uuid())
+  senderId    String
+  recipientId String
+  status      TutorStudentRequestStatus @default(PENDING)
+  createdAt   DateTime                  @default(now())
+  updatedAt   DateTime                  @default(now())
+
+  sender      User                      @relation("ConnectionRequestSender", fields:[senderId], references:[id])
+  recipient   User                      @relation("ConnectionRequestRecipient", fields:[recipientId], references:[id])
+
+  @@index([senderId, status])
+  @@index([recipientId, status])
+  @@index([createdAt])
+}
+
+model Batch {
+  id          String         @id @default(uuid())
+  tutorId     String
+  name        String
+  subject     String?
+  className   String?
+  description String?
+  schedule    String?
+  mode        String         @default("OFFLINE")
+  status      String         @default("ACTIVE")
+  createdAt   DateTime       @default(now())
+  updatedAt   DateTime       @default(now())
+
+  tutor       User           @relation("TutorBatches", fields:[tutorId], references:[id])
+  students    BatchStudent[]
+  attendances Attendance[]
+  schedules   Schedule[]
+  assignments Assignment[]
+}
+
+model BatchStudent {
+  id        String   @id @default(uuid())
+  batchId   String
+  studentId String
+  status    String   @default("ACTIVE")
+  joinedAt  DateTime @default(now())
+
+  batch     Batch    @relation(fields:[batchId], references:[id])
+  student   User     @relation("BatchStudentStudent", fields:[studentId], references:[id])
+
+  @@unique([batchId, studentId])
+}
+
+model Attendance {
+  id             String   @id @default(uuid())
+  batchId        String
+  studentId      String
+  attendanceDate DateTime
+  status         String   @default("PRESENT")
+  note           String?
+  createdAt      DateTime @default(now())
+  updatedAt      DateTime @default(now())
+
+  batch          Batch    @relation(fields:[batchId], references:[id])
+  student        User     @relation("StudentAttendance", fields:[studentId], references:[id])
+
+  @@unique([batchId, studentId, attendanceDate])
+}
+
+model Schedule {
+  id         String   @id @default(uuid())
+  batchId    String
+  dayOfWeek  String
+  startTime  String
+  endTime    String
+  mode       String   @default("OFFLINE")
+  location   String?
+  meetingUrl String?
+  status     String   @default("ACTIVE")
+  createdAt  DateTime @default(now())
+  updatedAt  DateTime @default(now())
+
+  batch      Batch    @relation(fields:[batchId], references:[id])
+
+  @@unique([batchId, dayOfWeek, startTime])
+}
+
+model FeePlan {
+  id           String       @id @default(uuid())
+  studentId    String
+  batchId      String
+  title        String
+  amount       Int
+  billingCycle String       @default("MONTHLY")
+  dueDay       Int?
+  discount     Int          @default(0)
+  status       String       @default("ACTIVE")
+  startDate    DateTime
+  endDate      DateTime?
+  note         String?
+  createdAt    DateTime     @default(now())
+  updatedAt    DateTime     @default(now())
+
+  student      User         @relation("FeePlanStudent", fields:[studentId], references:[id])
+  batch        Batch        @relation(fields:[batchId], references:[id])
+  payments     FeePayment[]
+
+  @@index([studentId])
+  @@index([batchId])
+  @@index([status])
+}
+
+model FeePayment {
+  id            String            @id @default(uuid())
+  studentId     String
+  feePlanId     String
+  amount        Int
+  paymentDate   DateTime
+  paymentMethod String            @default("CASH")
+  reference     String?
+  note          String?
+  status        String            @default("PENDING")
+  createdAt     DateTime          @default(now())
+  updatedAt     DateTime          @default(now())
+
+  student       User              @relation("FeePaymentStudent", fields:[studentId], references:[id])
+  feePlan       FeePlan           @relation(fields:[feePlanId], references:[id])
+  auditEvents   FeePaymentAudit[]
+
+  @@index([studentId])
+  @@index([feePlanId])
+  @@index([paymentDate])
+  @@index([status])
+}
+
+model FeePaymentAudit {
+  id             String     @id @default(uuid())
+  paymentId      String
+  actorId        String
+  action         String
+  previousStatus String?
+  newStatus      String
+  paymentMethod  String?
+  reference      String?
+  note           String?
+  createdAt      DateTime   @default(now())
+
+  payment        FeePayment @relation(fields:[paymentId], references:[id])
+  actor          User       @relation("FeePaymentAuditActor", fields:[actorId], references:[id])
+
+  @@index([paymentId])
+  @@index([actorId])
+  @@index([createdAt])
+}
+
+model DirectMessage {
+  id          String    @id @default(uuid())
+  senderId    String
+  recipientId String
+  body        String
+  createdAt   DateTime  @default(now())
+  readAt      DateTime?
+
+  sender      User      @relation("DirectMessageSender", fields:[senderId], references:[id])
+  recipient   User      @relation("DirectMessageRecipient", fields:[recipientId], references:[id])
+
+  @@index([senderId, recipientId, createdAt])
+  @@index([recipientId, readAt])
+}
+
+enum AssignmentQuestionType {
+  MCQ_SINGLE
+  MCQ_MULTIPLE
+  SHORT_ANSWER
+  LONG_ANSWER
+  NUMERICAL
+  IMAGE_BASED
+}
+
+enum AssignmentAttachmentType {
+  QUESTION_PDF
+  RESOURCE
+  QUESTION_IMAGE
+}
+
+enum AssignmentExtractionStatus {
+  PENDING
+  PROCESSING
+  NEEDS_REVIEW
+  APPROVED
+  FAILED
+}
+
+enum AssignmentAttemptStatus {
+  IN_PROGRESS
+  SUBMITTED
+  AUTO_SUBMITTED
+  EVALUATED
+}
+
+model Assignment {
+  id               String                    @id @default(uuid())
+  batchId          String
+  title            String
+  description      String?
+  dueAt            DateTime?
+  maxMarks         Int                       @default(100)
+  durationMinutes  Int?
+  maxAttempts      Int                       @default(1)
+  shuffleQuestions Boolean                   @default(false)
+  shuffleOptions   Boolean                   @default(false)
+  status           String                    @default("DRAFT")
+  createdAt        DateTime                  @default(now())
+  updatedAt        DateTime                  @default(now())
+
+  batch            Batch                     @relation(fields:[batchId], references:[id])
+  submissions      AssignmentSubmission[]
+  questions        AssignmentQuestion[]
+  attachments      AssignmentAttachment[]
+  attempts         AssignmentAttempt[]
+  extractionJobs   AssignmentExtractionJob[]
+
+  @@index([batchId, status])
+  @@index([dueAt])
+}
+
+model AssignmentSubmission {
+  id           String     @id @default(uuid())
+  assignmentId String
+  studentId    String
+  answerText   String?
+  submittedAt  DateTime?
+  marksAwarded Int?
+  feedback     String?
+  reviewedAt   DateTime?
+  createdAt    DateTime   @default(now())
+  updatedAt    DateTime   @default(now())
+
+  assignment   Assignment @relation(fields:[assignmentId], references:[id])
+  student      User       @relation(fields:[studentId], references:[id])
+
+  @@unique([assignmentId, studentId])
+  @@index([studentId, submittedAt])
+}
+
+model AssignmentQuestion {
+  id               String                      @id @default(uuid())
+  assignmentId     String
+  type             AssignmentQuestionType
+  prompt           String
+  explanation      String?
+  marks            Int                         @default(1)
+  negativeMarks    Int                         @default(0)
+  position         Int                         @default(0)
+  isRequired       Boolean                     @default(true)
+  createdAt        DateTime                    @default(now())
+  updatedAt        DateTime                    @default(now())
+
+  assignment       Assignment                  @relation(fields:[assignmentId], references:[id])
+  options          AssignmentQuestionOption[]
+  answers          AssignmentAnswer[]
+  attemptQuestions AssignmentAttemptQuestion[]
+  imageAttachments AssignmentAttachment[]      @relation("QuestionImageAttachments")
+
+  @@index([assignmentId, position])
+}
+
+model TutorQuestionBankItem {
+  id            String                @id @default(uuid())
+  tutorId       String
+  subject       String?
+  className     String?
+  topic         String?
+  difficulty    String?
+  type          AssignmentQuestionType
+  prompt        String
+  explanation   String?
+  marks         Int                   @default(1)
+  negativeMarks Int                   @default(0)
+  createdAt     DateTime              @default(now())
+  updatedAt     DateTime              @default(now())
+
+  tutor         User                  @relation(fields:[tutorId], references:[id])
+  options       TutorQuestionBankOption[]
+
+  @@index([tutorId, subject, className])
+  @@index([tutorId, topic])
+  @@index([tutorId, createdAt])
+}
+
+model TutorQuestionBankOption {
+  id         String                @id @default(uuid())
+  questionId String
+  text       String
+  isCorrect  Boolean               @default(false)
+  position   Int                   @default(0)
+  createdAt  DateTime              @default(now())
+
+  question   TutorQuestionBankItem @relation(fields:[questionId], references:[id])
+
+  @@index([questionId, position])
+}
+
+model AssignmentQuestionOption {
+  id              String                    @id @default(uuid())
+  questionId      String
+  text            String
+  isCorrect       Boolean                   @default(false)
+  position        Int                       @default(0)
+  createdAt       DateTime                  @default(now())
+
+  question        AssignmentQuestion        @relation(fields:[questionId], references:[id])
+  selectedAnswers AssignmentAnswerOption[]
+  attemptOptions  AssignmentAttemptOption[]
+
+  @@index([questionId, position])
+}
+
+model AssignmentAttachment {
+  id               String                   @id @default(uuid())
+  assignmentId     String
+  uploadedById     String
+  questionId       String?
+  type             AssignmentAttachmentType
+  bucket           String
+  storagePath      String                   @unique
+  originalFilename String
+  mimeType         String
+  sizeBytes        Int
+  createdAt        DateTime                 @default(now())
+
+  assignment       Assignment               @relation(fields:[assignmentId], references:[id])
+  uploadedBy       User                     @relation("AssignmentAttachmentUploader", fields:[uploadedById], references:[id])
+  question         AssignmentQuestion?      @relation("QuestionImageAttachments", fields:[questionId], references:[id])
+  extractionJob    AssignmentExtractionJob?
+
+  @@index([assignmentId, createdAt])
+  @@index([questionId])
+}
+
+model AssignmentExtractionJob {
+  id            String                     @id @default(uuid())
+  assignmentId  String
+  attachmentId  String                     @unique
+  status        AssignmentExtractionStatus @default(PENDING)
+  extractedText String?
+  errorMessage  String?
+  reviewedById  String?
+  reviewedAt    DateTime?
+  createdAt     DateTime                   @default(now())
+  updatedAt     DateTime                   @default(now())
+
+  assignment    Assignment                 @relation(fields:[assignmentId], references:[id])
+  attachment    AssignmentAttachment       @relation(fields:[attachmentId], references:[id])
+  reviewedBy    User?                      @relation("AssignmentExtractionReviewer", fields:[reviewedById], references:[id])
+
+  @@index([assignmentId, status])
+}
+
+model AssignmentAttempt {
+  id            String                      @id @default(uuid())
+  assignmentId  String
+  studentId     String
+  attemptNumber Int                         @default(1)
+  status        AssignmentAttemptStatus     @default(IN_PROGRESS)
+  startedAt     DateTime                    @default(now())
+  expiresAt     DateTime?
+  submittedAt   DateTime?
+  score         Int?
+  maxScore      Int?
+  feedback      String?
+  createdAt     DateTime                    @default(now())
+  updatedAt     DateTime                    @default(now())
+
+  assignment    Assignment                  @relation(fields:[assignmentId], references:[id])
+  student       User                        @relation(fields:[studentId], references:[id])
+  answers       AssignmentAnswer[]
+  answerAttachments AssignmentAnswerAttachment[]
+  questionOrder AssignmentAttemptQuestion[]
+
+  @@unique([assignmentId, studentId, attemptNumber])
+  @@index([studentId, status])
+  @@index([assignmentId, status])
+}
+
+model AssignmentAttemptQuestion {
+  id               String                    @id @default(uuid())
+  attemptId        String
+  questionId       String
+  position         Int
+  promptSnapshot   String
+  typeSnapshot     AssignmentQuestionType
+  marksSnapshot    Int
+  negativeSnapshot Int                       @default(0)
+  createdAt        DateTime                  @default(now())
+
+  attempt          AssignmentAttempt         @relation(fields:[attemptId], references:[id])
+  question         AssignmentQuestion        @relation(fields:[questionId], references:[id])
+  options          AssignmentAttemptOption[]
+  answer           AssignmentAnswer?
+
+  @@unique([attemptId, questionId])
+  @@unique([attemptId, position])
+  @@index([questionId])
+}
+
+model AssignmentAttemptOption {
+  id                String                    @id @default(uuid())
+  attemptQuestionId String
+  optionId          String
+  position          Int
+  textSnapshot      String
+  isCorrectSnapshot Boolean                   @default(false)
+
+  attemptQuestion   AssignmentAttemptQuestion @relation(fields:[attemptQuestionId], references:[id])
+  option            AssignmentQuestionOption  @relation(fields:[optionId], references:[id])
+
+  @@unique([attemptQuestionId, optionId])
+  @@unique([attemptQuestionId, position])
+}
+
+model AssignmentAnswer {
+  id                String                    @id @default(uuid())
+  attemptId         String
+  attemptQuestionId String                    @unique
+  questionId        String
+  answerText        String?
+  marksAwarded      Int?
+  isCorrect         Boolean?
+  feedback          String?
+  createdAt         DateTime                  @default(now())
+  updatedAt         DateTime                  @default(now())
+
+  attempt           AssignmentAttempt         @relation(fields:[attemptId], references:[id])
+  attemptQuestion   AssignmentAttemptQuestion @relation(fields:[attemptQuestionId], references:[id])
+  question          AssignmentQuestion        @relation(fields:[questionId], references:[id])
+  selectedOptions   AssignmentAnswerOption[]
+  attachments       AssignmentAnswerAttachment[]
+
+  @@unique([attemptId, questionId])
+  @@index([questionId])
+}
+
+
+model AssignmentAnswerAttachment {
+  id               String            @id @default(uuid())
+  attemptId        String
+  answerId         String?
+  uploadedById     String
+  bucket           String
+  storagePath      String            @unique
+  originalFilename String
+  mimeType         String
+  sizeBytes        Int
+  createdAt        DateTime          @default(now())
+
+  attempt          AssignmentAttempt @relation(fields:[attemptId], references:[id])
+  answer           AssignmentAnswer? @relation(fields:[answerId], references:[id])
+
+  @@index([attemptId, createdAt])
+  @@index([answerId])
+  @@index([uploadedById])
+}
+
+model AssignmentAnswerOption {
+  id        String                   @id @default(uuid())
+  answerId  String
+  optionId  String
+  createdAt DateTime                 @default(now())
+
+  answer    AssignmentAnswer         @relation(fields:[answerId], references:[id])
+  option    AssignmentQuestionOption @relation(fields:[optionId], references:[id])
+
+  @@unique([answerId, optionId])
+  @@index([optionId])
+}

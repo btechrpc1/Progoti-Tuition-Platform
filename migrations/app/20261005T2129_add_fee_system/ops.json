@@ -1,0 +1,521 @@
+[
+  {
+    "id": "table.feePayment",
+    "label": "Create table \"feePayment\"",
+    "summary": "Creates table \"feePayment\"",
+    "operationClass": "additive",
+    "target": {
+      "id": "postgres",
+      "details": {
+        "schema": "public",
+        "objectType": "table",
+        "name": "feePayment"
+      }
+    },
+    "precheck": [
+      {
+        "description": "ensure table \"feePayment\" does not exist",
+        "sql": "SELECT (to_regclass($1)) IS NULL AS \"result\"",
+        "params": [
+          "\"public\".\"feePayment\""
+        ]
+      }
+    ],
+    "execute": [
+      {
+        "description": "create table \"feePayment\"",
+        "sql": "CREATE TABLE \"public\".\"feePayment\" (\n  \"amount\" int4 NOT NULL,\n  \"createdAt\" timestamptz DEFAULT (now()) NOT NULL,\n  \"feePlanId\" text NOT NULL,\n  \"id\" text NOT NULL,\n  \"note\" text,\n  \"paymentDate\" timestamptz NOT NULL,\n  \"paymentMethod\" text DEFAULT 'CASH' NOT NULL,\n  \"reference\" text,\n  \"status\" text DEFAULT 'PAID' NOT NULL,\n  \"studentId\" text NOT NULL,\n  \"updatedAt\" timestamptz DEFAULT (now()) NOT NULL,\n  PRIMARY KEY (\"id\")\n)",
+        "params": []
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "verify table \"feePayment\" exists",
+        "sql": "SELECT (to_regclass($1)) IS NOT NULL AS \"result\"",
+        "params": [
+          "\"public\".\"feePayment\""
+        ]
+      }
+    ]
+  },
+  {
+    "id": "table.feePlan",
+    "label": "Create table \"feePlan\"",
+    "summary": "Creates table \"feePlan\"",
+    "operationClass": "additive",
+    "target": {
+      "id": "postgres",
+      "details": {
+        "schema": "public",
+        "objectType": "table",
+        "name": "feePlan"
+      }
+    },
+    "precheck": [
+      {
+        "description": "ensure table \"feePlan\" does not exist",
+        "sql": "SELECT (to_regclass($1)) IS NULL AS \"result\"",
+        "params": [
+          "\"public\".\"feePlan\""
+        ]
+      }
+    ],
+    "execute": [
+      {
+        "description": "create table \"feePlan\"",
+        "sql": "CREATE TABLE \"public\".\"feePlan\" (\n  \"amount\" int4 NOT NULL,\n  \"batchId\" text NOT NULL,\n  \"billingCycle\" text DEFAULT 'MONTHLY' NOT NULL,\n  \"createdAt\" timestamptz DEFAULT (now()) NOT NULL,\n  \"discount\" int4 DEFAULT 0 NOT NULL,\n  \"dueDay\" int4,\n  \"endDate\" timestamptz,\n  \"id\" text NOT NULL,\n  \"note\" text,\n  \"startDate\" timestamptz NOT NULL,\n  \"status\" text DEFAULT 'ACTIVE' NOT NULL,\n  \"studentId\" text NOT NULL,\n  \"title\" text NOT NULL,\n  \"updatedAt\" timestamptz DEFAULT (now()) NOT NULL,\n  PRIMARY KEY (\"id\")\n)",
+        "params": []
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "verify table \"feePlan\" exists",
+        "sql": "SELECT (to_regclass($1)) IS NOT NULL AS \"result\"",
+        "params": [
+          "\"public\".\"feePlan\""
+        ]
+      }
+    ]
+  },
+  {
+    "id": "index.feePayment.feePayment_feePlanId_idx_57925fee",
+    "label": "Create index \"feePayment_feePlanId_idx_57925fee\" on \"feePayment\"",
+    "operationClass": "additive",
+    "target": {
+      "id": "postgres",
+      "details": {
+        "schema": "public",
+        "objectType": "index",
+        "name": "feePayment_feePlanId_idx_57925fee",
+        "table": "feePayment"
+      }
+    },
+    "precheck": [
+      {
+        "description": "ensure index \"feePayment_feePlanId_idx_57925fee\" does not exist",
+        "sql": "SELECT (to_regclass($1)) IS NULL AS \"result\"",
+        "params": [
+          "\"public\".\"feePayment_feePlanId_idx_57925fee\""
+        ]
+      }
+    ],
+    "execute": [
+      {
+        "description": "create index \"feePayment_feePlanId_idx_57925fee\"",
+        "sql": "CREATE INDEX \"feePayment_feePlanId_idx_57925fee\" ON \"public\".\"feePayment\" (\"feePlanId\")",
+        "params": []
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "verify index \"feePayment_feePlanId_idx_57925fee\" exists",
+        "sql": "SELECT (to_regclass($1)) IS NOT NULL AS \"result\"",
+        "params": [
+          "\"public\".\"feePayment_feePlanId_idx_57925fee\""
+        ]
+      }
+    ]
+  },
+  {
+    "id": "index.feePayment.feePayment_paymentDate_idx_51c3a9f5",
+    "label": "Create index \"feePayment_paymentDate_idx_51c3a9f5\" on \"feePayment\"",
+    "operationClass": "additive",
+    "target": {
+      "id": "postgres",
+      "details": {
+        "schema": "public",
+        "objectType": "index",
+        "name": "feePayment_paymentDate_idx_51c3a9f5",
+        "table": "feePayment"
+      }
+    },
+    "precheck": [
+      {
+        "description": "ensure index \"feePayment_paymentDate_idx_51c3a9f5\" does not exist",
+        "sql": "SELECT (to_regclass($1)) IS NULL AS \"result\"",
+        "params": [
+          "\"public\".\"feePayment_paymentDate_idx_51c3a9f5\""
+        ]
+      }
+    ],
+    "execute": [
+      {
+        "description": "create index \"feePayment_paymentDate_idx_51c3a9f5\"",
+        "sql": "CREATE INDEX \"feePayment_paymentDate_idx_51c3a9f5\" ON \"public\".\"feePayment\" (\"paymentDate\")",
+        "params": []
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "verify index \"feePayment_paymentDate_idx_51c3a9f5\" exists",
+        "sql": "SELECT (to_regclass($1)) IS NOT NULL AS \"result\"",
+        "params": [
+          "\"public\".\"feePayment_paymentDate_idx_51c3a9f5\""
+        ]
+      }
+    ]
+  },
+  {
+    "id": "index.feePayment.feePayment_status_idx_e98638ab",
+    "label": "Create index \"feePayment_status_idx_e98638ab\" on \"feePayment\"",
+    "operationClass": "additive",
+    "target": {
+      "id": "postgres",
+      "details": {
+        "schema": "public",
+        "objectType": "index",
+        "name": "feePayment_status_idx_e98638ab",
+        "table": "feePayment"
+      }
+    },
+    "precheck": [
+      {
+        "description": "ensure index \"feePayment_status_idx_e98638ab\" does not exist",
+        "sql": "SELECT (to_regclass($1)) IS NULL AS \"result\"",
+        "params": [
+          "\"public\".\"feePayment_status_idx_e98638ab\""
+        ]
+      }
+    ],
+    "execute": [
+      {
+        "description": "create index \"feePayment_status_idx_e98638ab\"",
+        "sql": "CREATE INDEX \"feePayment_status_idx_e98638ab\" ON \"public\".\"feePayment\" (\"status\")",
+        "params": []
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "verify index \"feePayment_status_idx_e98638ab\" exists",
+        "sql": "SELECT (to_regclass($1)) IS NOT NULL AS \"result\"",
+        "params": [
+          "\"public\".\"feePayment_status_idx_e98638ab\""
+        ]
+      }
+    ]
+  },
+  {
+    "id": "index.feePayment.feePayment_studentId_idx_bf255322",
+    "label": "Create index \"feePayment_studentId_idx_bf255322\" on \"feePayment\"",
+    "operationClass": "additive",
+    "target": {
+      "id": "postgres",
+      "details": {
+        "schema": "public",
+        "objectType": "index",
+        "name": "feePayment_studentId_idx_bf255322",
+        "table": "feePayment"
+      }
+    },
+    "precheck": [
+      {
+        "description": "ensure index \"feePayment_studentId_idx_bf255322\" does not exist",
+        "sql": "SELECT (to_regclass($1)) IS NULL AS \"result\"",
+        "params": [
+          "\"public\".\"feePayment_studentId_idx_bf255322\""
+        ]
+      }
+    ],
+    "execute": [
+      {
+        "description": "create index \"feePayment_studentId_idx_bf255322\"",
+        "sql": "CREATE INDEX \"feePayment_studentId_idx_bf255322\" ON \"public\".\"feePayment\" (\"studentId\")",
+        "params": []
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "verify index \"feePayment_studentId_idx_bf255322\" exists",
+        "sql": "SELECT (to_regclass($1)) IS NOT NULL AS \"result\"",
+        "params": [
+          "\"public\".\"feePayment_studentId_idx_bf255322\""
+        ]
+      }
+    ]
+  },
+  {
+    "id": "index.feePlan.feePlan_batchId_idx_84d4b0b9",
+    "label": "Create index \"feePlan_batchId_idx_84d4b0b9\" on \"feePlan\"",
+    "operationClass": "additive",
+    "target": {
+      "id": "postgres",
+      "details": {
+        "schema": "public",
+        "objectType": "index",
+        "name": "feePlan_batchId_idx_84d4b0b9",
+        "table": "feePlan"
+      }
+    },
+    "precheck": [
+      {
+        "description": "ensure index \"feePlan_batchId_idx_84d4b0b9\" does not exist",
+        "sql": "SELECT (to_regclass($1)) IS NULL AS \"result\"",
+        "params": [
+          "\"public\".\"feePlan_batchId_idx_84d4b0b9\""
+        ]
+      }
+    ],
+    "execute": [
+      {
+        "description": "create index \"feePlan_batchId_idx_84d4b0b9\"",
+        "sql": "CREATE INDEX \"feePlan_batchId_idx_84d4b0b9\" ON \"public\".\"feePlan\" (\"batchId\")",
+        "params": []
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "verify index \"feePlan_batchId_idx_84d4b0b9\" exists",
+        "sql": "SELECT (to_regclass($1)) IS NOT NULL AS \"result\"",
+        "params": [
+          "\"public\".\"feePlan_batchId_idx_84d4b0b9\""
+        ]
+      }
+    ]
+  },
+  {
+    "id": "index.feePlan.feePlan_status_idx_e98638ab",
+    "label": "Create index \"feePlan_status_idx_e98638ab\" on \"feePlan\"",
+    "operationClass": "additive",
+    "target": {
+      "id": "postgres",
+      "details": {
+        "schema": "public",
+        "objectType": "index",
+        "name": "feePlan_status_idx_e98638ab",
+        "table": "feePlan"
+      }
+    },
+    "precheck": [
+      {
+        "description": "ensure index \"feePlan_status_idx_e98638ab\" does not exist",
+        "sql": "SELECT (to_regclass($1)) IS NULL AS \"result\"",
+        "params": [
+          "\"public\".\"feePlan_status_idx_e98638ab\""
+        ]
+      }
+    ],
+    "execute": [
+      {
+        "description": "create index \"feePlan_status_idx_e98638ab\"",
+        "sql": "CREATE INDEX \"feePlan_status_idx_e98638ab\" ON \"public\".\"feePlan\" (\"status\")",
+        "params": []
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "verify index \"feePlan_status_idx_e98638ab\" exists",
+        "sql": "SELECT (to_regclass($1)) IS NOT NULL AS \"result\"",
+        "params": [
+          "\"public\".\"feePlan_status_idx_e98638ab\""
+        ]
+      }
+    ]
+  },
+  {
+    "id": "index.feePlan.feePlan_studentId_idx_bf255322",
+    "label": "Create index \"feePlan_studentId_idx_bf255322\" on \"feePlan\"",
+    "operationClass": "additive",
+    "target": {
+      "id": "postgres",
+      "details": {
+        "schema": "public",
+        "objectType": "index",
+        "name": "feePlan_studentId_idx_bf255322",
+        "table": "feePlan"
+      }
+    },
+    "precheck": [
+      {
+        "description": "ensure index \"feePlan_studentId_idx_bf255322\" does not exist",
+        "sql": "SELECT (to_regclass($1)) IS NULL AS \"result\"",
+        "params": [
+          "\"public\".\"feePlan_studentId_idx_bf255322\""
+        ]
+      }
+    ],
+    "execute": [
+      {
+        "description": "create index \"feePlan_studentId_idx_bf255322\"",
+        "sql": "CREATE INDEX \"feePlan_studentId_idx_bf255322\" ON \"public\".\"feePlan\" (\"studentId\")",
+        "params": []
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "verify index \"feePlan_studentId_idx_bf255322\" exists",
+        "sql": "SELECT (to_regclass($1)) IS NOT NULL AS \"result\"",
+        "params": [
+          "\"public\".\"feePlan_studentId_idx_bf255322\""
+        ]
+      }
+    ]
+  },
+  {
+    "id": "foreignKey.feePayment.feePayment_studentId_fkey",
+    "label": "Add foreign key \"feePayment_studentId_fkey\" on \"feePayment\"",
+    "operationClass": "additive",
+    "target": {
+      "id": "postgres",
+      "details": {
+        "schema": "public",
+        "objectType": "foreignKey",
+        "name": "feePayment_studentId_fkey",
+        "table": "feePayment"
+      }
+    },
+    "precheck": [
+      {
+        "description": "ensure FK \"feePayment_studentId_fkey\" does not exist",
+        "sql": "SELECT NOT EXISTS (SELECT 1 AS \"one\" FROM \"pg_constraint\" AS \"c\" INNER JOIN \"pg_namespace\" AS \"n\" ON \"n\".\"oid\" = \"c\".\"connamespace\" WHERE (\"c\".\"conname\" = $1 AND \"n\".\"nspname\" = $2 AND \"c\".\"conrelid\" = to_regclass($3))) AS \"result\"",
+        "params": [
+          "feePayment_studentId_fkey",
+          "public",
+          "\"public\".\"feePayment\""
+        ]
+      }
+    ],
+    "execute": [
+      {
+        "description": "add FK \"feePayment_studentId_fkey\"",
+        "sql": "ALTER TABLE \"public\".\"feePayment\"\nADD CONSTRAINT \"feePayment_studentId_fkey\"\nFOREIGN KEY (\"studentId\")\nREFERENCES \"public\".\"user\" (\"id\")"
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "verify FK \"feePayment_studentId_fkey\" exists",
+        "sql": "SELECT EXISTS (SELECT 1 AS \"one\" FROM \"pg_constraint\" AS \"c\" INNER JOIN \"pg_namespace\" AS \"n\" ON \"n\".\"oid\" = \"c\".\"connamespace\" WHERE (\"c\".\"conname\" = $1 AND \"n\".\"nspname\" = $2 AND \"c\".\"conrelid\" = to_regclass($3))) AS \"result\"",
+        "params": [
+          "feePayment_studentId_fkey",
+          "public",
+          "\"public\".\"feePayment\""
+        ]
+      }
+    ]
+  },
+  {
+    "id": "foreignKey.feePayment.feePayment_feePlanId_fkey",
+    "label": "Add foreign key \"feePayment_feePlanId_fkey\" on \"feePayment\"",
+    "operationClass": "additive",
+    "target": {
+      "id": "postgres",
+      "details": {
+        "schema": "public",
+        "objectType": "foreignKey",
+        "name": "feePayment_feePlanId_fkey",
+        "table": "feePayment"
+      }
+    },
+    "precheck": [
+      {
+        "description": "ensure FK \"feePayment_feePlanId_fkey\" does not exist",
+        "sql": "SELECT NOT EXISTS (SELECT 1 AS \"one\" FROM \"pg_constraint\" AS \"c\" INNER JOIN \"pg_namespace\" AS \"n\" ON \"n\".\"oid\" = \"c\".\"connamespace\" WHERE (\"c\".\"conname\" = $1 AND \"n\".\"nspname\" = $2 AND \"c\".\"conrelid\" = to_regclass($3))) AS \"result\"",
+        "params": [
+          "feePayment_feePlanId_fkey",
+          "public",
+          "\"public\".\"feePayment\""
+        ]
+      }
+    ],
+    "execute": [
+      {
+        "description": "add FK \"feePayment_feePlanId_fkey\"",
+        "sql": "ALTER TABLE \"public\".\"feePayment\"\nADD CONSTRAINT \"feePayment_feePlanId_fkey\"\nFOREIGN KEY (\"feePlanId\")\nREFERENCES \"public\".\"feePlan\" (\"id\")"
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "verify FK \"feePayment_feePlanId_fkey\" exists",
+        "sql": "SELECT EXISTS (SELECT 1 AS \"one\" FROM \"pg_constraint\" AS \"c\" INNER JOIN \"pg_namespace\" AS \"n\" ON \"n\".\"oid\" = \"c\".\"connamespace\" WHERE (\"c\".\"conname\" = $1 AND \"n\".\"nspname\" = $2 AND \"c\".\"conrelid\" = to_regclass($3))) AS \"result\"",
+        "params": [
+          "feePayment_feePlanId_fkey",
+          "public",
+          "\"public\".\"feePayment\""
+        ]
+      }
+    ]
+  },
+  {
+    "id": "foreignKey.feePlan.feePlan_studentId_fkey",
+    "label": "Add foreign key \"feePlan_studentId_fkey\" on \"feePlan\"",
+    "operationClass": "additive",
+    "target": {
+      "id": "postgres",
+      "details": {
+        "schema": "public",
+        "objectType": "foreignKey",
+        "name": "feePlan_studentId_fkey",
+        "table": "feePlan"
+      }
+    },
+    "precheck": [
+      {
+        "description": "ensure FK \"feePlan_studentId_fkey\" does not exist",
+        "sql": "SELECT NOT EXISTS (SELECT 1 AS \"one\" FROM \"pg_constraint\" AS \"c\" INNER JOIN \"pg_namespace\" AS \"n\" ON \"n\".\"oid\" = \"c\".\"connamespace\" WHERE (\"c\".\"conname\" = $1 AND \"n\".\"nspname\" = $2 AND \"c\".\"conrelid\" = to_regclass($3))) AS \"result\"",
+        "params": [
+          "feePlan_studentId_fkey",
+          "public",
+          "\"public\".\"feePlan\""
+        ]
+      }
+    ],
+    "execute": [
+      {
+        "description": "add FK \"feePlan_studentId_fkey\"",
+        "sql": "ALTER TABLE \"public\".\"feePlan\"\nADD CONSTRAINT \"feePlan_studentId_fkey\"\nFOREIGN KEY (\"studentId\")\nREFERENCES \"public\".\"user\" (\"id\")"
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "verify FK \"feePlan_studentId_fkey\" exists",
+        "sql": "SELECT EXISTS (SELECT 1 AS \"one\" FROM \"pg_constraint\" AS \"c\" INNER JOIN \"pg_namespace\" AS \"n\" ON \"n\".\"oid\" = \"c\".\"connamespace\" WHERE (\"c\".\"conname\" = $1 AND \"n\".\"nspname\" = $2 AND \"c\".\"conrelid\" = to_regclass($3))) AS \"result\"",
+        "params": [
+          "feePlan_studentId_fkey",
+          "public",
+          "\"public\".\"feePlan\""
+        ]
+      }
+    ]
+  },
+  {
+    "id": "foreignKey.feePlan.feePlan_batchId_fkey",
+    "label": "Add foreign key \"feePlan_batchId_fkey\" on \"feePlan\"",
+    "operationClass": "additive",
+    "target": {
+      "id": "postgres",
+      "details": {
+        "schema": "public",
+        "objectType": "foreignKey",
+        "name": "feePlan_batchId_fkey",
+        "table": "feePlan"
+      }
+    },
+    "precheck": [
+      {
+        "description": "ensure FK \"feePlan_batchId_fkey\" does not exist",
+        "sql": "SELECT NOT EXISTS (SELECT 1 AS \"one\" FROM \"pg_constraint\" AS \"c\" INNER JOIN \"pg_namespace\" AS \"n\" ON \"n\".\"oid\" = \"c\".\"connamespace\" WHERE (\"c\".\"conname\" = $1 AND \"n\".\"nspname\" = $2 AND \"c\".\"conrelid\" = to_regclass($3))) AS \"result\"",
+        "params": [
+          "feePlan_batchId_fkey",
+          "public",
+          "\"public\".\"feePlan\""
+        ]
+      }
+    ],
+    "execute": [
+      {
+        "description": "add FK \"feePlan_batchId_fkey\"",
+        "sql": "ALTER TABLE \"public\".\"feePlan\"\nADD CONSTRAINT \"feePlan_batchId_fkey\"\nFOREIGN KEY (\"batchId\")\nREFERENCES \"public\".\"batch\" (\"id\")"
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "verify FK \"feePlan_batchId_fkey\" exists",
+        "sql": "SELECT EXISTS (SELECT 1 AS \"one\" FROM \"pg_constraint\" AS \"c\" INNER JOIN \"pg_namespace\" AS \"n\" ON \"n\".\"oid\" = \"c\".\"connamespace\" WHERE (\"c\".\"conname\" = $1 AND \"n\".\"nspname\" = $2 AND \"c\".\"conrelid\" = to_regclass($3))) AS \"result\"",
+        "params": [
+          "feePlan_batchId_fkey",
+          "public",
+          "\"public\".\"feePlan\""
+        ]
+      }
+    ]
+  }
+]

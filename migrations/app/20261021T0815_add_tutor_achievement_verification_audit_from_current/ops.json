@@ -1,0 +1,242 @@
+[
+  {
+    "id": "table.tutorAchievementVerificationAudit",
+    "label": "Create table \"tutorAchievementVerificationAudit\"",
+    "summary": "Creates table \"tutorAchievementVerificationAudit\"",
+    "operationClass": "additive",
+    "target": {
+      "id": "postgres",
+      "details": {
+        "schema": "public",
+        "objectType": "table",
+        "name": "tutorAchievementVerificationAudit"
+      }
+    },
+    "precheck": [
+      {
+        "description": "ensure table \"tutorAchievementVerificationAudit\" does not exist",
+        "sql": "SELECT (to_regclass($1)) IS NULL AS \"result\"",
+        "params": [
+          "\"public\".\"tutorAchievementVerificationAudit\""
+        ]
+      }
+    ],
+    "execute": [
+      {
+        "description": "create table \"tutorAchievementVerificationAudit\"",
+        "sql": "CREATE TABLE \"public\".\"tutorAchievementVerificationAudit\" (\n  \"achievementId\" text NOT NULL,\n  \"createdAt\" timestamptz DEFAULT (now()) NOT NULL,\n  \"id\" text NOT NULL,\n  \"newStatus\" text NOT NULL,\n  \"note\" text,\n  \"previousStatus\" text NOT NULL,\n  \"reviewerId\" text NOT NULL,\n  PRIMARY KEY (\"id\"),\n  CONSTRAINT \"tutorAchievementVerificationAudit_newStatus_check_91d734d6\" CHECK (\"newStatus\" IN ('PENDING', 'VERIFIED', 'UNVERIFIED')),\n  CONSTRAINT \"tutorAchievementVerificationAudit_previousStatus_check_671c54d8\" CHECK (\"previousStatus\" IN ('PENDING', 'VERIFIED', 'UNVERIFIED'))\n)",
+        "params": []
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "verify table \"tutorAchievementVerificationAudit\" exists",
+        "sql": "SELECT (to_regclass($1)) IS NOT NULL AS \"result\"",
+        "params": [
+          "\"public\".\"tutorAchievementVerificationAudit\""
+        ]
+      }
+    ]
+  },
+  {
+    "id": "index.tutorAchievementVerificationAudit.tav_audit_achievement_created_idx",
+    "label": "Create index \"tav_audit_achievement_created_idx\" on \"tutorAchievementVerificationAudit\"",
+    "operationClass": "additive",
+    "target": {
+      "id": "postgres",
+      "details": {
+        "schema": "public",
+        "objectType": "index",
+        "name": "tav_audit_achievement_created_idx",
+        "table": "tutorAchievementVerificationAudit"
+      }
+    },
+    "precheck": [
+      {
+        "description": "ensure index \"tav_audit_achievement_created_idx\" does not exist",
+        "sql": "SELECT (to_regclass($1)) IS NULL AS \"result\"",
+        "params": [
+          "\"public\".\"tav_audit_achievement_created_idx\""
+        ]
+      }
+    ],
+    "execute": [
+      {
+        "description": "create index \"tav_audit_achievement_created_idx\"",
+        "sql": "CREATE INDEX \"tav_audit_achievement_created_idx\" ON \"public\".\"tutorAchievementVerificationAudit\" (\"achievementId\", \"createdAt\")",
+        "params": []
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "verify index \"tav_audit_achievement_created_idx\" exists",
+        "sql": "SELECT (to_regclass($1)) IS NOT NULL AS \"result\"",
+        "params": [
+          "\"public\".\"tav_audit_achievement_created_idx\""
+        ]
+      }
+    ]
+  },
+  {
+    "id": "index.tutorAchievementVerificationAudit.tutorAchievementVerificationAudit_achievementId_idx_05a27a05",
+    "label": "Create index \"tutorAchievementVerificationAudit_achievementId_idx_05a27a05\" on \"tutorAchievementVerificationAudit\"",
+    "operationClass": "additive",
+    "target": {
+      "id": "postgres",
+      "details": {
+        "schema": "public",
+        "objectType": "index",
+        "name": "tutorAchievementVerificationAudit_achievementId_idx_05a27a05",
+        "table": "tutorAchievementVerificationAudit"
+      }
+    },
+    "precheck": [
+      {
+        "description": "ensure index \"tutorAchievementVerificationAudit_achievementId_idx_05a27a05\" does not exist",
+        "sql": "SELECT (to_regclass($1)) IS NULL AS \"result\"",
+        "params": [
+          "\"public\".\"tutorAchievementVerificationAudit_achievementId_idx_05a27a05\""
+        ]
+      }
+    ],
+    "execute": [
+      {
+        "description": "create index \"tutorAchievementVerificationAudit_achievementId_idx_05a27a05\"",
+        "sql": "CREATE INDEX \"tutorAchievementVerificationAudit_achievementId_idx_05a27a05\" ON \"public\".\"tutorAchievementVerificationAudit\" (\"achievementId\")",
+        "params": []
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "verify index \"tutorAchievementVerificationAudit_achievementId_idx_05a27a05\" exists",
+        "sql": "SELECT (to_regclass($1)) IS NOT NULL AS \"result\"",
+        "params": [
+          "\"public\".\"tutorAchievementVerificationAudit_achievementId_idx_05a27a05\""
+        ]
+      }
+    ]
+  },
+  {
+    "id": "index.tutorAchievementVerificationAudit.tutorAchievementVerificationAudit_reviewerId_idx_25a27b4e",
+    "label": "Create index \"tutorAchievementVerificationAudit_reviewerId_idx_25a27b4e\" on \"tutorAchievementVerificationAudit\"",
+    "operationClass": "additive",
+    "target": {
+      "id": "postgres",
+      "details": {
+        "schema": "public",
+        "objectType": "index",
+        "name": "tutorAchievementVerificationAudit_reviewerId_idx_25a27b4e",
+        "table": "tutorAchievementVerificationAudit"
+      }
+    },
+    "precheck": [
+      {
+        "description": "ensure index \"tutorAchievementVerificationAudit_reviewerId_idx_25a27b4e\" does not exist",
+        "sql": "SELECT (to_regclass($1)) IS NULL AS \"result\"",
+        "params": [
+          "\"public\".\"tutorAchievementVerificationAudit_reviewerId_idx_25a27b4e\""
+        ]
+      }
+    ],
+    "execute": [
+      {
+        "description": "create index \"tutorAchievementVerificationAudit_reviewerId_idx_25a27b4e\"",
+        "sql": "CREATE INDEX \"tutorAchievementVerificationAudit_reviewerId_idx_25a27b4e\" ON \"public\".\"tutorAchievementVerificationAudit\" (\"reviewerId\")",
+        "params": []
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "verify index \"tutorAchievementVerificationAudit_reviewerId_idx_25a27b4e\" exists",
+        "sql": "SELECT (to_regclass($1)) IS NOT NULL AS \"result\"",
+        "params": [
+          "\"public\".\"tutorAchievementVerificationAudit_reviewerId_idx_25a27b4e\""
+        ]
+      }
+    ]
+  },
+  {
+    "id": "foreignKey.tutorAchievementVerificationAudit.tutorAchievementVerificationAudit_achievementId_fkey",
+    "label": "Add foreign key \"tutorAchievementVerificationAudit_achievementId_fkey\" on \"tutorAchievementVerificationAudit\"",
+    "operationClass": "additive",
+    "target": {
+      "id": "postgres",
+      "details": {
+        "schema": "public",
+        "objectType": "foreignKey",
+        "name": "tutorAchievementVerificationAudit_achievementId_fkey",
+        "table": "tutorAchievementVerificationAudit"
+      }
+    },
+    "precheck": [
+      {
+        "description": "ensure FK \"tutorAchievementVerificationAudit_achievementId_fkey\" does not exist",
+        "sql": "SELECT NOT EXISTS (SELECT 1 AS \"one\" FROM \"pg_constraint\" AS \"c\" INNER JOIN \"pg_namespace\" AS \"n\" ON \"n\".\"oid\" = \"c\".\"connamespace\" WHERE (\"c\".\"conname\" = $1 AND \"n\".\"nspname\" = $2 AND \"c\".\"conrelid\" = to_regclass($3))) AS \"result\"",
+        "params": [
+          "tutorAchievementVerificationAudit_achievementId_fkey",
+          "public",
+          "\"public\".\"tutorAchievementVerificationAudit\""
+        ]
+      }
+    ],
+    "execute": [
+      {
+        "description": "add FK \"tutorAchievementVerificationAudit_achievementId_fkey\"",
+        "sql": "ALTER TABLE \"public\".\"tutorAchievementVerificationAudit\"\nADD CONSTRAINT \"tutorAchievementVerificationAudit_achievementId_fkey\"\nFOREIGN KEY (\"achievementId\")\nREFERENCES \"public\".\"tutorAchievement\" (\"id\")"
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "verify FK \"tutorAchievementVerificationAudit_achievementId_fkey\" exists",
+        "sql": "SELECT EXISTS (SELECT 1 AS \"one\" FROM \"pg_constraint\" AS \"c\" INNER JOIN \"pg_namespace\" AS \"n\" ON \"n\".\"oid\" = \"c\".\"connamespace\" WHERE (\"c\".\"conname\" = $1 AND \"n\".\"nspname\" = $2 AND \"c\".\"conrelid\" = to_regclass($3))) AS \"result\"",
+        "params": [
+          "tutorAchievementVerificationAudit_achievementId_fkey",
+          "public",
+          "\"public\".\"tutorAchievementVerificationAudit\""
+        ]
+      }
+    ]
+  },
+  {
+    "id": "foreignKey.tutorAchievementVerificationAudit.tutorAchievementVerificationAudit_reviewerId_fkey",
+    "label": "Add foreign key \"tutorAchievementVerificationAudit_reviewerId_fkey\" on \"tutorAchievementVerificationAudit\"",
+    "operationClass": "additive",
+    "target": {
+      "id": "postgres",
+      "details": {
+        "schema": "public",
+        "objectType": "foreignKey",
+        "name": "tutorAchievementVerificationAudit_reviewerId_fkey",
+        "table": "tutorAchievementVerificationAudit"
+      }
+    },
+    "precheck": [
+      {
+        "description": "ensure FK \"tutorAchievementVerificationAudit_reviewerId_fkey\" does not exist",
+        "sql": "SELECT NOT EXISTS (SELECT 1 AS \"one\" FROM \"pg_constraint\" AS \"c\" INNER JOIN \"pg_namespace\" AS \"n\" ON \"n\".\"oid\" = \"c\".\"connamespace\" WHERE (\"c\".\"conname\" = $1 AND \"n\".\"nspname\" = $2 AND \"c\".\"conrelid\" = to_regclass($3))) AS \"result\"",
+        "params": [
+          "tutorAchievementVerificationAudit_reviewerId_fkey",
+          "public",
+          "\"public\".\"tutorAchievementVerificationAudit\""
+        ]
+      }
+    ],
+    "execute": [
+      {
+        "description": "add FK \"tutorAchievementVerificationAudit_reviewerId_fkey\"",
+        "sql": "ALTER TABLE \"public\".\"tutorAchievementVerificationAudit\"\nADD CONSTRAINT \"tutorAchievementVerificationAudit_reviewerId_fkey\"\nFOREIGN KEY (\"reviewerId\")\nREFERENCES \"public\".\"user\" (\"id\")"
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "verify FK \"tutorAchievementVerificationAudit_reviewerId_fkey\" exists",
+        "sql": "SELECT EXISTS (SELECT 1 AS \"one\" FROM \"pg_constraint\" AS \"c\" INNER JOIN \"pg_namespace\" AS \"n\" ON \"n\".\"oid\" = \"c\".\"connamespace\" WHERE (\"c\".\"conname\" = $1 AND \"n\".\"nspname\" = $2 AND \"c\".\"conrelid\" = to_regclass($3))) AS \"result\"",
+        "params": [
+          "tutorAchievementVerificationAudit_reviewerId_fkey",
+          "public",
+          "\"public\".\"tutorAchievementVerificationAudit\""
+        ]
+      }
+    ]
+  }
+]

@@ -1,0 +1,398 @@
+[
+  {
+    "id": "table.tutorQuestionBankItem",
+    "label": "Create table \"tutorQuestionBankItem\"",
+    "summary": "Creates table \"tutorQuestionBankItem\"",
+    "operationClass": "additive",
+    "target": {
+      "id": "postgres",
+      "details": {
+        "schema": "public",
+        "objectType": "table",
+        "name": "tutorQuestionBankItem"
+      }
+    },
+    "precheck": [
+      {
+        "description": "ensure table \"tutorQuestionBankItem\" does not exist",
+        "sql": "SELECT (to_regclass($1)) IS NULL AS \"result\"",
+        "params": [
+          "\"public\".\"tutorQuestionBankItem\""
+        ]
+      }
+    ],
+    "execute": [
+      {
+        "description": "create table \"tutorQuestionBankItem\"",
+        "sql": "CREATE TABLE \"public\".\"tutorQuestionBankItem\" (\n  \"className\" text,\n  \"createdAt\" timestamptz DEFAULT (now()) NOT NULL,\n  \"difficulty\" text,\n  \"explanation\" text,\n  \"id\" text NOT NULL,\n  \"marks\" int4 DEFAULT 1 NOT NULL,\n  \"negativeMarks\" int4 DEFAULT 0 NOT NULL,\n  \"prompt\" text NOT NULL,\n  \"subject\" text,\n  \"topic\" text,\n  \"tutorId\" text NOT NULL,\n  \"type\" text NOT NULL,\n  \"updatedAt\" timestamptz DEFAULT (now()) NOT NULL,\n  PRIMARY KEY (\"id\"),\n  CONSTRAINT \"tutorQuestionBankItem_type_check_b329c087\" CHECK (\"type\" IN ('MCQ_SINGLE', 'MCQ_MULTIPLE', 'SHORT_ANSWER', 'LONG_ANSWER', 'NUMERICAL', 'IMAGE_BASED'))\n)",
+        "params": []
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "verify table \"tutorQuestionBankItem\" exists",
+        "sql": "SELECT (to_regclass($1)) IS NOT NULL AS \"result\"",
+        "params": [
+          "\"public\".\"tutorQuestionBankItem\""
+        ]
+      }
+    ]
+  },
+  {
+    "id": "table.tutorQuestionBankOption",
+    "label": "Create table \"tutorQuestionBankOption\"",
+    "summary": "Creates table \"tutorQuestionBankOption\"",
+    "operationClass": "additive",
+    "target": {
+      "id": "postgres",
+      "details": {
+        "schema": "public",
+        "objectType": "table",
+        "name": "tutorQuestionBankOption"
+      }
+    },
+    "precheck": [
+      {
+        "description": "ensure table \"tutorQuestionBankOption\" does not exist",
+        "sql": "SELECT (to_regclass($1)) IS NULL AS \"result\"",
+        "params": [
+          "\"public\".\"tutorQuestionBankOption\""
+        ]
+      }
+    ],
+    "execute": [
+      {
+        "description": "create table \"tutorQuestionBankOption\"",
+        "sql": "CREATE TABLE \"public\".\"tutorQuestionBankOption\" (\n  \"createdAt\" timestamptz DEFAULT (now()) NOT NULL,\n  \"id\" text NOT NULL,\n  \"isCorrect\" bool DEFAULT false NOT NULL,\n  \"position\" int4 DEFAULT 0 NOT NULL,\n  \"questionId\" text NOT NULL,\n  \"text\" text NOT NULL,\n  PRIMARY KEY (\"id\")\n)",
+        "params": []
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "verify table \"tutorQuestionBankOption\" exists",
+        "sql": "SELECT (to_regclass($1)) IS NOT NULL AS \"result\"",
+        "params": [
+          "\"public\".\"tutorQuestionBankOption\""
+        ]
+      }
+    ]
+  },
+  {
+    "id": "index.tutorQuestionBankItem.tutorQuestionBankItem_tutorId_createdAt_idx_80deb345",
+    "label": "Create index \"tutorQuestionBankItem_tutorId_createdAt_idx_80deb345\" on \"tutorQuestionBankItem\"",
+    "operationClass": "additive",
+    "target": {
+      "id": "postgres",
+      "details": {
+        "schema": "public",
+        "objectType": "index",
+        "name": "tutorQuestionBankItem_tutorId_createdAt_idx_80deb345",
+        "table": "tutorQuestionBankItem"
+      }
+    },
+    "precheck": [
+      {
+        "description": "ensure index \"tutorQuestionBankItem_tutorId_createdAt_idx_80deb345\" does not exist",
+        "sql": "SELECT (to_regclass($1)) IS NULL AS \"result\"",
+        "params": [
+          "\"public\".\"tutorQuestionBankItem_tutorId_createdAt_idx_80deb345\""
+        ]
+      }
+    ],
+    "execute": [
+      {
+        "description": "create index \"tutorQuestionBankItem_tutorId_createdAt_idx_80deb345\"",
+        "sql": "CREATE INDEX \"tutorQuestionBankItem_tutorId_createdAt_idx_80deb345\" ON \"public\".\"tutorQuestionBankItem\" (\"tutorId\", \"createdAt\")",
+        "params": []
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "verify index \"tutorQuestionBankItem_tutorId_createdAt_idx_80deb345\" exists",
+        "sql": "SELECT (to_regclass($1)) IS NOT NULL AS \"result\"",
+        "params": [
+          "\"public\".\"tutorQuestionBankItem_tutorId_createdAt_idx_80deb345\""
+        ]
+      }
+    ]
+  },
+  {
+    "id": "index.tutorQuestionBankItem.tutorQuestionBankItem_tutorId_idx_b1180547",
+    "label": "Create index \"tutorQuestionBankItem_tutorId_idx_b1180547\" on \"tutorQuestionBankItem\"",
+    "operationClass": "additive",
+    "target": {
+      "id": "postgres",
+      "details": {
+        "schema": "public",
+        "objectType": "index",
+        "name": "tutorQuestionBankItem_tutorId_idx_b1180547",
+        "table": "tutorQuestionBankItem"
+      }
+    },
+    "precheck": [
+      {
+        "description": "ensure index \"tutorQuestionBankItem_tutorId_idx_b1180547\" does not exist",
+        "sql": "SELECT (to_regclass($1)) IS NULL AS \"result\"",
+        "params": [
+          "\"public\".\"tutorQuestionBankItem_tutorId_idx_b1180547\""
+        ]
+      }
+    ],
+    "execute": [
+      {
+        "description": "create index \"tutorQuestionBankItem_tutorId_idx_b1180547\"",
+        "sql": "CREATE INDEX \"tutorQuestionBankItem_tutorId_idx_b1180547\" ON \"public\".\"tutorQuestionBankItem\" (\"tutorId\")",
+        "params": []
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "verify index \"tutorQuestionBankItem_tutorId_idx_b1180547\" exists",
+        "sql": "SELECT (to_regclass($1)) IS NOT NULL AS \"result\"",
+        "params": [
+          "\"public\".\"tutorQuestionBankItem_tutorId_idx_b1180547\""
+        ]
+      }
+    ]
+  },
+  {
+    "id": "index.tutorQuestionBankItem.tutorQuestionBankItem_tutorId_subject_className_idx_3c94439c",
+    "label": "Create index \"tutorQuestionBankItem_tutorId_subject_className_idx_3c94439c\" on \"tutorQuestionBankItem\"",
+    "operationClass": "additive",
+    "target": {
+      "id": "postgres",
+      "details": {
+        "schema": "public",
+        "objectType": "index",
+        "name": "tutorQuestionBankItem_tutorId_subject_className_idx_3c94439c",
+        "table": "tutorQuestionBankItem"
+      }
+    },
+    "precheck": [
+      {
+        "description": "ensure index \"tutorQuestionBankItem_tutorId_subject_className_idx_3c94439c\" does not exist",
+        "sql": "SELECT (to_regclass($1)) IS NULL AS \"result\"",
+        "params": [
+          "\"public\".\"tutorQuestionBankItem_tutorId_subject_className_idx_3c94439c\""
+        ]
+      }
+    ],
+    "execute": [
+      {
+        "description": "create index \"tutorQuestionBankItem_tutorId_subject_className_idx_3c94439c\"",
+        "sql": "CREATE INDEX \"tutorQuestionBankItem_tutorId_subject_className_idx_3c94439c\" ON \"public\".\"tutorQuestionBankItem\" (\"tutorId\", \"subject\", \"className\")",
+        "params": []
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "verify index \"tutorQuestionBankItem_tutorId_subject_className_idx_3c94439c\" exists",
+        "sql": "SELECT (to_regclass($1)) IS NOT NULL AS \"result\"",
+        "params": [
+          "\"public\".\"tutorQuestionBankItem_tutorId_subject_className_idx_3c94439c\""
+        ]
+      }
+    ]
+  },
+  {
+    "id": "index.tutorQuestionBankItem.tutorQuestionBankItem_tutorId_topic_idx_4313b774",
+    "label": "Create index \"tutorQuestionBankItem_tutorId_topic_idx_4313b774\" on \"tutorQuestionBankItem\"",
+    "operationClass": "additive",
+    "target": {
+      "id": "postgres",
+      "details": {
+        "schema": "public",
+        "objectType": "index",
+        "name": "tutorQuestionBankItem_tutorId_topic_idx_4313b774",
+        "table": "tutorQuestionBankItem"
+      }
+    },
+    "precheck": [
+      {
+        "description": "ensure index \"tutorQuestionBankItem_tutorId_topic_idx_4313b774\" does not exist",
+        "sql": "SELECT (to_regclass($1)) IS NULL AS \"result\"",
+        "params": [
+          "\"public\".\"tutorQuestionBankItem_tutorId_topic_idx_4313b774\""
+        ]
+      }
+    ],
+    "execute": [
+      {
+        "description": "create index \"tutorQuestionBankItem_tutorId_topic_idx_4313b774\"",
+        "sql": "CREATE INDEX \"tutorQuestionBankItem_tutorId_topic_idx_4313b774\" ON \"public\".\"tutorQuestionBankItem\" (\"tutorId\", \"topic\")",
+        "params": []
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "verify index \"tutorQuestionBankItem_tutorId_topic_idx_4313b774\" exists",
+        "sql": "SELECT (to_regclass($1)) IS NOT NULL AS \"result\"",
+        "params": [
+          "\"public\".\"tutorQuestionBankItem_tutorId_topic_idx_4313b774\""
+        ]
+      }
+    ]
+  },
+  {
+    "id": "index.tutorQuestionBankOption.tutorQuestionBankOption_questionId_idx_fdb42076",
+    "label": "Create index \"tutorQuestionBankOption_questionId_idx_fdb42076\" on \"tutorQuestionBankOption\"",
+    "operationClass": "additive",
+    "target": {
+      "id": "postgres",
+      "details": {
+        "schema": "public",
+        "objectType": "index",
+        "name": "tutorQuestionBankOption_questionId_idx_fdb42076",
+        "table": "tutorQuestionBankOption"
+      }
+    },
+    "precheck": [
+      {
+        "description": "ensure index \"tutorQuestionBankOption_questionId_idx_fdb42076\" does not exist",
+        "sql": "SELECT (to_regclass($1)) IS NULL AS \"result\"",
+        "params": [
+          "\"public\".\"tutorQuestionBankOption_questionId_idx_fdb42076\""
+        ]
+      }
+    ],
+    "execute": [
+      {
+        "description": "create index \"tutorQuestionBankOption_questionId_idx_fdb42076\"",
+        "sql": "CREATE INDEX \"tutorQuestionBankOption_questionId_idx_fdb42076\" ON \"public\".\"tutorQuestionBankOption\" (\"questionId\")",
+        "params": []
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "verify index \"tutorQuestionBankOption_questionId_idx_fdb42076\" exists",
+        "sql": "SELECT (to_regclass($1)) IS NOT NULL AS \"result\"",
+        "params": [
+          "\"public\".\"tutorQuestionBankOption_questionId_idx_fdb42076\""
+        ]
+      }
+    ]
+  },
+  {
+    "id": "index.tutorQuestionBankOption.tutorQuestionBankOption_questionId_position_idx_c9fa0f13",
+    "label": "Create index \"tutorQuestionBankOption_questionId_position_idx_c9fa0f13\" on \"tutorQuestionBankOption\"",
+    "operationClass": "additive",
+    "target": {
+      "id": "postgres",
+      "details": {
+        "schema": "public",
+        "objectType": "index",
+        "name": "tutorQuestionBankOption_questionId_position_idx_c9fa0f13",
+        "table": "tutorQuestionBankOption"
+      }
+    },
+    "precheck": [
+      {
+        "description": "ensure index \"tutorQuestionBankOption_questionId_position_idx_c9fa0f13\" does not exist",
+        "sql": "SELECT (to_regclass($1)) IS NULL AS \"result\"",
+        "params": [
+          "\"public\".\"tutorQuestionBankOption_questionId_position_idx_c9fa0f13\""
+        ]
+      }
+    ],
+    "execute": [
+      {
+        "description": "create index \"tutorQuestionBankOption_questionId_position_idx_c9fa0f13\"",
+        "sql": "CREATE INDEX \"tutorQuestionBankOption_questionId_position_idx_c9fa0f13\" ON \"public\".\"tutorQuestionBankOption\" (\"questionId\", \"position\")",
+        "params": []
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "verify index \"tutorQuestionBankOption_questionId_position_idx_c9fa0f13\" exists",
+        "sql": "SELECT (to_regclass($1)) IS NOT NULL AS \"result\"",
+        "params": [
+          "\"public\".\"tutorQuestionBankOption_questionId_position_idx_c9fa0f13\""
+        ]
+      }
+    ]
+  },
+  {
+    "id": "foreignKey.tutorQuestionBankItem.tutorQuestionBankItem_tutorId_fkey",
+    "label": "Add foreign key \"tutorQuestionBankItem_tutorId_fkey\" on \"tutorQuestionBankItem\"",
+    "operationClass": "additive",
+    "target": {
+      "id": "postgres",
+      "details": {
+        "schema": "public",
+        "objectType": "foreignKey",
+        "name": "tutorQuestionBankItem_tutorId_fkey",
+        "table": "tutorQuestionBankItem"
+      }
+    },
+    "precheck": [
+      {
+        "description": "ensure FK \"tutorQuestionBankItem_tutorId_fkey\" does not exist",
+        "sql": "SELECT NOT EXISTS (SELECT 1 AS \"one\" FROM \"pg_constraint\" AS \"c\" INNER JOIN \"pg_namespace\" AS \"n\" ON \"n\".\"oid\" = \"c\".\"connamespace\" WHERE (\"c\".\"conname\" = $1 AND \"n\".\"nspname\" = $2 AND \"c\".\"conrelid\" = to_regclass($3))) AS \"result\"",
+        "params": [
+          "tutorQuestionBankItem_tutorId_fkey",
+          "public",
+          "\"public\".\"tutorQuestionBankItem\""
+        ]
+      }
+    ],
+    "execute": [
+      {
+        "description": "add FK \"tutorQuestionBankItem_tutorId_fkey\"",
+        "sql": "ALTER TABLE \"public\".\"tutorQuestionBankItem\"\nADD CONSTRAINT \"tutorQuestionBankItem_tutorId_fkey\"\nFOREIGN KEY (\"tutorId\")\nREFERENCES \"public\".\"user\" (\"id\")"
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "verify FK \"tutorQuestionBankItem_tutorId_fkey\" exists",
+        "sql": "SELECT EXISTS (SELECT 1 AS \"one\" FROM \"pg_constraint\" AS \"c\" INNER JOIN \"pg_namespace\" AS \"n\" ON \"n\".\"oid\" = \"c\".\"connamespace\" WHERE (\"c\".\"conname\" = $1 AND \"n\".\"nspname\" = $2 AND \"c\".\"conrelid\" = to_regclass($3))) AS \"result\"",
+        "params": [
+          "tutorQuestionBankItem_tutorId_fkey",
+          "public",
+          "\"public\".\"tutorQuestionBankItem\""
+        ]
+      }
+    ]
+  },
+  {
+    "id": "foreignKey.tutorQuestionBankOption.tutorQuestionBankOption_questionId_fkey",
+    "label": "Add foreign key \"tutorQuestionBankOption_questionId_fkey\" on \"tutorQuestionBankOption\"",
+    "operationClass": "additive",
+    "target": {
+      "id": "postgres",
+      "details": {
+        "schema": "public",
+        "objectType": "foreignKey",
+        "name": "tutorQuestionBankOption_questionId_fkey",
+        "table": "tutorQuestionBankOption"
+      }
+    },
+    "precheck": [
+      {
+        "description": "ensure FK \"tutorQuestionBankOption_questionId_fkey\" does not exist",
+        "sql": "SELECT NOT EXISTS (SELECT 1 AS \"one\" FROM \"pg_constraint\" AS \"c\" INNER JOIN \"pg_namespace\" AS \"n\" ON \"n\".\"oid\" = \"c\".\"connamespace\" WHERE (\"c\".\"conname\" = $1 AND \"n\".\"nspname\" = $2 AND \"c\".\"conrelid\" = to_regclass($3))) AS \"result\"",
+        "params": [
+          "tutorQuestionBankOption_questionId_fkey",
+          "public",
+          "\"public\".\"tutorQuestionBankOption\""
+        ]
+      }
+    ],
+    "execute": [
+      {
+        "description": "add FK \"tutorQuestionBankOption_questionId_fkey\"",
+        "sql": "ALTER TABLE \"public\".\"tutorQuestionBankOption\"\nADD CONSTRAINT \"tutorQuestionBankOption_questionId_fkey\"\nFOREIGN KEY (\"questionId\")\nREFERENCES \"public\".\"tutorQuestionBankItem\" (\"id\")"
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "verify FK \"tutorQuestionBankOption_questionId_fkey\" exists",
+        "sql": "SELECT EXISTS (SELECT 1 AS \"one\" FROM \"pg_constraint\" AS \"c\" INNER JOIN \"pg_namespace\" AS \"n\" ON \"n\".\"oid\" = \"c\".\"connamespace\" WHERE (\"c\".\"conname\" = $1 AND \"n\".\"nspname\" = $2 AND \"c\".\"conrelid\" = to_regclass($3))) AS \"result\"",
+        "params": [
+          "tutorQuestionBankOption_questionId_fkey",
+          "public",
+          "\"public\".\"tutorQuestionBankOption\""
+        ]
+      }
+    ]
+  }
+]

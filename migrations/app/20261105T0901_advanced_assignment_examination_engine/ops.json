@@ -1,0 +1,1571 @@
+[
+  {
+    "id": "table.assignmentAnswer",
+    "label": "Create table \"assignmentAnswer\"",
+    "summary": "Creates table \"assignmentAnswer\"",
+    "operationClass": "additive",
+    "target": {
+      "id": "postgres",
+      "details": {
+        "schema": "public",
+        "objectType": "table",
+        "name": "assignmentAnswer"
+      }
+    },
+    "precheck": [
+      {
+        "description": "ensure table \"assignmentAnswer\" does not exist",
+        "sql": "SELECT (to_regclass($1)) IS NULL AS \"result\"",
+        "params": [
+          "\"public\".\"assignmentAnswer\""
+        ]
+      }
+    ],
+    "execute": [
+      {
+        "description": "create table \"assignmentAnswer\"",
+        "sql": "CREATE TABLE \"public\".\"assignmentAnswer\" (\n  \"answerText\" text,\n  \"attemptId\" text NOT NULL,\n  \"createdAt\" timestamptz DEFAULT (now()) NOT NULL,\n  \"feedback\" text,\n  \"id\" text NOT NULL,\n  \"isCorrect\" bool,\n  \"marksAwarded\" int4,\n  \"questionId\" text NOT NULL,\n  \"selectedOptionId\" text,\n  \"updatedAt\" timestamptz DEFAULT (now()) NOT NULL,\n  PRIMARY KEY (\"id\")\n)",
+        "params": []
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "verify table \"assignmentAnswer\" exists",
+        "sql": "SELECT (to_regclass($1)) IS NOT NULL AS \"result\"",
+        "params": [
+          "\"public\".\"assignmentAnswer\""
+        ]
+      }
+    ]
+  },
+  {
+    "id": "table.assignmentAttachment",
+    "label": "Create table \"assignmentAttachment\"",
+    "summary": "Creates table \"assignmentAttachment\"",
+    "operationClass": "additive",
+    "target": {
+      "id": "postgres",
+      "details": {
+        "schema": "public",
+        "objectType": "table",
+        "name": "assignmentAttachment"
+      }
+    },
+    "precheck": [
+      {
+        "description": "ensure table \"assignmentAttachment\" does not exist",
+        "sql": "SELECT (to_regclass($1)) IS NULL AS \"result\"",
+        "params": [
+          "\"public\".\"assignmentAttachment\""
+        ]
+      }
+    ],
+    "execute": [
+      {
+        "description": "create table \"assignmentAttachment\"",
+        "sql": "CREATE TABLE \"public\".\"assignmentAttachment\" (\n  \"assignmentId\" text NOT NULL,\n  \"bucket\" text NOT NULL,\n  \"createdAt\" timestamptz DEFAULT (now()) NOT NULL,\n  \"id\" text NOT NULL,\n  \"mimeType\" text NOT NULL,\n  \"originalFilename\" text NOT NULL,\n  \"sizeBytes\" int4 NOT NULL,\n  \"storagePath\" text NOT NULL,\n  \"type\" text NOT NULL,\n  \"uploadedById\" text NOT NULL,\n  PRIMARY KEY (\"id\"),\n  CONSTRAINT \"assignmentAttachment_type_check_32f6fbc6\" CHECK (\"type\" IN ('QUESTION_PDF', 'RESOURCE', 'QUESTION_IMAGE'))\n)",
+        "params": []
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "verify table \"assignmentAttachment\" exists",
+        "sql": "SELECT (to_regclass($1)) IS NOT NULL AS \"result\"",
+        "params": [
+          "\"public\".\"assignmentAttachment\""
+        ]
+      }
+    ]
+  },
+  {
+    "id": "table.assignmentAttempt",
+    "label": "Create table \"assignmentAttempt\"",
+    "summary": "Creates table \"assignmentAttempt\"",
+    "operationClass": "additive",
+    "target": {
+      "id": "postgres",
+      "details": {
+        "schema": "public",
+        "objectType": "table",
+        "name": "assignmentAttempt"
+      }
+    },
+    "precheck": [
+      {
+        "description": "ensure table \"assignmentAttempt\" does not exist",
+        "sql": "SELECT (to_regclass($1)) IS NULL AS \"result\"",
+        "params": [
+          "\"public\".\"assignmentAttempt\""
+        ]
+      }
+    ],
+    "execute": [
+      {
+        "description": "create table \"assignmentAttempt\"",
+        "sql": "CREATE TABLE \"public\".\"assignmentAttempt\" (\n  \"assignmentId\" text NOT NULL,\n  \"attemptNumber\" int4 DEFAULT 1 NOT NULL,\n  \"createdAt\" timestamptz DEFAULT (now()) NOT NULL,\n  \"expiresAt\" timestamptz,\n  \"id\" text NOT NULL,\n  \"maxScore\" int4,\n  \"score\" int4,\n  \"startedAt\" timestamptz DEFAULT (now()) NOT NULL,\n  \"status\" text DEFAULT 'IN_PROGRESS' NOT NULL,\n  \"studentId\" text NOT NULL,\n  \"submittedAt\" timestamptz,\n  \"updatedAt\" timestamptz DEFAULT (now()) NOT NULL,\n  PRIMARY KEY (\"id\"),\n  CONSTRAINT \"assignmentAttempt_status_check_b4fcc1f2\" CHECK (\"status\" IN ('IN_PROGRESS', 'SUBMITTED', 'AUTO_SUBMITTED', 'EVALUATED'))\n)",
+        "params": []
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "verify table \"assignmentAttempt\" exists",
+        "sql": "SELECT (to_regclass($1)) IS NOT NULL AS \"result\"",
+        "params": [
+          "\"public\".\"assignmentAttempt\""
+        ]
+      }
+    ]
+  },
+  {
+    "id": "table.assignmentExtractionJob",
+    "label": "Create table \"assignmentExtractionJob\"",
+    "summary": "Creates table \"assignmentExtractionJob\"",
+    "operationClass": "additive",
+    "target": {
+      "id": "postgres",
+      "details": {
+        "schema": "public",
+        "objectType": "table",
+        "name": "assignmentExtractionJob"
+      }
+    },
+    "precheck": [
+      {
+        "description": "ensure table \"assignmentExtractionJob\" does not exist",
+        "sql": "SELECT (to_regclass($1)) IS NULL AS \"result\"",
+        "params": [
+          "\"public\".\"assignmentExtractionJob\""
+        ]
+      }
+    ],
+    "execute": [
+      {
+        "description": "create table \"assignmentExtractionJob\"",
+        "sql": "CREATE TABLE \"public\".\"assignmentExtractionJob\" (\n  \"assignmentId\" text NOT NULL,\n  \"attachmentId\" text NOT NULL,\n  \"createdAt\" timestamptz DEFAULT (now()) NOT NULL,\n  \"errorMessage\" text,\n  \"extractedText\" text,\n  \"id\" text NOT NULL,\n  \"reviewedAt\" timestamptz,\n  \"reviewedById\" text,\n  \"status\" text DEFAULT 'PENDING' NOT NULL,\n  \"updatedAt\" timestamptz DEFAULT (now()) NOT NULL,\n  PRIMARY KEY (\"id\"),\n  CONSTRAINT \"assignmentExtractionJob_status_check_d9d215d1\" CHECK (\"status\" IN ('PENDING', 'PROCESSING', 'NEEDS_REVIEW', 'APPROVED', 'FAILED'))\n)",
+        "params": []
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "verify table \"assignmentExtractionJob\" exists",
+        "sql": "SELECT (to_regclass($1)) IS NOT NULL AS \"result\"",
+        "params": [
+          "\"public\".\"assignmentExtractionJob\""
+        ]
+      }
+    ]
+  },
+  {
+    "id": "table.assignmentQuestion",
+    "label": "Create table \"assignmentQuestion\"",
+    "summary": "Creates table \"assignmentQuestion\"",
+    "operationClass": "additive",
+    "target": {
+      "id": "postgres",
+      "details": {
+        "schema": "public",
+        "objectType": "table",
+        "name": "assignmentQuestion"
+      }
+    },
+    "precheck": [
+      {
+        "description": "ensure table \"assignmentQuestion\" does not exist",
+        "sql": "SELECT (to_regclass($1)) IS NULL AS \"result\"",
+        "params": [
+          "\"public\".\"assignmentQuestion\""
+        ]
+      }
+    ],
+    "execute": [
+      {
+        "description": "create table \"assignmentQuestion\"",
+        "sql": "CREATE TABLE \"public\".\"assignmentQuestion\" (\n  \"assignmentId\" text NOT NULL,\n  \"createdAt\" timestamptz DEFAULT (now()) NOT NULL,\n  \"explanation\" text,\n  \"id\" text NOT NULL,\n  \"isRequired\" bool DEFAULT true NOT NULL,\n  \"marks\" int4 DEFAULT 1 NOT NULL,\n  \"negativeMarks\" int4 DEFAULT 0 NOT NULL,\n  \"position\" int4 DEFAULT 0 NOT NULL,\n  \"prompt\" text NOT NULL,\n  \"type\" text NOT NULL,\n  \"updatedAt\" timestamptz DEFAULT (now()) NOT NULL,\n  PRIMARY KEY (\"id\"),\n  CONSTRAINT \"assignmentQuestion_type_check_0d30212a\" CHECK (\"type\" IN ('MCQ', 'SHORT_ANSWER', 'LONG_ANSWER', 'NUMERICAL', 'IMAGE_BASED'))\n)",
+        "params": []
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "verify table \"assignmentQuestion\" exists",
+        "sql": "SELECT (to_regclass($1)) IS NOT NULL AS \"result\"",
+        "params": [
+          "\"public\".\"assignmentQuestion\""
+        ]
+      }
+    ]
+  },
+  {
+    "id": "table.assignmentQuestionOption",
+    "label": "Create table \"assignmentQuestionOption\"",
+    "summary": "Creates table \"assignmentQuestionOption\"",
+    "operationClass": "additive",
+    "target": {
+      "id": "postgres",
+      "details": {
+        "schema": "public",
+        "objectType": "table",
+        "name": "assignmentQuestionOption"
+      }
+    },
+    "precheck": [
+      {
+        "description": "ensure table \"assignmentQuestionOption\" does not exist",
+        "sql": "SELECT (to_regclass($1)) IS NULL AS \"result\"",
+        "params": [
+          "\"public\".\"assignmentQuestionOption\""
+        ]
+      }
+    ],
+    "execute": [
+      {
+        "description": "create table \"assignmentQuestionOption\"",
+        "sql": "CREATE TABLE \"public\".\"assignmentQuestionOption\" (\n  \"createdAt\" timestamptz DEFAULT (now()) NOT NULL,\n  \"id\" text NOT NULL,\n  \"isCorrect\" bool DEFAULT false NOT NULL,\n  \"position\" int4 DEFAULT 0 NOT NULL,\n  \"questionId\" text NOT NULL,\n  \"text\" text NOT NULL,\n  PRIMARY KEY (\"id\")\n)",
+        "params": []
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "verify table \"assignmentQuestionOption\" exists",
+        "sql": "SELECT (to_regclass($1)) IS NOT NULL AS \"result\"",
+        "params": [
+          "\"public\".\"assignmentQuestionOption\""
+        ]
+      }
+    ]
+  },
+  {
+    "id": "unique.assignmentAnswer.assignmentAnswer_attemptId_questionId_key",
+    "label": "Add unique constraint on \"assignmentAnswer\" (attemptId, questionId)",
+    "operationClass": "additive",
+    "target": {
+      "id": "postgres",
+      "details": {
+        "schema": "public",
+        "objectType": "unique",
+        "name": "assignmentAnswer_attemptId_questionId_key",
+        "table": "assignmentAnswer"
+      }
+    },
+    "precheck": [
+      {
+        "description": "ensure constraint \"assignmentAnswer_attemptId_questionId_key\" does not exist",
+        "sql": "SELECT NOT EXISTS (SELECT 1 AS \"one\" FROM \"pg_constraint\" AS \"c\" INNER JOIN \"pg_namespace\" AS \"n\" ON \"n\".\"oid\" = \"c\".\"connamespace\" WHERE (\"c\".\"conname\" = $1 AND \"n\".\"nspname\" = $2 AND \"c\".\"conrelid\" = to_regclass($3))) AS \"result\"",
+        "params": [
+          "assignmentAnswer_attemptId_questionId_key",
+          "public",
+          "\"public\".\"assignmentAnswer\""
+        ]
+      }
+    ],
+    "execute": [
+      {
+        "description": "add unique constraint \"assignmentAnswer_attemptId_questionId_key\"",
+        "sql": "ALTER TABLE \"public\".\"assignmentAnswer\" ADD CONSTRAINT \"assignmentAnswer_attemptId_questionId_key\" UNIQUE (\"attemptId\", \"questionId\")"
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "verify constraint \"assignmentAnswer_attemptId_questionId_key\" exists",
+        "sql": "SELECT EXISTS (SELECT 1 AS \"one\" FROM \"pg_constraint\" AS \"c\" INNER JOIN \"pg_namespace\" AS \"n\" ON \"n\".\"oid\" = \"c\".\"connamespace\" WHERE (\"c\".\"conname\" = $1 AND \"n\".\"nspname\" = $2 AND \"c\".\"conrelid\" = to_regclass($3))) AS \"result\"",
+        "params": [
+          "assignmentAnswer_attemptId_questionId_key",
+          "public",
+          "\"public\".\"assignmentAnswer\""
+        ]
+      }
+    ]
+  },
+  {
+    "id": "unique.assignmentAttachment.assignmentAttachment_storagePath_key",
+    "label": "Add unique constraint on \"assignmentAttachment\" (storagePath)",
+    "operationClass": "additive",
+    "target": {
+      "id": "postgres",
+      "details": {
+        "schema": "public",
+        "objectType": "unique",
+        "name": "assignmentAttachment_storagePath_key",
+        "table": "assignmentAttachment"
+      }
+    },
+    "precheck": [
+      {
+        "description": "ensure constraint \"assignmentAttachment_storagePath_key\" does not exist",
+        "sql": "SELECT NOT EXISTS (SELECT 1 AS \"one\" FROM \"pg_constraint\" AS \"c\" INNER JOIN \"pg_namespace\" AS \"n\" ON \"n\".\"oid\" = \"c\".\"connamespace\" WHERE (\"c\".\"conname\" = $1 AND \"n\".\"nspname\" = $2 AND \"c\".\"conrelid\" = to_regclass($3))) AS \"result\"",
+        "params": [
+          "assignmentAttachment_storagePath_key",
+          "public",
+          "\"public\".\"assignmentAttachment\""
+        ]
+      }
+    ],
+    "execute": [
+      {
+        "description": "add unique constraint \"assignmentAttachment_storagePath_key\"",
+        "sql": "ALTER TABLE \"public\".\"assignmentAttachment\" ADD CONSTRAINT \"assignmentAttachment_storagePath_key\" UNIQUE (\"storagePath\")"
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "verify constraint \"assignmentAttachment_storagePath_key\" exists",
+        "sql": "SELECT EXISTS (SELECT 1 AS \"one\" FROM \"pg_constraint\" AS \"c\" INNER JOIN \"pg_namespace\" AS \"n\" ON \"n\".\"oid\" = \"c\".\"connamespace\" WHERE (\"c\".\"conname\" = $1 AND \"n\".\"nspname\" = $2 AND \"c\".\"conrelid\" = to_regclass($3))) AS \"result\"",
+        "params": [
+          "assignmentAttachment_storagePath_key",
+          "public",
+          "\"public\".\"assignmentAttachment\""
+        ]
+      }
+    ]
+  },
+  {
+    "id": "unique.assignmentAttempt.assignmentAttempt_assignmentId_studentId_attemptNumber_key",
+    "label": "Add unique constraint on \"assignmentAttempt\" (assignmentId, studentId, attemptNumber)",
+    "operationClass": "additive",
+    "target": {
+      "id": "postgres",
+      "details": {
+        "schema": "public",
+        "objectType": "unique",
+        "name": "assignmentAttempt_assignmentId_studentId_attemptNumber_key",
+        "table": "assignmentAttempt"
+      }
+    },
+    "precheck": [
+      {
+        "description": "ensure constraint \"assignmentAttempt_assignmentId_studentId_attemptNumber_key\" does not exist",
+        "sql": "SELECT NOT EXISTS (SELECT 1 AS \"one\" FROM \"pg_constraint\" AS \"c\" INNER JOIN \"pg_namespace\" AS \"n\" ON \"n\".\"oid\" = \"c\".\"connamespace\" WHERE (\"c\".\"conname\" = $1 AND \"n\".\"nspname\" = $2 AND \"c\".\"conrelid\" = to_regclass($3))) AS \"result\"",
+        "params": [
+          "assignmentAttempt_assignmentId_studentId_attemptNumber_key",
+          "public",
+          "\"public\".\"assignmentAttempt\""
+        ]
+      }
+    ],
+    "execute": [
+      {
+        "description": "add unique constraint \"assignmentAttempt_assignmentId_studentId_attemptNumber_key\"",
+        "sql": "ALTER TABLE \"public\".\"assignmentAttempt\" ADD CONSTRAINT \"assignmentAttempt_assignmentId_studentId_attemptNumber_key\" UNIQUE (\"assignmentId\", \"studentId\", \"attemptNumber\")"
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "verify constraint \"assignmentAttempt_assignmentId_studentId_attemptNumber_key\" exists",
+        "sql": "SELECT EXISTS (SELECT 1 AS \"one\" FROM \"pg_constraint\" AS \"c\" INNER JOIN \"pg_namespace\" AS \"n\" ON \"n\".\"oid\" = \"c\".\"connamespace\" WHERE (\"c\".\"conname\" = $1 AND \"n\".\"nspname\" = $2 AND \"c\".\"conrelid\" = to_regclass($3))) AS \"result\"",
+        "params": [
+          "assignmentAttempt_assignmentId_studentId_attemptNumber_key",
+          "public",
+          "\"public\".\"assignmentAttempt\""
+        ]
+      }
+    ]
+  },
+  {
+    "id": "unique.assignmentExtractionJob.assignmentExtractionJob_attachmentId_key",
+    "label": "Add unique constraint on \"assignmentExtractionJob\" (attachmentId)",
+    "operationClass": "additive",
+    "target": {
+      "id": "postgres",
+      "details": {
+        "schema": "public",
+        "objectType": "unique",
+        "name": "assignmentExtractionJob_attachmentId_key",
+        "table": "assignmentExtractionJob"
+      }
+    },
+    "precheck": [
+      {
+        "description": "ensure constraint \"assignmentExtractionJob_attachmentId_key\" does not exist",
+        "sql": "SELECT NOT EXISTS (SELECT 1 AS \"one\" FROM \"pg_constraint\" AS \"c\" INNER JOIN \"pg_namespace\" AS \"n\" ON \"n\".\"oid\" = \"c\".\"connamespace\" WHERE (\"c\".\"conname\" = $1 AND \"n\".\"nspname\" = $2 AND \"c\".\"conrelid\" = to_regclass($3))) AS \"result\"",
+        "params": [
+          "assignmentExtractionJob_attachmentId_key",
+          "public",
+          "\"public\".\"assignmentExtractionJob\""
+        ]
+      }
+    ],
+    "execute": [
+      {
+        "description": "add unique constraint \"assignmentExtractionJob_attachmentId_key\"",
+        "sql": "ALTER TABLE \"public\".\"assignmentExtractionJob\" ADD CONSTRAINT \"assignmentExtractionJob_attachmentId_key\" UNIQUE (\"attachmentId\")"
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "verify constraint \"assignmentExtractionJob_attachmentId_key\" exists",
+        "sql": "SELECT EXISTS (SELECT 1 AS \"one\" FROM \"pg_constraint\" AS \"c\" INNER JOIN \"pg_namespace\" AS \"n\" ON \"n\".\"oid\" = \"c\".\"connamespace\" WHERE (\"c\".\"conname\" = $1 AND \"n\".\"nspname\" = $2 AND \"c\".\"conrelid\" = to_regclass($3))) AS \"result\"",
+        "params": [
+          "assignmentExtractionJob_attachmentId_key",
+          "public",
+          "\"public\".\"assignmentExtractionJob\""
+        ]
+      }
+    ]
+  },
+  {
+    "id": "index.assignmentAnswer.assignmentAnswer_attemptId_idx_94f50eb9",
+    "label": "Create index \"assignmentAnswer_attemptId_idx_94f50eb9\" on \"assignmentAnswer\"",
+    "operationClass": "additive",
+    "target": {
+      "id": "postgres",
+      "details": {
+        "schema": "public",
+        "objectType": "index",
+        "name": "assignmentAnswer_attemptId_idx_94f50eb9",
+        "table": "assignmentAnswer"
+      }
+    },
+    "precheck": [
+      {
+        "description": "ensure index \"assignmentAnswer_attemptId_idx_94f50eb9\" does not exist",
+        "sql": "SELECT (to_regclass($1)) IS NULL AS \"result\"",
+        "params": [
+          "\"public\".\"assignmentAnswer_attemptId_idx_94f50eb9\""
+        ]
+      }
+    ],
+    "execute": [
+      {
+        "description": "create index \"assignmentAnswer_attemptId_idx_94f50eb9\"",
+        "sql": "CREATE INDEX \"assignmentAnswer_attemptId_idx_94f50eb9\" ON \"public\".\"assignmentAnswer\" (\"attemptId\")",
+        "params": []
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "verify index \"assignmentAnswer_attemptId_idx_94f50eb9\" exists",
+        "sql": "SELECT (to_regclass($1)) IS NOT NULL AS \"result\"",
+        "params": [
+          "\"public\".\"assignmentAnswer_attemptId_idx_94f50eb9\""
+        ]
+      }
+    ]
+  },
+  {
+    "id": "index.assignmentAnswer.assignmentAnswer_questionId_idx_fdb42076",
+    "label": "Create index \"assignmentAnswer_questionId_idx_fdb42076\" on \"assignmentAnswer\"",
+    "operationClass": "additive",
+    "target": {
+      "id": "postgres",
+      "details": {
+        "schema": "public",
+        "objectType": "index",
+        "name": "assignmentAnswer_questionId_idx_fdb42076",
+        "table": "assignmentAnswer"
+      }
+    },
+    "precheck": [
+      {
+        "description": "ensure index \"assignmentAnswer_questionId_idx_fdb42076\" does not exist",
+        "sql": "SELECT (to_regclass($1)) IS NULL AS \"result\"",
+        "params": [
+          "\"public\".\"assignmentAnswer_questionId_idx_fdb42076\""
+        ]
+      }
+    ],
+    "execute": [
+      {
+        "description": "create index \"assignmentAnswer_questionId_idx_fdb42076\"",
+        "sql": "CREATE INDEX \"assignmentAnswer_questionId_idx_fdb42076\" ON \"public\".\"assignmentAnswer\" (\"questionId\")",
+        "params": []
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "verify index \"assignmentAnswer_questionId_idx_fdb42076\" exists",
+        "sql": "SELECT (to_regclass($1)) IS NOT NULL AS \"result\"",
+        "params": [
+          "\"public\".\"assignmentAnswer_questionId_idx_fdb42076\""
+        ]
+      }
+    ]
+  },
+  {
+    "id": "index.assignmentAnswer.assignmentAnswer_selectedOptionId_idx_945b4851",
+    "label": "Create index \"assignmentAnswer_selectedOptionId_idx_945b4851\" on \"assignmentAnswer\"",
+    "operationClass": "additive",
+    "target": {
+      "id": "postgres",
+      "details": {
+        "schema": "public",
+        "objectType": "index",
+        "name": "assignmentAnswer_selectedOptionId_idx_945b4851",
+        "table": "assignmentAnswer"
+      }
+    },
+    "precheck": [
+      {
+        "description": "ensure index \"assignmentAnswer_selectedOptionId_idx_945b4851\" does not exist",
+        "sql": "SELECT (to_regclass($1)) IS NULL AS \"result\"",
+        "params": [
+          "\"public\".\"assignmentAnswer_selectedOptionId_idx_945b4851\""
+        ]
+      }
+    ],
+    "execute": [
+      {
+        "description": "create index \"assignmentAnswer_selectedOptionId_idx_945b4851\"",
+        "sql": "CREATE INDEX \"assignmentAnswer_selectedOptionId_idx_945b4851\" ON \"public\".\"assignmentAnswer\" (\"selectedOptionId\")",
+        "params": []
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "verify index \"assignmentAnswer_selectedOptionId_idx_945b4851\" exists",
+        "sql": "SELECT (to_regclass($1)) IS NOT NULL AS \"result\"",
+        "params": [
+          "\"public\".\"assignmentAnswer_selectedOptionId_idx_945b4851\""
+        ]
+      }
+    ]
+  },
+  {
+    "id": "index.assignmentAttachment.assignmentAttachment_assignmentId_createdAt_idx_ecf88dbd",
+    "label": "Create index \"assignmentAttachment_assignmentId_createdAt_idx_ecf88dbd\" on \"assignmentAttachment\"",
+    "operationClass": "additive",
+    "target": {
+      "id": "postgres",
+      "details": {
+        "schema": "public",
+        "objectType": "index",
+        "name": "assignmentAttachment_assignmentId_createdAt_idx_ecf88dbd",
+        "table": "assignmentAttachment"
+      }
+    },
+    "precheck": [
+      {
+        "description": "ensure index \"assignmentAttachment_assignmentId_createdAt_idx_ecf88dbd\" does not exist",
+        "sql": "SELECT (to_regclass($1)) IS NULL AS \"result\"",
+        "params": [
+          "\"public\".\"assignmentAttachment_assignmentId_createdAt_idx_ecf88dbd\""
+        ]
+      }
+    ],
+    "execute": [
+      {
+        "description": "create index \"assignmentAttachment_assignmentId_createdAt_idx_ecf88dbd\"",
+        "sql": "CREATE INDEX \"assignmentAttachment_assignmentId_createdAt_idx_ecf88dbd\" ON \"public\".\"assignmentAttachment\" (\"assignmentId\", \"createdAt\")",
+        "params": []
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "verify index \"assignmentAttachment_assignmentId_createdAt_idx_ecf88dbd\" exists",
+        "sql": "SELECT (to_regclass($1)) IS NOT NULL AS \"result\"",
+        "params": [
+          "\"public\".\"assignmentAttachment_assignmentId_createdAt_idx_ecf88dbd\""
+        ]
+      }
+    ]
+  },
+  {
+    "id": "index.assignmentAttachment.assignmentAttachment_assignmentId_idx_8cfb4ac4",
+    "label": "Create index \"assignmentAttachment_assignmentId_idx_8cfb4ac4\" on \"assignmentAttachment\"",
+    "operationClass": "additive",
+    "target": {
+      "id": "postgres",
+      "details": {
+        "schema": "public",
+        "objectType": "index",
+        "name": "assignmentAttachment_assignmentId_idx_8cfb4ac4",
+        "table": "assignmentAttachment"
+      }
+    },
+    "precheck": [
+      {
+        "description": "ensure index \"assignmentAttachment_assignmentId_idx_8cfb4ac4\" does not exist",
+        "sql": "SELECT (to_regclass($1)) IS NULL AS \"result\"",
+        "params": [
+          "\"public\".\"assignmentAttachment_assignmentId_idx_8cfb4ac4\""
+        ]
+      }
+    ],
+    "execute": [
+      {
+        "description": "create index \"assignmentAttachment_assignmentId_idx_8cfb4ac4\"",
+        "sql": "CREATE INDEX \"assignmentAttachment_assignmentId_idx_8cfb4ac4\" ON \"public\".\"assignmentAttachment\" (\"assignmentId\")",
+        "params": []
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "verify index \"assignmentAttachment_assignmentId_idx_8cfb4ac4\" exists",
+        "sql": "SELECT (to_regclass($1)) IS NOT NULL AS \"result\"",
+        "params": [
+          "\"public\".\"assignmentAttachment_assignmentId_idx_8cfb4ac4\""
+        ]
+      }
+    ]
+  },
+  {
+    "id": "index.assignmentAttachment.assignmentAttachment_uploadedById_idx_b92fad21",
+    "label": "Create index \"assignmentAttachment_uploadedById_idx_b92fad21\" on \"assignmentAttachment\"",
+    "operationClass": "additive",
+    "target": {
+      "id": "postgres",
+      "details": {
+        "schema": "public",
+        "objectType": "index",
+        "name": "assignmentAttachment_uploadedById_idx_b92fad21",
+        "table": "assignmentAttachment"
+      }
+    },
+    "precheck": [
+      {
+        "description": "ensure index \"assignmentAttachment_uploadedById_idx_b92fad21\" does not exist",
+        "sql": "SELECT (to_regclass($1)) IS NULL AS \"result\"",
+        "params": [
+          "\"public\".\"assignmentAttachment_uploadedById_idx_b92fad21\""
+        ]
+      }
+    ],
+    "execute": [
+      {
+        "description": "create index \"assignmentAttachment_uploadedById_idx_b92fad21\"",
+        "sql": "CREATE INDEX \"assignmentAttachment_uploadedById_idx_b92fad21\" ON \"public\".\"assignmentAttachment\" (\"uploadedById\")",
+        "params": []
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "verify index \"assignmentAttachment_uploadedById_idx_b92fad21\" exists",
+        "sql": "SELECT (to_regclass($1)) IS NOT NULL AS \"result\"",
+        "params": [
+          "\"public\".\"assignmentAttachment_uploadedById_idx_b92fad21\""
+        ]
+      }
+    ]
+  },
+  {
+    "id": "index.assignmentAttempt.assignmentAttempt_assignmentId_idx_8cfb4ac4",
+    "label": "Create index \"assignmentAttempt_assignmentId_idx_8cfb4ac4\" on \"assignmentAttempt\"",
+    "operationClass": "additive",
+    "target": {
+      "id": "postgres",
+      "details": {
+        "schema": "public",
+        "objectType": "index",
+        "name": "assignmentAttempt_assignmentId_idx_8cfb4ac4",
+        "table": "assignmentAttempt"
+      }
+    },
+    "precheck": [
+      {
+        "description": "ensure index \"assignmentAttempt_assignmentId_idx_8cfb4ac4\" does not exist",
+        "sql": "SELECT (to_regclass($1)) IS NULL AS \"result\"",
+        "params": [
+          "\"public\".\"assignmentAttempt_assignmentId_idx_8cfb4ac4\""
+        ]
+      }
+    ],
+    "execute": [
+      {
+        "description": "create index \"assignmentAttempt_assignmentId_idx_8cfb4ac4\"",
+        "sql": "CREATE INDEX \"assignmentAttempt_assignmentId_idx_8cfb4ac4\" ON \"public\".\"assignmentAttempt\" (\"assignmentId\")",
+        "params": []
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "verify index \"assignmentAttempt_assignmentId_idx_8cfb4ac4\" exists",
+        "sql": "SELECT (to_regclass($1)) IS NOT NULL AS \"result\"",
+        "params": [
+          "\"public\".\"assignmentAttempt_assignmentId_idx_8cfb4ac4\""
+        ]
+      }
+    ]
+  },
+  {
+    "id": "index.assignmentAttempt.assignmentAttempt_assignmentId_status_idx_8cae306c",
+    "label": "Create index \"assignmentAttempt_assignmentId_status_idx_8cae306c\" on \"assignmentAttempt\"",
+    "operationClass": "additive",
+    "target": {
+      "id": "postgres",
+      "details": {
+        "schema": "public",
+        "objectType": "index",
+        "name": "assignmentAttempt_assignmentId_status_idx_8cae306c",
+        "table": "assignmentAttempt"
+      }
+    },
+    "precheck": [
+      {
+        "description": "ensure index \"assignmentAttempt_assignmentId_status_idx_8cae306c\" does not exist",
+        "sql": "SELECT (to_regclass($1)) IS NULL AS \"result\"",
+        "params": [
+          "\"public\".\"assignmentAttempt_assignmentId_status_idx_8cae306c\""
+        ]
+      }
+    ],
+    "execute": [
+      {
+        "description": "create index \"assignmentAttempt_assignmentId_status_idx_8cae306c\"",
+        "sql": "CREATE INDEX \"assignmentAttempt_assignmentId_status_idx_8cae306c\" ON \"public\".\"assignmentAttempt\" (\"assignmentId\", \"status\")",
+        "params": []
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "verify index \"assignmentAttempt_assignmentId_status_idx_8cae306c\" exists",
+        "sql": "SELECT (to_regclass($1)) IS NOT NULL AS \"result\"",
+        "params": [
+          "\"public\".\"assignmentAttempt_assignmentId_status_idx_8cae306c\""
+        ]
+      }
+    ]
+  },
+  {
+    "id": "index.assignmentAttempt.assignmentAttempt_studentId_idx_bf255322",
+    "label": "Create index \"assignmentAttempt_studentId_idx_bf255322\" on \"assignmentAttempt\"",
+    "operationClass": "additive",
+    "target": {
+      "id": "postgres",
+      "details": {
+        "schema": "public",
+        "objectType": "index",
+        "name": "assignmentAttempt_studentId_idx_bf255322",
+        "table": "assignmentAttempt"
+      }
+    },
+    "precheck": [
+      {
+        "description": "ensure index \"assignmentAttempt_studentId_idx_bf255322\" does not exist",
+        "sql": "SELECT (to_regclass($1)) IS NULL AS \"result\"",
+        "params": [
+          "\"public\".\"assignmentAttempt_studentId_idx_bf255322\""
+        ]
+      }
+    ],
+    "execute": [
+      {
+        "description": "create index \"assignmentAttempt_studentId_idx_bf255322\"",
+        "sql": "CREATE INDEX \"assignmentAttempt_studentId_idx_bf255322\" ON \"public\".\"assignmentAttempt\" (\"studentId\")",
+        "params": []
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "verify index \"assignmentAttempt_studentId_idx_bf255322\" exists",
+        "sql": "SELECT (to_regclass($1)) IS NOT NULL AS \"result\"",
+        "params": [
+          "\"public\".\"assignmentAttempt_studentId_idx_bf255322\""
+        ]
+      }
+    ]
+  },
+  {
+    "id": "index.assignmentAttempt.assignmentAttempt_studentId_status_idx_0e4b9127",
+    "label": "Create index \"assignmentAttempt_studentId_status_idx_0e4b9127\" on \"assignmentAttempt\"",
+    "operationClass": "additive",
+    "target": {
+      "id": "postgres",
+      "details": {
+        "schema": "public",
+        "objectType": "index",
+        "name": "assignmentAttempt_studentId_status_idx_0e4b9127",
+        "table": "assignmentAttempt"
+      }
+    },
+    "precheck": [
+      {
+        "description": "ensure index \"assignmentAttempt_studentId_status_idx_0e4b9127\" does not exist",
+        "sql": "SELECT (to_regclass($1)) IS NULL AS \"result\"",
+        "params": [
+          "\"public\".\"assignmentAttempt_studentId_status_idx_0e4b9127\""
+        ]
+      }
+    ],
+    "execute": [
+      {
+        "description": "create index \"assignmentAttempt_studentId_status_idx_0e4b9127\"",
+        "sql": "CREATE INDEX \"assignmentAttempt_studentId_status_idx_0e4b9127\" ON \"public\".\"assignmentAttempt\" (\"studentId\", \"status\")",
+        "params": []
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "verify index \"assignmentAttempt_studentId_status_idx_0e4b9127\" exists",
+        "sql": "SELECT (to_regclass($1)) IS NOT NULL AS \"result\"",
+        "params": [
+          "\"public\".\"assignmentAttempt_studentId_status_idx_0e4b9127\""
+        ]
+      }
+    ]
+  },
+  {
+    "id": "index.assignmentExtractionJob.assignmentExtractionJob_assignmentId_idx_8cfb4ac4",
+    "label": "Create index \"assignmentExtractionJob_assignmentId_idx_8cfb4ac4\" on \"assignmentExtractionJob\"",
+    "operationClass": "additive",
+    "target": {
+      "id": "postgres",
+      "details": {
+        "schema": "public",
+        "objectType": "index",
+        "name": "assignmentExtractionJob_assignmentId_idx_8cfb4ac4",
+        "table": "assignmentExtractionJob"
+      }
+    },
+    "precheck": [
+      {
+        "description": "ensure index \"assignmentExtractionJob_assignmentId_idx_8cfb4ac4\" does not exist",
+        "sql": "SELECT (to_regclass($1)) IS NULL AS \"result\"",
+        "params": [
+          "\"public\".\"assignmentExtractionJob_assignmentId_idx_8cfb4ac4\""
+        ]
+      }
+    ],
+    "execute": [
+      {
+        "description": "create index \"assignmentExtractionJob_assignmentId_idx_8cfb4ac4\"",
+        "sql": "CREATE INDEX \"assignmentExtractionJob_assignmentId_idx_8cfb4ac4\" ON \"public\".\"assignmentExtractionJob\" (\"assignmentId\")",
+        "params": []
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "verify index \"assignmentExtractionJob_assignmentId_idx_8cfb4ac4\" exists",
+        "sql": "SELECT (to_regclass($1)) IS NOT NULL AS \"result\"",
+        "params": [
+          "\"public\".\"assignmentExtractionJob_assignmentId_idx_8cfb4ac4\""
+        ]
+      }
+    ]
+  },
+  {
+    "id": "index.assignmentExtractionJob.assignmentExtractionJob_assignmentId_status_idx_8cae306c",
+    "label": "Create index \"assignmentExtractionJob_assignmentId_status_idx_8cae306c\" on \"assignmentExtractionJob\"",
+    "operationClass": "additive",
+    "target": {
+      "id": "postgres",
+      "details": {
+        "schema": "public",
+        "objectType": "index",
+        "name": "assignmentExtractionJob_assignmentId_status_idx_8cae306c",
+        "table": "assignmentExtractionJob"
+      }
+    },
+    "precheck": [
+      {
+        "description": "ensure index \"assignmentExtractionJob_assignmentId_status_idx_8cae306c\" does not exist",
+        "sql": "SELECT (to_regclass($1)) IS NULL AS \"result\"",
+        "params": [
+          "\"public\".\"assignmentExtractionJob_assignmentId_status_idx_8cae306c\""
+        ]
+      }
+    ],
+    "execute": [
+      {
+        "description": "create index \"assignmentExtractionJob_assignmentId_status_idx_8cae306c\"",
+        "sql": "CREATE INDEX \"assignmentExtractionJob_assignmentId_status_idx_8cae306c\" ON \"public\".\"assignmentExtractionJob\" (\"assignmentId\", \"status\")",
+        "params": []
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "verify index \"assignmentExtractionJob_assignmentId_status_idx_8cae306c\" exists",
+        "sql": "SELECT (to_regclass($1)) IS NOT NULL AS \"result\"",
+        "params": [
+          "\"public\".\"assignmentExtractionJob_assignmentId_status_idx_8cae306c\""
+        ]
+      }
+    ]
+  },
+  {
+    "id": "index.assignmentExtractionJob.assignmentExtractionJob_reviewedById_idx_e2835478",
+    "label": "Create index \"assignmentExtractionJob_reviewedById_idx_e2835478\" on \"assignmentExtractionJob\"",
+    "operationClass": "additive",
+    "target": {
+      "id": "postgres",
+      "details": {
+        "schema": "public",
+        "objectType": "index",
+        "name": "assignmentExtractionJob_reviewedById_idx_e2835478",
+        "table": "assignmentExtractionJob"
+      }
+    },
+    "precheck": [
+      {
+        "description": "ensure index \"assignmentExtractionJob_reviewedById_idx_e2835478\" does not exist",
+        "sql": "SELECT (to_regclass($1)) IS NULL AS \"result\"",
+        "params": [
+          "\"public\".\"assignmentExtractionJob_reviewedById_idx_e2835478\""
+        ]
+      }
+    ],
+    "execute": [
+      {
+        "description": "create index \"assignmentExtractionJob_reviewedById_idx_e2835478\"",
+        "sql": "CREATE INDEX \"assignmentExtractionJob_reviewedById_idx_e2835478\" ON \"public\".\"assignmentExtractionJob\" (\"reviewedById\")",
+        "params": []
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "verify index \"assignmentExtractionJob_reviewedById_idx_e2835478\" exists",
+        "sql": "SELECT (to_regclass($1)) IS NOT NULL AS \"result\"",
+        "params": [
+          "\"public\".\"assignmentExtractionJob_reviewedById_idx_e2835478\""
+        ]
+      }
+    ]
+  },
+  {
+    "id": "index.assignmentQuestion.assignmentQuestion_assignmentId_idx_8cfb4ac4",
+    "label": "Create index \"assignmentQuestion_assignmentId_idx_8cfb4ac4\" on \"assignmentQuestion\"",
+    "operationClass": "additive",
+    "target": {
+      "id": "postgres",
+      "details": {
+        "schema": "public",
+        "objectType": "index",
+        "name": "assignmentQuestion_assignmentId_idx_8cfb4ac4",
+        "table": "assignmentQuestion"
+      }
+    },
+    "precheck": [
+      {
+        "description": "ensure index \"assignmentQuestion_assignmentId_idx_8cfb4ac4\" does not exist",
+        "sql": "SELECT (to_regclass($1)) IS NULL AS \"result\"",
+        "params": [
+          "\"public\".\"assignmentQuestion_assignmentId_idx_8cfb4ac4\""
+        ]
+      }
+    ],
+    "execute": [
+      {
+        "description": "create index \"assignmentQuestion_assignmentId_idx_8cfb4ac4\"",
+        "sql": "CREATE INDEX \"assignmentQuestion_assignmentId_idx_8cfb4ac4\" ON \"public\".\"assignmentQuestion\" (\"assignmentId\")",
+        "params": []
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "verify index \"assignmentQuestion_assignmentId_idx_8cfb4ac4\" exists",
+        "sql": "SELECT (to_regclass($1)) IS NOT NULL AS \"result\"",
+        "params": [
+          "\"public\".\"assignmentQuestion_assignmentId_idx_8cfb4ac4\""
+        ]
+      }
+    ]
+  },
+  {
+    "id": "index.assignmentQuestion.assignmentQuestion_assignmentId_position_idx_3dc94773",
+    "label": "Create index \"assignmentQuestion_assignmentId_position_idx_3dc94773\" on \"assignmentQuestion\"",
+    "operationClass": "additive",
+    "target": {
+      "id": "postgres",
+      "details": {
+        "schema": "public",
+        "objectType": "index",
+        "name": "assignmentQuestion_assignmentId_position_idx_3dc94773",
+        "table": "assignmentQuestion"
+      }
+    },
+    "precheck": [
+      {
+        "description": "ensure index \"assignmentQuestion_assignmentId_position_idx_3dc94773\" does not exist",
+        "sql": "SELECT (to_regclass($1)) IS NULL AS \"result\"",
+        "params": [
+          "\"public\".\"assignmentQuestion_assignmentId_position_idx_3dc94773\""
+        ]
+      }
+    ],
+    "execute": [
+      {
+        "description": "create index \"assignmentQuestion_assignmentId_position_idx_3dc94773\"",
+        "sql": "CREATE INDEX \"assignmentQuestion_assignmentId_position_idx_3dc94773\" ON \"public\".\"assignmentQuestion\" (\"assignmentId\", \"position\")",
+        "params": []
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "verify index \"assignmentQuestion_assignmentId_position_idx_3dc94773\" exists",
+        "sql": "SELECT (to_regclass($1)) IS NOT NULL AS \"result\"",
+        "params": [
+          "\"public\".\"assignmentQuestion_assignmentId_position_idx_3dc94773\""
+        ]
+      }
+    ]
+  },
+  {
+    "id": "index.assignmentQuestionOption.assignmentQuestionOption_questionId_idx_fdb42076",
+    "label": "Create index \"assignmentQuestionOption_questionId_idx_fdb42076\" on \"assignmentQuestionOption\"",
+    "operationClass": "additive",
+    "target": {
+      "id": "postgres",
+      "details": {
+        "schema": "public",
+        "objectType": "index",
+        "name": "assignmentQuestionOption_questionId_idx_fdb42076",
+        "table": "assignmentQuestionOption"
+      }
+    },
+    "precheck": [
+      {
+        "description": "ensure index \"assignmentQuestionOption_questionId_idx_fdb42076\" does not exist",
+        "sql": "SELECT (to_regclass($1)) IS NULL AS \"result\"",
+        "params": [
+          "\"public\".\"assignmentQuestionOption_questionId_idx_fdb42076\""
+        ]
+      }
+    ],
+    "execute": [
+      {
+        "description": "create index \"assignmentQuestionOption_questionId_idx_fdb42076\"",
+        "sql": "CREATE INDEX \"assignmentQuestionOption_questionId_idx_fdb42076\" ON \"public\".\"assignmentQuestionOption\" (\"questionId\")",
+        "params": []
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "verify index \"assignmentQuestionOption_questionId_idx_fdb42076\" exists",
+        "sql": "SELECT (to_regclass($1)) IS NOT NULL AS \"result\"",
+        "params": [
+          "\"public\".\"assignmentQuestionOption_questionId_idx_fdb42076\""
+        ]
+      }
+    ]
+  },
+  {
+    "id": "index.assignmentQuestionOption.assignmentQuestionOption_questionId_position_idx_c9fa0f13",
+    "label": "Create index \"assignmentQuestionOption_questionId_position_idx_c9fa0f13\" on \"assignmentQuestionOption\"",
+    "operationClass": "additive",
+    "target": {
+      "id": "postgres",
+      "details": {
+        "schema": "public",
+        "objectType": "index",
+        "name": "assignmentQuestionOption_questionId_position_idx_c9fa0f13",
+        "table": "assignmentQuestionOption"
+      }
+    },
+    "precheck": [
+      {
+        "description": "ensure index \"assignmentQuestionOption_questionId_position_idx_c9fa0f13\" does not exist",
+        "sql": "SELECT (to_regclass($1)) IS NULL AS \"result\"",
+        "params": [
+          "\"public\".\"assignmentQuestionOption_questionId_position_idx_c9fa0f13\""
+        ]
+      }
+    ],
+    "execute": [
+      {
+        "description": "create index \"assignmentQuestionOption_questionId_position_idx_c9fa0f13\"",
+        "sql": "CREATE INDEX \"assignmentQuestionOption_questionId_position_idx_c9fa0f13\" ON \"public\".\"assignmentQuestionOption\" (\"questionId\", \"position\")",
+        "params": []
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "verify index \"assignmentQuestionOption_questionId_position_idx_c9fa0f13\" exists",
+        "sql": "SELECT (to_regclass($1)) IS NOT NULL AS \"result\"",
+        "params": [
+          "\"public\".\"assignmentQuestionOption_questionId_position_idx_c9fa0f13\""
+        ]
+      }
+    ]
+  },
+  {
+    "id": "foreignKey.assignmentAnswer.assignmentAnswer_attemptId_fkey",
+    "label": "Add foreign key \"assignmentAnswer_attemptId_fkey\" on \"assignmentAnswer\"",
+    "operationClass": "additive",
+    "target": {
+      "id": "postgres",
+      "details": {
+        "schema": "public",
+        "objectType": "foreignKey",
+        "name": "assignmentAnswer_attemptId_fkey",
+        "table": "assignmentAnswer"
+      }
+    },
+    "precheck": [
+      {
+        "description": "ensure FK \"assignmentAnswer_attemptId_fkey\" does not exist",
+        "sql": "SELECT NOT EXISTS (SELECT 1 AS \"one\" FROM \"pg_constraint\" AS \"c\" INNER JOIN \"pg_namespace\" AS \"n\" ON \"n\".\"oid\" = \"c\".\"connamespace\" WHERE (\"c\".\"conname\" = $1 AND \"n\".\"nspname\" = $2 AND \"c\".\"conrelid\" = to_regclass($3))) AS \"result\"",
+        "params": [
+          "assignmentAnswer_attemptId_fkey",
+          "public",
+          "\"public\".\"assignmentAnswer\""
+        ]
+      }
+    ],
+    "execute": [
+      {
+        "description": "add FK \"assignmentAnswer_attemptId_fkey\"",
+        "sql": "ALTER TABLE \"public\".\"assignmentAnswer\"\nADD CONSTRAINT \"assignmentAnswer_attemptId_fkey\"\nFOREIGN KEY (\"attemptId\")\nREFERENCES \"public\".\"assignmentAttempt\" (\"id\")"
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "verify FK \"assignmentAnswer_attemptId_fkey\" exists",
+        "sql": "SELECT EXISTS (SELECT 1 AS \"one\" FROM \"pg_constraint\" AS \"c\" INNER JOIN \"pg_namespace\" AS \"n\" ON \"n\".\"oid\" = \"c\".\"connamespace\" WHERE (\"c\".\"conname\" = $1 AND \"n\".\"nspname\" = $2 AND \"c\".\"conrelid\" = to_regclass($3))) AS \"result\"",
+        "params": [
+          "assignmentAnswer_attemptId_fkey",
+          "public",
+          "\"public\".\"assignmentAnswer\""
+        ]
+      }
+    ]
+  },
+  {
+    "id": "foreignKey.assignmentAnswer.assignmentAnswer_questionId_fkey",
+    "label": "Add foreign key \"assignmentAnswer_questionId_fkey\" on \"assignmentAnswer\"",
+    "operationClass": "additive",
+    "target": {
+      "id": "postgres",
+      "details": {
+        "schema": "public",
+        "objectType": "foreignKey",
+        "name": "assignmentAnswer_questionId_fkey",
+        "table": "assignmentAnswer"
+      }
+    },
+    "precheck": [
+      {
+        "description": "ensure FK \"assignmentAnswer_questionId_fkey\" does not exist",
+        "sql": "SELECT NOT EXISTS (SELECT 1 AS \"one\" FROM \"pg_constraint\" AS \"c\" INNER JOIN \"pg_namespace\" AS \"n\" ON \"n\".\"oid\" = \"c\".\"connamespace\" WHERE (\"c\".\"conname\" = $1 AND \"n\".\"nspname\" = $2 AND \"c\".\"conrelid\" = to_regclass($3))) AS \"result\"",
+        "params": [
+          "assignmentAnswer_questionId_fkey",
+          "public",
+          "\"public\".\"assignmentAnswer\""
+        ]
+      }
+    ],
+    "execute": [
+      {
+        "description": "add FK \"assignmentAnswer_questionId_fkey\"",
+        "sql": "ALTER TABLE \"public\".\"assignmentAnswer\"\nADD CONSTRAINT \"assignmentAnswer_questionId_fkey\"\nFOREIGN KEY (\"questionId\")\nREFERENCES \"public\".\"assignmentQuestion\" (\"id\")"
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "verify FK \"assignmentAnswer_questionId_fkey\" exists",
+        "sql": "SELECT EXISTS (SELECT 1 AS \"one\" FROM \"pg_constraint\" AS \"c\" INNER JOIN \"pg_namespace\" AS \"n\" ON \"n\".\"oid\" = \"c\".\"connamespace\" WHERE (\"c\".\"conname\" = $1 AND \"n\".\"nspname\" = $2 AND \"c\".\"conrelid\" = to_regclass($3))) AS \"result\"",
+        "params": [
+          "assignmentAnswer_questionId_fkey",
+          "public",
+          "\"public\".\"assignmentAnswer\""
+        ]
+      }
+    ]
+  },
+  {
+    "id": "foreignKey.assignmentAnswer.assignmentAnswer_selectedOptionId_fkey",
+    "label": "Add foreign key \"assignmentAnswer_selectedOptionId_fkey\" on \"assignmentAnswer\"",
+    "operationClass": "additive",
+    "target": {
+      "id": "postgres",
+      "details": {
+        "schema": "public",
+        "objectType": "foreignKey",
+        "name": "assignmentAnswer_selectedOptionId_fkey",
+        "table": "assignmentAnswer"
+      }
+    },
+    "precheck": [
+      {
+        "description": "ensure FK \"assignmentAnswer_selectedOptionId_fkey\" does not exist",
+        "sql": "SELECT NOT EXISTS (SELECT 1 AS \"one\" FROM \"pg_constraint\" AS \"c\" INNER JOIN \"pg_namespace\" AS \"n\" ON \"n\".\"oid\" = \"c\".\"connamespace\" WHERE (\"c\".\"conname\" = $1 AND \"n\".\"nspname\" = $2 AND \"c\".\"conrelid\" = to_regclass($3))) AS \"result\"",
+        "params": [
+          "assignmentAnswer_selectedOptionId_fkey",
+          "public",
+          "\"public\".\"assignmentAnswer\""
+        ]
+      }
+    ],
+    "execute": [
+      {
+        "description": "add FK \"assignmentAnswer_selectedOptionId_fkey\"",
+        "sql": "ALTER TABLE \"public\".\"assignmentAnswer\"\nADD CONSTRAINT \"assignmentAnswer_selectedOptionId_fkey\"\nFOREIGN KEY (\"selectedOptionId\")\nREFERENCES \"public\".\"assignmentQuestionOption\" (\"id\")"
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "verify FK \"assignmentAnswer_selectedOptionId_fkey\" exists",
+        "sql": "SELECT EXISTS (SELECT 1 AS \"one\" FROM \"pg_constraint\" AS \"c\" INNER JOIN \"pg_namespace\" AS \"n\" ON \"n\".\"oid\" = \"c\".\"connamespace\" WHERE (\"c\".\"conname\" = $1 AND \"n\".\"nspname\" = $2 AND \"c\".\"conrelid\" = to_regclass($3))) AS \"result\"",
+        "params": [
+          "assignmentAnswer_selectedOptionId_fkey",
+          "public",
+          "\"public\".\"assignmentAnswer\""
+        ]
+      }
+    ]
+  },
+  {
+    "id": "foreignKey.assignmentAttachment.assignmentAttachment_assignmentId_fkey",
+    "label": "Add foreign key \"assignmentAttachment_assignmentId_fkey\" on \"assignmentAttachment\"",
+    "operationClass": "additive",
+    "target": {
+      "id": "postgres",
+      "details": {
+        "schema": "public",
+        "objectType": "foreignKey",
+        "name": "assignmentAttachment_assignmentId_fkey",
+        "table": "assignmentAttachment"
+      }
+    },
+    "precheck": [
+      {
+        "description": "ensure FK \"assignmentAttachment_assignmentId_fkey\" does not exist",
+        "sql": "SELECT NOT EXISTS (SELECT 1 AS \"one\" FROM \"pg_constraint\" AS \"c\" INNER JOIN \"pg_namespace\" AS \"n\" ON \"n\".\"oid\" = \"c\".\"connamespace\" WHERE (\"c\".\"conname\" = $1 AND \"n\".\"nspname\" = $2 AND \"c\".\"conrelid\" = to_regclass($3))) AS \"result\"",
+        "params": [
+          "assignmentAttachment_assignmentId_fkey",
+          "public",
+          "\"public\".\"assignmentAttachment\""
+        ]
+      }
+    ],
+    "execute": [
+      {
+        "description": "add FK \"assignmentAttachment_assignmentId_fkey\"",
+        "sql": "ALTER TABLE \"public\".\"assignmentAttachment\"\nADD CONSTRAINT \"assignmentAttachment_assignmentId_fkey\"\nFOREIGN KEY (\"assignmentId\")\nREFERENCES \"public\".\"assignment\" (\"id\")"
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "verify FK \"assignmentAttachment_assignmentId_fkey\" exists",
+        "sql": "SELECT EXISTS (SELECT 1 AS \"one\" FROM \"pg_constraint\" AS \"c\" INNER JOIN \"pg_namespace\" AS \"n\" ON \"n\".\"oid\" = \"c\".\"connamespace\" WHERE (\"c\".\"conname\" = $1 AND \"n\".\"nspname\" = $2 AND \"c\".\"conrelid\" = to_regclass($3))) AS \"result\"",
+        "params": [
+          "assignmentAttachment_assignmentId_fkey",
+          "public",
+          "\"public\".\"assignmentAttachment\""
+        ]
+      }
+    ]
+  },
+  {
+    "id": "foreignKey.assignmentAttachment.assignmentAttachment_uploadedById_fkey",
+    "label": "Add foreign key \"assignmentAttachment_uploadedById_fkey\" on \"assignmentAttachment\"",
+    "operationClass": "additive",
+    "target": {
+      "id": "postgres",
+      "details": {
+        "schema": "public",
+        "objectType": "foreignKey",
+        "name": "assignmentAttachment_uploadedById_fkey",
+        "table": "assignmentAttachment"
+      }
+    },
+    "precheck": [
+      {
+        "description": "ensure FK \"assignmentAttachment_uploadedById_fkey\" does not exist",
+        "sql": "SELECT NOT EXISTS (SELECT 1 AS \"one\" FROM \"pg_constraint\" AS \"c\" INNER JOIN \"pg_namespace\" AS \"n\" ON \"n\".\"oid\" = \"c\".\"connamespace\" WHERE (\"c\".\"conname\" = $1 AND \"n\".\"nspname\" = $2 AND \"c\".\"conrelid\" = to_regclass($3))) AS \"result\"",
+        "params": [
+          "assignmentAttachment_uploadedById_fkey",
+          "public",
+          "\"public\".\"assignmentAttachment\""
+        ]
+      }
+    ],
+    "execute": [
+      {
+        "description": "add FK \"assignmentAttachment_uploadedById_fkey\"",
+        "sql": "ALTER TABLE \"public\".\"assignmentAttachment\"\nADD CONSTRAINT \"assignmentAttachment_uploadedById_fkey\"\nFOREIGN KEY (\"uploadedById\")\nREFERENCES \"public\".\"user\" (\"id\")"
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "verify FK \"assignmentAttachment_uploadedById_fkey\" exists",
+        "sql": "SELECT EXISTS (SELECT 1 AS \"one\" FROM \"pg_constraint\" AS \"c\" INNER JOIN \"pg_namespace\" AS \"n\" ON \"n\".\"oid\" = \"c\".\"connamespace\" WHERE (\"c\".\"conname\" = $1 AND \"n\".\"nspname\" = $2 AND \"c\".\"conrelid\" = to_regclass($3))) AS \"result\"",
+        "params": [
+          "assignmentAttachment_uploadedById_fkey",
+          "public",
+          "\"public\".\"assignmentAttachment\""
+        ]
+      }
+    ]
+  },
+  {
+    "id": "foreignKey.assignmentAttempt.assignmentAttempt_assignmentId_fkey",
+    "label": "Add foreign key \"assignmentAttempt_assignmentId_fkey\" on \"assignmentAttempt\"",
+    "operationClass": "additive",
+    "target": {
+      "id": "postgres",
+      "details": {
+        "schema": "public",
+        "objectType": "foreignKey",
+        "name": "assignmentAttempt_assignmentId_fkey",
+        "table": "assignmentAttempt"
+      }
+    },
+    "precheck": [
+      {
+        "description": "ensure FK \"assignmentAttempt_assignmentId_fkey\" does not exist",
+        "sql": "SELECT NOT EXISTS (SELECT 1 AS \"one\" FROM \"pg_constraint\" AS \"c\" INNER JOIN \"pg_namespace\" AS \"n\" ON \"n\".\"oid\" = \"c\".\"connamespace\" WHERE (\"c\".\"conname\" = $1 AND \"n\".\"nspname\" = $2 AND \"c\".\"conrelid\" = to_regclass($3))) AS \"result\"",
+        "params": [
+          "assignmentAttempt_assignmentId_fkey",
+          "public",
+          "\"public\".\"assignmentAttempt\""
+        ]
+      }
+    ],
+    "execute": [
+      {
+        "description": "add FK \"assignmentAttempt_assignmentId_fkey\"",
+        "sql": "ALTER TABLE \"public\".\"assignmentAttempt\"\nADD CONSTRAINT \"assignmentAttempt_assignmentId_fkey\"\nFOREIGN KEY (\"assignmentId\")\nREFERENCES \"public\".\"assignment\" (\"id\")"
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "verify FK \"assignmentAttempt_assignmentId_fkey\" exists",
+        "sql": "SELECT EXISTS (SELECT 1 AS \"one\" FROM \"pg_constraint\" AS \"c\" INNER JOIN \"pg_namespace\" AS \"n\" ON \"n\".\"oid\" = \"c\".\"connamespace\" WHERE (\"c\".\"conname\" = $1 AND \"n\".\"nspname\" = $2 AND \"c\".\"conrelid\" = to_regclass($3))) AS \"result\"",
+        "params": [
+          "assignmentAttempt_assignmentId_fkey",
+          "public",
+          "\"public\".\"assignmentAttempt\""
+        ]
+      }
+    ]
+  },
+  {
+    "id": "foreignKey.assignmentAttempt.assignmentAttempt_studentId_fkey",
+    "label": "Add foreign key \"assignmentAttempt_studentId_fkey\" on \"assignmentAttempt\"",
+    "operationClass": "additive",
+    "target": {
+      "id": "postgres",
+      "details": {
+        "schema": "public",
+        "objectType": "foreignKey",
+        "name": "assignmentAttempt_studentId_fkey",
+        "table": "assignmentAttempt"
+      }
+    },
+    "precheck": [
+      {
+        "description": "ensure FK \"assignmentAttempt_studentId_fkey\" does not exist",
+        "sql": "SELECT NOT EXISTS (SELECT 1 AS \"one\" FROM \"pg_constraint\" AS \"c\" INNER JOIN \"pg_namespace\" AS \"n\" ON \"n\".\"oid\" = \"c\".\"connamespace\" WHERE (\"c\".\"conname\" = $1 AND \"n\".\"nspname\" = $2 AND \"c\".\"conrelid\" = to_regclass($3))) AS \"result\"",
+        "params": [
+          "assignmentAttempt_studentId_fkey",
+          "public",
+          "\"public\".\"assignmentAttempt\""
+        ]
+      }
+    ],
+    "execute": [
+      {
+        "description": "add FK \"assignmentAttempt_studentId_fkey\"",
+        "sql": "ALTER TABLE \"public\".\"assignmentAttempt\"\nADD CONSTRAINT \"assignmentAttempt_studentId_fkey\"\nFOREIGN KEY (\"studentId\")\nREFERENCES \"public\".\"user\" (\"id\")"
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "verify FK \"assignmentAttempt_studentId_fkey\" exists",
+        "sql": "SELECT EXISTS (SELECT 1 AS \"one\" FROM \"pg_constraint\" AS \"c\" INNER JOIN \"pg_namespace\" AS \"n\" ON \"n\".\"oid\" = \"c\".\"connamespace\" WHERE (\"c\".\"conname\" = $1 AND \"n\".\"nspname\" = $2 AND \"c\".\"conrelid\" = to_regclass($3))) AS \"result\"",
+        "params": [
+          "assignmentAttempt_studentId_fkey",
+          "public",
+          "\"public\".\"assignmentAttempt\""
+        ]
+      }
+    ]
+  },
+  {
+    "id": "foreignKey.assignmentExtractionJob.assignmentExtractionJob_assignmentId_fkey",
+    "label": "Add foreign key \"assignmentExtractionJob_assignmentId_fkey\" on \"assignmentExtractionJob\"",
+    "operationClass": "additive",
+    "target": {
+      "id": "postgres",
+      "details": {
+        "schema": "public",
+        "objectType": "foreignKey",
+        "name": "assignmentExtractionJob_assignmentId_fkey",
+        "table": "assignmentExtractionJob"
+      }
+    },
+    "precheck": [
+      {
+        "description": "ensure FK \"assignmentExtractionJob_assignmentId_fkey\" does not exist",
+        "sql": "SELECT NOT EXISTS (SELECT 1 AS \"one\" FROM \"pg_constraint\" AS \"c\" INNER JOIN \"pg_namespace\" AS \"n\" ON \"n\".\"oid\" = \"c\".\"connamespace\" WHERE (\"c\".\"conname\" = $1 AND \"n\".\"nspname\" = $2 AND \"c\".\"conrelid\" = to_regclass($3))) AS \"result\"",
+        "params": [
+          "assignmentExtractionJob_assignmentId_fkey",
+          "public",
+          "\"public\".\"assignmentExtractionJob\""
+        ]
+      }
+    ],
+    "execute": [
+      {
+        "description": "add FK \"assignmentExtractionJob_assignmentId_fkey\"",
+        "sql": "ALTER TABLE \"public\".\"assignmentExtractionJob\"\nADD CONSTRAINT \"assignmentExtractionJob_assignmentId_fkey\"\nFOREIGN KEY (\"assignmentId\")\nREFERENCES \"public\".\"assignment\" (\"id\")"
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "verify FK \"assignmentExtractionJob_assignmentId_fkey\" exists",
+        "sql": "SELECT EXISTS (SELECT 1 AS \"one\" FROM \"pg_constraint\" AS \"c\" INNER JOIN \"pg_namespace\" AS \"n\" ON \"n\".\"oid\" = \"c\".\"connamespace\" WHERE (\"c\".\"conname\" = $1 AND \"n\".\"nspname\" = $2 AND \"c\".\"conrelid\" = to_regclass($3))) AS \"result\"",
+        "params": [
+          "assignmentExtractionJob_assignmentId_fkey",
+          "public",
+          "\"public\".\"assignmentExtractionJob\""
+        ]
+      }
+    ]
+  },
+  {
+    "id": "foreignKey.assignmentExtractionJob.assignmentExtractionJob_attachmentId_fkey",
+    "label": "Add foreign key \"assignmentExtractionJob_attachmentId_fkey\" on \"assignmentExtractionJob\"",
+    "operationClass": "additive",
+    "target": {
+      "id": "postgres",
+      "details": {
+        "schema": "public",
+        "objectType": "foreignKey",
+        "name": "assignmentExtractionJob_attachmentId_fkey",
+        "table": "assignmentExtractionJob"
+      }
+    },
+    "precheck": [
+      {
+        "description": "ensure FK \"assignmentExtractionJob_attachmentId_fkey\" does not exist",
+        "sql": "SELECT NOT EXISTS (SELECT 1 AS \"one\" FROM \"pg_constraint\" AS \"c\" INNER JOIN \"pg_namespace\" AS \"n\" ON \"n\".\"oid\" = \"c\".\"connamespace\" WHERE (\"c\".\"conname\" = $1 AND \"n\".\"nspname\" = $2 AND \"c\".\"conrelid\" = to_regclass($3))) AS \"result\"",
+        "params": [
+          "assignmentExtractionJob_attachmentId_fkey",
+          "public",
+          "\"public\".\"assignmentExtractionJob\""
+        ]
+      }
+    ],
+    "execute": [
+      {
+        "description": "add FK \"assignmentExtractionJob_attachmentId_fkey\"",
+        "sql": "ALTER TABLE \"public\".\"assignmentExtractionJob\"\nADD CONSTRAINT \"assignmentExtractionJob_attachmentId_fkey\"\nFOREIGN KEY (\"attachmentId\")\nREFERENCES \"public\".\"assignmentAttachment\" (\"id\")"
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "verify FK \"assignmentExtractionJob_attachmentId_fkey\" exists",
+        "sql": "SELECT EXISTS (SELECT 1 AS \"one\" FROM \"pg_constraint\" AS \"c\" INNER JOIN \"pg_namespace\" AS \"n\" ON \"n\".\"oid\" = \"c\".\"connamespace\" WHERE (\"c\".\"conname\" = $1 AND \"n\".\"nspname\" = $2 AND \"c\".\"conrelid\" = to_regclass($3))) AS \"result\"",
+        "params": [
+          "assignmentExtractionJob_attachmentId_fkey",
+          "public",
+          "\"public\".\"assignmentExtractionJob\""
+        ]
+      }
+    ]
+  },
+  {
+    "id": "foreignKey.assignmentExtractionJob.assignmentExtractionJob_reviewedById_fkey",
+    "label": "Add foreign key \"assignmentExtractionJob_reviewedById_fkey\" on \"assignmentExtractionJob\"",
+    "operationClass": "additive",
+    "target": {
+      "id": "postgres",
+      "details": {
+        "schema": "public",
+        "objectType": "foreignKey",
+        "name": "assignmentExtractionJob_reviewedById_fkey",
+        "table": "assignmentExtractionJob"
+      }
+    },
+    "precheck": [
+      {
+        "description": "ensure FK \"assignmentExtractionJob_reviewedById_fkey\" does not exist",
+        "sql": "SELECT NOT EXISTS (SELECT 1 AS \"one\" FROM \"pg_constraint\" AS \"c\" INNER JOIN \"pg_namespace\" AS \"n\" ON \"n\".\"oid\" = \"c\".\"connamespace\" WHERE (\"c\".\"conname\" = $1 AND \"n\".\"nspname\" = $2 AND \"c\".\"conrelid\" = to_regclass($3))) AS \"result\"",
+        "params": [
+          "assignmentExtractionJob_reviewedById_fkey",
+          "public",
+          "\"public\".\"assignmentExtractionJob\""
+        ]
+      }
+    ],
+    "execute": [
+      {
+        "description": "add FK \"assignmentExtractionJob_reviewedById_fkey\"",
+        "sql": "ALTER TABLE \"public\".\"assignmentExtractionJob\"\nADD CONSTRAINT \"assignmentExtractionJob_reviewedById_fkey\"\nFOREIGN KEY (\"reviewedById\")\nREFERENCES \"public\".\"user\" (\"id\")"
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "verify FK \"assignmentExtractionJob_reviewedById_fkey\" exists",
+        "sql": "SELECT EXISTS (SELECT 1 AS \"one\" FROM \"pg_constraint\" AS \"c\" INNER JOIN \"pg_namespace\" AS \"n\" ON \"n\".\"oid\" = \"c\".\"connamespace\" WHERE (\"c\".\"conname\" = $1 AND \"n\".\"nspname\" = $2 AND \"c\".\"conrelid\" = to_regclass($3))) AS \"result\"",
+        "params": [
+          "assignmentExtractionJob_reviewedById_fkey",
+          "public",
+          "\"public\".\"assignmentExtractionJob\""
+        ]
+      }
+    ]
+  },
+  {
+    "id": "foreignKey.assignmentQuestion.assignmentQuestion_assignmentId_fkey",
+    "label": "Add foreign key \"assignmentQuestion_assignmentId_fkey\" on \"assignmentQuestion\"",
+    "operationClass": "additive",
+    "target": {
+      "id": "postgres",
+      "details": {
+        "schema": "public",
+        "objectType": "foreignKey",
+        "name": "assignmentQuestion_assignmentId_fkey",
+        "table": "assignmentQuestion"
+      }
+    },
+    "precheck": [
+      {
+        "description": "ensure FK \"assignmentQuestion_assignmentId_fkey\" does not exist",
+        "sql": "SELECT NOT EXISTS (SELECT 1 AS \"one\" FROM \"pg_constraint\" AS \"c\" INNER JOIN \"pg_namespace\" AS \"n\" ON \"n\".\"oid\" = \"c\".\"connamespace\" WHERE (\"c\".\"conname\" = $1 AND \"n\".\"nspname\" = $2 AND \"c\".\"conrelid\" = to_regclass($3))) AS \"result\"",
+        "params": [
+          "assignmentQuestion_assignmentId_fkey",
+          "public",
+          "\"public\".\"assignmentQuestion\""
+        ]
+      }
+    ],
+    "execute": [
+      {
+        "description": "add FK \"assignmentQuestion_assignmentId_fkey\"",
+        "sql": "ALTER TABLE \"public\".\"assignmentQuestion\"\nADD CONSTRAINT \"assignmentQuestion_assignmentId_fkey\"\nFOREIGN KEY (\"assignmentId\")\nREFERENCES \"public\".\"assignment\" (\"id\")"
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "verify FK \"assignmentQuestion_assignmentId_fkey\" exists",
+        "sql": "SELECT EXISTS (SELECT 1 AS \"one\" FROM \"pg_constraint\" AS \"c\" INNER JOIN \"pg_namespace\" AS \"n\" ON \"n\".\"oid\" = \"c\".\"connamespace\" WHERE (\"c\".\"conname\" = $1 AND \"n\".\"nspname\" = $2 AND \"c\".\"conrelid\" = to_regclass($3))) AS \"result\"",
+        "params": [
+          "assignmentQuestion_assignmentId_fkey",
+          "public",
+          "\"public\".\"assignmentQuestion\""
+        ]
+      }
+    ]
+  },
+  {
+    "id": "foreignKey.assignmentQuestionOption.assignmentQuestionOption_questionId_fkey",
+    "label": "Add foreign key \"assignmentQuestionOption_questionId_fkey\" on \"assignmentQuestionOption\"",
+    "operationClass": "additive",
+    "target": {
+      "id": "postgres",
+      "details": {
+        "schema": "public",
+        "objectType": "foreignKey",
+        "name": "assignmentQuestionOption_questionId_fkey",
+        "table": "assignmentQuestionOption"
+      }
+    },
+    "precheck": [
+      {
+        "description": "ensure FK \"assignmentQuestionOption_questionId_fkey\" does not exist",
+        "sql": "SELECT NOT EXISTS (SELECT 1 AS \"one\" FROM \"pg_constraint\" AS \"c\" INNER JOIN \"pg_namespace\" AS \"n\" ON \"n\".\"oid\" = \"c\".\"connamespace\" WHERE (\"c\".\"conname\" = $1 AND \"n\".\"nspname\" = $2 AND \"c\".\"conrelid\" = to_regclass($3))) AS \"result\"",
+        "params": [
+          "assignmentQuestionOption_questionId_fkey",
+          "public",
+          "\"public\".\"assignmentQuestionOption\""
+        ]
+      }
+    ],
+    "execute": [
+      {
+        "description": "add FK \"assignmentQuestionOption_questionId_fkey\"",
+        "sql": "ALTER TABLE \"public\".\"assignmentQuestionOption\"\nADD CONSTRAINT \"assignmentQuestionOption_questionId_fkey\"\nFOREIGN KEY (\"questionId\")\nREFERENCES \"public\".\"assignmentQuestion\" (\"id\")"
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "verify FK \"assignmentQuestionOption_questionId_fkey\" exists",
+        "sql": "SELECT EXISTS (SELECT 1 AS \"one\" FROM \"pg_constraint\" AS \"c\" INNER JOIN \"pg_namespace\" AS \"n\" ON \"n\".\"oid\" = \"c\".\"connamespace\" WHERE (\"c\".\"conname\" = $1 AND \"n\".\"nspname\" = $2 AND \"c\".\"conrelid\" = to_regclass($3))) AS \"result\"",
+        "params": [
+          "assignmentQuestionOption_questionId_fkey",
+          "public",
+          "\"public\".\"assignmentQuestionOption\""
+        ]
+      }
+    ]
+  }
+]

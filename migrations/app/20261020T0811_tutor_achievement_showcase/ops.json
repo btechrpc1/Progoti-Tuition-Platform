@@ -1,0 +1,239 @@
+[
+  {
+    "id": "table.tutorAchievement",
+    "label": "Create table \"tutorAchievement\"",
+    "summary": "Creates table \"tutorAchievement\"",
+    "operationClass": "additive",
+    "target": {
+      "id": "postgres",
+      "details": {
+        "schema": "public",
+        "objectType": "table",
+        "name": "tutorAchievement"
+      }
+    },
+    "precheck": [
+      {
+        "description": "ensure table \"tutorAchievement\" does not exist",
+        "sql": "SELECT (to_regclass($1)) IS NULL AS \"result\"",
+        "params": [
+          "\"public\".\"tutorAchievement\""
+        ]
+      }
+    ],
+    "execute": [
+      {
+        "description": "create table \"tutorAchievement\"",
+        "sql": "CREATE TABLE \"public\".\"tutorAchievement\" (\n  \"category\" text NOT NULL,\n  \"createdAt\" timestamptz DEFAULT (now()) NOT NULL,\n  \"description\" text,\n  \"evidenceRef\" text,\n  \"examName\" text,\n  \"id\" text NOT NULL,\n  \"institution\" text,\n  \"isPublic\" bool DEFAULT false NOT NULL,\n  \"result\" text,\n  \"studentConsentGranted\" bool DEFAULT false NOT NULL,\n  \"studentConsentRecordedAt\" timestamptz,\n  \"studentDisplayName\" text,\n  \"title\" text NOT NULL,\n  \"tutorProfileId\" text NOT NULL,\n  \"updatedAt\" timestamptz DEFAULT (now()) NOT NULL,\n  \"verificationStatus\" text DEFAULT 'PENDING' NOT NULL,\n  \"year\" int4,\n  PRIMARY KEY (\"id\"),\n  CONSTRAINT \"tutorAchievement_category_check_9ec68418\" CHECK (\"category\" IN ('QUALIFICATION_AWARD', 'COMPETITIVE_EXAM', 'STUDENT_SUCCESS')),\n  CONSTRAINT \"tutorAchievement_verificationStatus_check_1196a235\" CHECK (\"verificationStatus\" IN ('PENDING', 'VERIFIED', 'UNVERIFIED'))\n)",
+        "params": []
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "verify table \"tutorAchievement\" exists",
+        "sql": "SELECT (to_regclass($1)) IS NOT NULL AS \"result\"",
+        "params": [
+          "\"public\".\"tutorAchievement\""
+        ]
+      }
+    ]
+  },
+  {
+    "id": "index.tutorAchievement.tutorAchievement_category_idx_f2600f8e",
+    "label": "Create index \"tutorAchievement_category_idx_f2600f8e\" on \"tutorAchievement\"",
+    "operationClass": "additive",
+    "target": {
+      "id": "postgres",
+      "details": {
+        "schema": "public",
+        "objectType": "index",
+        "name": "tutorAchievement_category_idx_f2600f8e",
+        "table": "tutorAchievement"
+      }
+    },
+    "precheck": [
+      {
+        "description": "ensure index \"tutorAchievement_category_idx_f2600f8e\" does not exist",
+        "sql": "SELECT (to_regclass($1)) IS NULL AS \"result\"",
+        "params": [
+          "\"public\".\"tutorAchievement_category_idx_f2600f8e\""
+        ]
+      }
+    ],
+    "execute": [
+      {
+        "description": "create index \"tutorAchievement_category_idx_f2600f8e\"",
+        "sql": "CREATE INDEX \"tutorAchievement_category_idx_f2600f8e\" ON \"public\".\"tutorAchievement\" (\"category\")",
+        "params": []
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "verify index \"tutorAchievement_category_idx_f2600f8e\" exists",
+        "sql": "SELECT (to_regclass($1)) IS NOT NULL AS \"result\"",
+        "params": [
+          "\"public\".\"tutorAchievement_category_idx_f2600f8e\""
+        ]
+      }
+    ]
+  },
+  {
+    "id": "index.tutorAchievement.tutorAchievement_isPublic_idx_ceb5dcf6",
+    "label": "Create index \"tutorAchievement_isPublic_idx_ceb5dcf6\" on \"tutorAchievement\"",
+    "operationClass": "additive",
+    "target": {
+      "id": "postgres",
+      "details": {
+        "schema": "public",
+        "objectType": "index",
+        "name": "tutorAchievement_isPublic_idx_ceb5dcf6",
+        "table": "tutorAchievement"
+      }
+    },
+    "precheck": [
+      {
+        "description": "ensure index \"tutorAchievement_isPublic_idx_ceb5dcf6\" does not exist",
+        "sql": "SELECT (to_regclass($1)) IS NULL AS \"result\"",
+        "params": [
+          "\"public\".\"tutorAchievement_isPublic_idx_ceb5dcf6\""
+        ]
+      }
+    ],
+    "execute": [
+      {
+        "description": "create index \"tutorAchievement_isPublic_idx_ceb5dcf6\"",
+        "sql": "CREATE INDEX \"tutorAchievement_isPublic_idx_ceb5dcf6\" ON \"public\".\"tutorAchievement\" (\"isPublic\")",
+        "params": []
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "verify index \"tutorAchievement_isPublic_idx_ceb5dcf6\" exists",
+        "sql": "SELECT (to_regclass($1)) IS NOT NULL AS \"result\"",
+        "params": [
+          "\"public\".\"tutorAchievement_isPublic_idx_ceb5dcf6\""
+        ]
+      }
+    ]
+  },
+  {
+    "id": "index.tutorAchievement.tutorAchievement_tutorProfileId_idx_c9a9af10",
+    "label": "Create index \"tutorAchievement_tutorProfileId_idx_c9a9af10\" on \"tutorAchievement\"",
+    "operationClass": "additive",
+    "target": {
+      "id": "postgres",
+      "details": {
+        "schema": "public",
+        "objectType": "index",
+        "name": "tutorAchievement_tutorProfileId_idx_c9a9af10",
+        "table": "tutorAchievement"
+      }
+    },
+    "precheck": [
+      {
+        "description": "ensure index \"tutorAchievement_tutorProfileId_idx_c9a9af10\" does not exist",
+        "sql": "SELECT (to_regclass($1)) IS NULL AS \"result\"",
+        "params": [
+          "\"public\".\"tutorAchievement_tutorProfileId_idx_c9a9af10\""
+        ]
+      }
+    ],
+    "execute": [
+      {
+        "description": "create index \"tutorAchievement_tutorProfileId_idx_c9a9af10\"",
+        "sql": "CREATE INDEX \"tutorAchievement_tutorProfileId_idx_c9a9af10\" ON \"public\".\"tutorAchievement\" (\"tutorProfileId\")",
+        "params": []
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "verify index \"tutorAchievement_tutorProfileId_idx_c9a9af10\" exists",
+        "sql": "SELECT (to_regclass($1)) IS NOT NULL AS \"result\"",
+        "params": [
+          "\"public\".\"tutorAchievement_tutorProfileId_idx_c9a9af10\""
+        ]
+      }
+    ]
+  },
+  {
+    "id": "index.tutorAchievement.tutorAchievement_verificationStatus_idx_d9c050e0",
+    "label": "Create index \"tutorAchievement_verificationStatus_idx_d9c050e0\" on \"tutorAchievement\"",
+    "operationClass": "additive",
+    "target": {
+      "id": "postgres",
+      "details": {
+        "schema": "public",
+        "objectType": "index",
+        "name": "tutorAchievement_verificationStatus_idx_d9c050e0",
+        "table": "tutorAchievement"
+      }
+    },
+    "precheck": [
+      {
+        "description": "ensure index \"tutorAchievement_verificationStatus_idx_d9c050e0\" does not exist",
+        "sql": "SELECT (to_regclass($1)) IS NULL AS \"result\"",
+        "params": [
+          "\"public\".\"tutorAchievement_verificationStatus_idx_d9c050e0\""
+        ]
+      }
+    ],
+    "execute": [
+      {
+        "description": "create index \"tutorAchievement_verificationStatus_idx_d9c050e0\"",
+        "sql": "CREATE INDEX \"tutorAchievement_verificationStatus_idx_d9c050e0\" ON \"public\".\"tutorAchievement\" (\"verificationStatus\")",
+        "params": []
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "verify index \"tutorAchievement_verificationStatus_idx_d9c050e0\" exists",
+        "sql": "SELECT (to_regclass($1)) IS NOT NULL AS \"result\"",
+        "params": [
+          "\"public\".\"tutorAchievement_verificationStatus_idx_d9c050e0\""
+        ]
+      }
+    ]
+  },
+  {
+    "id": "foreignKey.tutorAchievement.tutorAchievement_tutorProfileId_fkey",
+    "label": "Add foreign key \"tutorAchievement_tutorProfileId_fkey\" on \"tutorAchievement\"",
+    "operationClass": "additive",
+    "target": {
+      "id": "postgres",
+      "details": {
+        "schema": "public",
+        "objectType": "foreignKey",
+        "name": "tutorAchievement_tutorProfileId_fkey",
+        "table": "tutorAchievement"
+      }
+    },
+    "precheck": [
+      {
+        "description": "ensure FK \"tutorAchievement_tutorProfileId_fkey\" does not exist",
+        "sql": "SELECT NOT EXISTS (SELECT 1 AS \"one\" FROM \"pg_constraint\" AS \"c\" INNER JOIN \"pg_namespace\" AS \"n\" ON \"n\".\"oid\" = \"c\".\"connamespace\" WHERE (\"c\".\"conname\" = $1 AND \"n\".\"nspname\" = $2 AND \"c\".\"conrelid\" = to_regclass($3))) AS \"result\"",
+        "params": [
+          "tutorAchievement_tutorProfileId_fkey",
+          "public",
+          "\"public\".\"tutorAchievement\""
+        ]
+      }
+    ],
+    "execute": [
+      {
+        "description": "add FK \"tutorAchievement_tutorProfileId_fkey\"",
+        "sql": "ALTER TABLE \"public\".\"tutorAchievement\"\nADD CONSTRAINT \"tutorAchievement_tutorProfileId_fkey\"\nFOREIGN KEY (\"tutorProfileId\")\nREFERENCES \"public\".\"tutorProfile\" (\"id\")"
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "verify FK \"tutorAchievement_tutorProfileId_fkey\" exists",
+        "sql": "SELECT EXISTS (SELECT 1 AS \"one\" FROM \"pg_constraint\" AS \"c\" INNER JOIN \"pg_namespace\" AS \"n\" ON \"n\".\"oid\" = \"c\".\"connamespace\" WHERE (\"c\".\"conname\" = $1 AND \"n\".\"nspname\" = $2 AND \"c\".\"conrelid\" = to_regclass($3))) AS \"result\"",
+        "params": [
+          "tutorAchievement_tutorProfileId_fkey",
+          "public",
+          "\"public\".\"tutorAchievement\""
+        ]
+      }
+    ]
+  }
+]

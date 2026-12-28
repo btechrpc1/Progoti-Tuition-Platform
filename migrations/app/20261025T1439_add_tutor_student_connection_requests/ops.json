@@ -1,0 +1,320 @@
+[
+  {
+    "id": "table.tutorStudentRequest",
+    "label": "Create table \"tutorStudentRequest\"",
+    "summary": "Creates table \"tutorStudentRequest\"",
+    "operationClass": "additive",
+    "target": {
+      "id": "postgres",
+      "details": {
+        "schema": "public",
+        "objectType": "table",
+        "name": "tutorStudentRequest"
+      }
+    },
+    "precheck": [
+      {
+        "description": "ensure table \"tutorStudentRequest\" does not exist",
+        "sql": "SELECT (to_regclass($1)) IS NULL AS \"result\"",
+        "params": [
+          "\"public\".\"tutorStudentRequest\""
+        ]
+      }
+    ],
+    "execute": [
+      {
+        "description": "create table \"tutorStudentRequest\"",
+        "sql": "CREATE TABLE \"public\".\"tutorStudentRequest\" (\n  \"createdAt\" timestamptz DEFAULT (now()) NOT NULL,\n  \"id\" text NOT NULL,\n  \"recipientId\" text NOT NULL,\n  \"senderId\" text NOT NULL,\n  \"status\" text DEFAULT 'PENDING' NOT NULL,\n  \"updatedAt\" timestamptz DEFAULT (now()) NOT NULL,\n  PRIMARY KEY (\"id\"),\n  CONSTRAINT \"tutorStudentRequest_status_check_b5878d47\" CHECK (\"status\" IN ('PENDING', 'ACCEPTED', 'REJECTED', 'CANCELLED'))\n)",
+        "params": []
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "verify table \"tutorStudentRequest\" exists",
+        "sql": "SELECT (to_regclass($1)) IS NOT NULL AS \"result\"",
+        "params": [
+          "\"public\".\"tutorStudentRequest\""
+        ]
+      }
+    ]
+  },
+  {
+    "id": "index.tutorStudentRequest.tutorStudentRequest_createdAt_idx_9575dbd7",
+    "label": "Create index \"tutorStudentRequest_createdAt_idx_9575dbd7\" on \"tutorStudentRequest\"",
+    "operationClass": "additive",
+    "target": {
+      "id": "postgres",
+      "details": {
+        "schema": "public",
+        "objectType": "index",
+        "name": "tutorStudentRequest_createdAt_idx_9575dbd7",
+        "table": "tutorStudentRequest"
+      }
+    },
+    "precheck": [
+      {
+        "description": "ensure index \"tutorStudentRequest_createdAt_idx_9575dbd7\" does not exist",
+        "sql": "SELECT (to_regclass($1)) IS NULL AS \"result\"",
+        "params": [
+          "\"public\".\"tutorStudentRequest_createdAt_idx_9575dbd7\""
+        ]
+      }
+    ],
+    "execute": [
+      {
+        "description": "create index \"tutorStudentRequest_createdAt_idx_9575dbd7\"",
+        "sql": "CREATE INDEX \"tutorStudentRequest_createdAt_idx_9575dbd7\" ON \"public\".\"tutorStudentRequest\" (\"createdAt\")",
+        "params": []
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "verify index \"tutorStudentRequest_createdAt_idx_9575dbd7\" exists",
+        "sql": "SELECT (to_regclass($1)) IS NOT NULL AS \"result\"",
+        "params": [
+          "\"public\".\"tutorStudentRequest_createdAt_idx_9575dbd7\""
+        ]
+      }
+    ]
+  },
+  {
+    "id": "index.tutorStudentRequest.tutorStudentRequest_recipientId_idx_c9527cf8",
+    "label": "Create index \"tutorStudentRequest_recipientId_idx_c9527cf8\" on \"tutorStudentRequest\"",
+    "operationClass": "additive",
+    "target": {
+      "id": "postgres",
+      "details": {
+        "schema": "public",
+        "objectType": "index",
+        "name": "tutorStudentRequest_recipientId_idx_c9527cf8",
+        "table": "tutorStudentRequest"
+      }
+    },
+    "precheck": [
+      {
+        "description": "ensure index \"tutorStudentRequest_recipientId_idx_c9527cf8\" does not exist",
+        "sql": "SELECT (to_regclass($1)) IS NULL AS \"result\"",
+        "params": [
+          "\"public\".\"tutorStudentRequest_recipientId_idx_c9527cf8\""
+        ]
+      }
+    ],
+    "execute": [
+      {
+        "description": "create index \"tutorStudentRequest_recipientId_idx_c9527cf8\"",
+        "sql": "CREATE INDEX \"tutorStudentRequest_recipientId_idx_c9527cf8\" ON \"public\".\"tutorStudentRequest\" (\"recipientId\")",
+        "params": []
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "verify index \"tutorStudentRequest_recipientId_idx_c9527cf8\" exists",
+        "sql": "SELECT (to_regclass($1)) IS NOT NULL AS \"result\"",
+        "params": [
+          "\"public\".\"tutorStudentRequest_recipientId_idx_c9527cf8\""
+        ]
+      }
+    ]
+  },
+  {
+    "id": "index.tutorStudentRequest.tutorStudentRequest_recipientId_status_idx_06c03403",
+    "label": "Create index \"tutorStudentRequest_recipientId_status_idx_06c03403\" on \"tutorStudentRequest\"",
+    "operationClass": "additive",
+    "target": {
+      "id": "postgres",
+      "details": {
+        "schema": "public",
+        "objectType": "index",
+        "name": "tutorStudentRequest_recipientId_status_idx_06c03403",
+        "table": "tutorStudentRequest"
+      }
+    },
+    "precheck": [
+      {
+        "description": "ensure index \"tutorStudentRequest_recipientId_status_idx_06c03403\" does not exist",
+        "sql": "SELECT (to_regclass($1)) IS NULL AS \"result\"",
+        "params": [
+          "\"public\".\"tutorStudentRequest_recipientId_status_idx_06c03403\""
+        ]
+      }
+    ],
+    "execute": [
+      {
+        "description": "create index \"tutorStudentRequest_recipientId_status_idx_06c03403\"",
+        "sql": "CREATE INDEX \"tutorStudentRequest_recipientId_status_idx_06c03403\" ON \"public\".\"tutorStudentRequest\" (\"recipientId\", \"status\")",
+        "params": []
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "verify index \"tutorStudentRequest_recipientId_status_idx_06c03403\" exists",
+        "sql": "SELECT (to_regclass($1)) IS NOT NULL AS \"result\"",
+        "params": [
+          "\"public\".\"tutorStudentRequest_recipientId_status_idx_06c03403\""
+        ]
+      }
+    ]
+  },
+  {
+    "id": "index.tutorStudentRequest.tutorStudentRequest_senderId_idx_4689c490",
+    "label": "Create index \"tutorStudentRequest_senderId_idx_4689c490\" on \"tutorStudentRequest\"",
+    "operationClass": "additive",
+    "target": {
+      "id": "postgres",
+      "details": {
+        "schema": "public",
+        "objectType": "index",
+        "name": "tutorStudentRequest_senderId_idx_4689c490",
+        "table": "tutorStudentRequest"
+      }
+    },
+    "precheck": [
+      {
+        "description": "ensure index \"tutorStudentRequest_senderId_idx_4689c490\" does not exist",
+        "sql": "SELECT (to_regclass($1)) IS NULL AS \"result\"",
+        "params": [
+          "\"public\".\"tutorStudentRequest_senderId_idx_4689c490\""
+        ]
+      }
+    ],
+    "execute": [
+      {
+        "description": "create index \"tutorStudentRequest_senderId_idx_4689c490\"",
+        "sql": "CREATE INDEX \"tutorStudentRequest_senderId_idx_4689c490\" ON \"public\".\"tutorStudentRequest\" (\"senderId\")",
+        "params": []
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "verify index \"tutorStudentRequest_senderId_idx_4689c490\" exists",
+        "sql": "SELECT (to_regclass($1)) IS NOT NULL AS \"result\"",
+        "params": [
+          "\"public\".\"tutorStudentRequest_senderId_idx_4689c490\""
+        ]
+      }
+    ]
+  },
+  {
+    "id": "index.tutorStudentRequest.tutorStudentRequest_senderId_status_idx_4d7d6199",
+    "label": "Create index \"tutorStudentRequest_senderId_status_idx_4d7d6199\" on \"tutorStudentRequest\"",
+    "operationClass": "additive",
+    "target": {
+      "id": "postgres",
+      "details": {
+        "schema": "public",
+        "objectType": "index",
+        "name": "tutorStudentRequest_senderId_status_idx_4d7d6199",
+        "table": "tutorStudentRequest"
+      }
+    },
+    "precheck": [
+      {
+        "description": "ensure index \"tutorStudentRequest_senderId_status_idx_4d7d6199\" does not exist",
+        "sql": "SELECT (to_regclass($1)) IS NULL AS \"result\"",
+        "params": [
+          "\"public\".\"tutorStudentRequest_senderId_status_idx_4d7d6199\""
+        ]
+      }
+    ],
+    "execute": [
+      {
+        "description": "create index \"tutorStudentRequest_senderId_status_idx_4d7d6199\"",
+        "sql": "CREATE INDEX \"tutorStudentRequest_senderId_status_idx_4d7d6199\" ON \"public\".\"tutorStudentRequest\" (\"senderId\", \"status\")",
+        "params": []
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "verify index \"tutorStudentRequest_senderId_status_idx_4d7d6199\" exists",
+        "sql": "SELECT (to_regclass($1)) IS NOT NULL AS \"result\"",
+        "params": [
+          "\"public\".\"tutorStudentRequest_senderId_status_idx_4d7d6199\""
+        ]
+      }
+    ]
+  },
+  {
+    "id": "foreignKey.tutorStudentRequest.tutorStudentRequest_senderId_fkey",
+    "label": "Add foreign key \"tutorStudentRequest_senderId_fkey\" on \"tutorStudentRequest\"",
+    "operationClass": "additive",
+    "target": {
+      "id": "postgres",
+      "details": {
+        "schema": "public",
+        "objectType": "foreignKey",
+        "name": "tutorStudentRequest_senderId_fkey",
+        "table": "tutorStudentRequest"
+      }
+    },
+    "precheck": [
+      {
+        "description": "ensure FK \"tutorStudentRequest_senderId_fkey\" does not exist",
+        "sql": "SELECT NOT EXISTS (SELECT 1 AS \"one\" FROM \"pg_constraint\" AS \"c\" INNER JOIN \"pg_namespace\" AS \"n\" ON \"n\".\"oid\" = \"c\".\"connamespace\" WHERE (\"c\".\"conname\" = $1 AND \"n\".\"nspname\" = $2 AND \"c\".\"conrelid\" = to_regclass($3))) AS \"result\"",
+        "params": [
+          "tutorStudentRequest_senderId_fkey",
+          "public",
+          "\"public\".\"tutorStudentRequest\""
+        ]
+      }
+    ],
+    "execute": [
+      {
+        "description": "add FK \"tutorStudentRequest_senderId_fkey\"",
+        "sql": "ALTER TABLE \"public\".\"tutorStudentRequest\"\nADD CONSTRAINT \"tutorStudentRequest_senderId_fkey\"\nFOREIGN KEY (\"senderId\")\nREFERENCES \"public\".\"user\" (\"id\")"
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "verify FK \"tutorStudentRequest_senderId_fkey\" exists",
+        "sql": "SELECT EXISTS (SELECT 1 AS \"one\" FROM \"pg_constraint\" AS \"c\" INNER JOIN \"pg_namespace\" AS \"n\" ON \"n\".\"oid\" = \"c\".\"connamespace\" WHERE (\"c\".\"conname\" = $1 AND \"n\".\"nspname\" = $2 AND \"c\".\"conrelid\" = to_regclass($3))) AS \"result\"",
+        "params": [
+          "tutorStudentRequest_senderId_fkey",
+          "public",
+          "\"public\".\"tutorStudentRequest\""
+        ]
+      }
+    ]
+  },
+  {
+    "id": "foreignKey.tutorStudentRequest.tutorStudentRequest_recipientId_fkey",
+    "label": "Add foreign key \"tutorStudentRequest_recipientId_fkey\" on \"tutorStudentRequest\"",
+    "operationClass": "additive",
+    "target": {
+      "id": "postgres",
+      "details": {
+        "schema": "public",
+        "objectType": "foreignKey",
+        "name": "tutorStudentRequest_recipientId_fkey",
+        "table": "tutorStudentRequest"
+      }
+    },
+    "precheck": [
+      {
+        "description": "ensure FK \"tutorStudentRequest_recipientId_fkey\" does not exist",
+        "sql": "SELECT NOT EXISTS (SELECT 1 AS \"one\" FROM \"pg_constraint\" AS \"c\" INNER JOIN \"pg_namespace\" AS \"n\" ON \"n\".\"oid\" = \"c\".\"connamespace\" WHERE (\"c\".\"conname\" = $1 AND \"n\".\"nspname\" = $2 AND \"c\".\"conrelid\" = to_regclass($3))) AS \"result\"",
+        "params": [
+          "tutorStudentRequest_recipientId_fkey",
+          "public",
+          "\"public\".\"tutorStudentRequest\""
+        ]
+      }
+    ],
+    "execute": [
+      {
+        "description": "add FK \"tutorStudentRequest_recipientId_fkey\"",
+        "sql": "ALTER TABLE \"public\".\"tutorStudentRequest\"\nADD CONSTRAINT \"tutorStudentRequest_recipientId_fkey\"\nFOREIGN KEY (\"recipientId\")\nREFERENCES \"public\".\"user\" (\"id\")"
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "verify FK \"tutorStudentRequest_recipientId_fkey\" exists",
+        "sql": "SELECT EXISTS (SELECT 1 AS \"one\" FROM \"pg_constraint\" AS \"c\" INNER JOIN \"pg_namespace\" AS \"n\" ON \"n\".\"oid\" = \"c\".\"connamespace\" WHERE (\"c\".\"conname\" = $1 AND \"n\".\"nspname\" = $2 AND \"c\".\"conrelid\" = to_regclass($3))) AS \"result\"",
+        "params": [
+          "tutorStudentRequest_recipientId_fkey",
+          "public",
+          "\"public\".\"tutorStudentRequest\""
+        ]
+      }
+    ]
+  }
+]

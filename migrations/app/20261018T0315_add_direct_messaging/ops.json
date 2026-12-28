@@ -1,0 +1,281 @@
+[
+  {
+    "id": "table.directMessage",
+    "label": "Create table \"directMessage\"",
+    "summary": "Creates table \"directMessage\"",
+    "operationClass": "additive",
+    "target": {
+      "id": "postgres",
+      "details": {
+        "schema": "public",
+        "objectType": "table",
+        "name": "directMessage"
+      }
+    },
+    "precheck": [
+      {
+        "description": "ensure table \"directMessage\" does not exist",
+        "sql": "SELECT (to_regclass($1)) IS NULL AS \"result\"",
+        "params": [
+          "\"public\".\"directMessage\""
+        ]
+      }
+    ],
+    "execute": [
+      {
+        "description": "create table \"directMessage\"",
+        "sql": "CREATE TABLE \"public\".\"directMessage\" (\n  \"body\" text NOT NULL,\n  \"createdAt\" timestamptz DEFAULT (now()) NOT NULL,\n  \"id\" text NOT NULL,\n  \"readAt\" timestamptz,\n  \"recipientId\" text NOT NULL,\n  \"senderId\" text NOT NULL,\n  PRIMARY KEY (\"id\")\n)",
+        "params": []
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "verify table \"directMessage\" exists",
+        "sql": "SELECT (to_regclass($1)) IS NOT NULL AS \"result\"",
+        "params": [
+          "\"public\".\"directMessage\""
+        ]
+      }
+    ]
+  },
+  {
+    "id": "index.directMessage.directMessage_recipientId_idx_c9527cf8",
+    "label": "Create index \"directMessage_recipientId_idx_c9527cf8\" on \"directMessage\"",
+    "operationClass": "additive",
+    "target": {
+      "id": "postgres",
+      "details": {
+        "schema": "public",
+        "objectType": "index",
+        "name": "directMessage_recipientId_idx_c9527cf8",
+        "table": "directMessage"
+      }
+    },
+    "precheck": [
+      {
+        "description": "ensure index \"directMessage_recipientId_idx_c9527cf8\" does not exist",
+        "sql": "SELECT (to_regclass($1)) IS NULL AS \"result\"",
+        "params": [
+          "\"public\".\"directMessage_recipientId_idx_c9527cf8\""
+        ]
+      }
+    ],
+    "execute": [
+      {
+        "description": "create index \"directMessage_recipientId_idx_c9527cf8\"",
+        "sql": "CREATE INDEX \"directMessage_recipientId_idx_c9527cf8\" ON \"public\".\"directMessage\" (\"recipientId\")",
+        "params": []
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "verify index \"directMessage_recipientId_idx_c9527cf8\" exists",
+        "sql": "SELECT (to_regclass($1)) IS NOT NULL AS \"result\"",
+        "params": [
+          "\"public\".\"directMessage_recipientId_idx_c9527cf8\""
+        ]
+      }
+    ]
+  },
+  {
+    "id": "index.directMessage.directMessage_recipientId_readAt_idx_51a86344",
+    "label": "Create index \"directMessage_recipientId_readAt_idx_51a86344\" on \"directMessage\"",
+    "operationClass": "additive",
+    "target": {
+      "id": "postgres",
+      "details": {
+        "schema": "public",
+        "objectType": "index",
+        "name": "directMessage_recipientId_readAt_idx_51a86344",
+        "table": "directMessage"
+      }
+    },
+    "precheck": [
+      {
+        "description": "ensure index \"directMessage_recipientId_readAt_idx_51a86344\" does not exist",
+        "sql": "SELECT (to_regclass($1)) IS NULL AS \"result\"",
+        "params": [
+          "\"public\".\"directMessage_recipientId_readAt_idx_51a86344\""
+        ]
+      }
+    ],
+    "execute": [
+      {
+        "description": "create index \"directMessage_recipientId_readAt_idx_51a86344\"",
+        "sql": "CREATE INDEX \"directMessage_recipientId_readAt_idx_51a86344\" ON \"public\".\"directMessage\" (\"recipientId\", \"readAt\")",
+        "params": []
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "verify index \"directMessage_recipientId_readAt_idx_51a86344\" exists",
+        "sql": "SELECT (to_regclass($1)) IS NOT NULL AS \"result\"",
+        "params": [
+          "\"public\".\"directMessage_recipientId_readAt_idx_51a86344\""
+        ]
+      }
+    ]
+  },
+  {
+    "id": "index.directMessage.directMessage_senderId_idx_4689c490",
+    "label": "Create index \"directMessage_senderId_idx_4689c490\" on \"directMessage\"",
+    "operationClass": "additive",
+    "target": {
+      "id": "postgres",
+      "details": {
+        "schema": "public",
+        "objectType": "index",
+        "name": "directMessage_senderId_idx_4689c490",
+        "table": "directMessage"
+      }
+    },
+    "precheck": [
+      {
+        "description": "ensure index \"directMessage_senderId_idx_4689c490\" does not exist",
+        "sql": "SELECT (to_regclass($1)) IS NULL AS \"result\"",
+        "params": [
+          "\"public\".\"directMessage_senderId_idx_4689c490\""
+        ]
+      }
+    ],
+    "execute": [
+      {
+        "description": "create index \"directMessage_senderId_idx_4689c490\"",
+        "sql": "CREATE INDEX \"directMessage_senderId_idx_4689c490\" ON \"public\".\"directMessage\" (\"senderId\")",
+        "params": []
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "verify index \"directMessage_senderId_idx_4689c490\" exists",
+        "sql": "SELECT (to_regclass($1)) IS NOT NULL AS \"result\"",
+        "params": [
+          "\"public\".\"directMessage_senderId_idx_4689c490\""
+        ]
+      }
+    ]
+  },
+  {
+    "id": "index.directMessage.directMessage_senderId_recipientId_createdAt_idx_6cf1f7d2",
+    "label": "Create index \"directMessage_senderId_recipientId_createdAt_idx_6cf1f7d2\" on \"directMessage\"",
+    "operationClass": "additive",
+    "target": {
+      "id": "postgres",
+      "details": {
+        "schema": "public",
+        "objectType": "index",
+        "name": "directMessage_senderId_recipientId_createdAt_idx_6cf1f7d2",
+        "table": "directMessage"
+      }
+    },
+    "precheck": [
+      {
+        "description": "ensure index \"directMessage_senderId_recipientId_createdAt_idx_6cf1f7d2\" does not exist",
+        "sql": "SELECT (to_regclass($1)) IS NULL AS \"result\"",
+        "params": [
+          "\"public\".\"directMessage_senderId_recipientId_createdAt_idx_6cf1f7d2\""
+        ]
+      }
+    ],
+    "execute": [
+      {
+        "description": "create index \"directMessage_senderId_recipientId_createdAt_idx_6cf1f7d2\"",
+        "sql": "CREATE INDEX \"directMessage_senderId_recipientId_createdAt_idx_6cf1f7d2\" ON \"public\".\"directMessage\" (\"senderId\", \"recipientId\", \"createdAt\")",
+        "params": []
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "verify index \"directMessage_senderId_recipientId_createdAt_idx_6cf1f7d2\" exists",
+        "sql": "SELECT (to_regclass($1)) IS NOT NULL AS \"result\"",
+        "params": [
+          "\"public\".\"directMessage_senderId_recipientId_createdAt_idx_6cf1f7d2\""
+        ]
+      }
+    ]
+  },
+  {
+    "id": "foreignKey.directMessage.directMessage_senderId_fkey",
+    "label": "Add foreign key \"directMessage_senderId_fkey\" on \"directMessage\"",
+    "operationClass": "additive",
+    "target": {
+      "id": "postgres",
+      "details": {
+        "schema": "public",
+        "objectType": "foreignKey",
+        "name": "directMessage_senderId_fkey",
+        "table": "directMessage"
+      }
+    },
+    "precheck": [
+      {
+        "description": "ensure FK \"directMessage_senderId_fkey\" does not exist",
+        "sql": "SELECT NOT EXISTS (SELECT 1 AS \"one\" FROM \"pg_constraint\" AS \"c\" INNER JOIN \"pg_namespace\" AS \"n\" ON \"n\".\"oid\" = \"c\".\"connamespace\" WHERE (\"c\".\"conname\" = $1 AND \"n\".\"nspname\" = $2 AND \"c\".\"conrelid\" = to_regclass($3))) AS \"result\"",
+        "params": [
+          "directMessage_senderId_fkey",
+          "public",
+          "\"public\".\"directMessage\""
+        ]
+      }
+    ],
+    "execute": [
+      {
+        "description": "add FK \"directMessage_senderId_fkey\"",
+        "sql": "ALTER TABLE \"public\".\"directMessage\"\nADD CONSTRAINT \"directMessage_senderId_fkey\"\nFOREIGN KEY (\"senderId\")\nREFERENCES \"public\".\"user\" (\"id\")"
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "verify FK \"directMessage_senderId_fkey\" exists",
+        "sql": "SELECT EXISTS (SELECT 1 AS \"one\" FROM \"pg_constraint\" AS \"c\" INNER JOIN \"pg_namespace\" AS \"n\" ON \"n\".\"oid\" = \"c\".\"connamespace\" WHERE (\"c\".\"conname\" = $1 AND \"n\".\"nspname\" = $2 AND \"c\".\"conrelid\" = to_regclass($3))) AS \"result\"",
+        "params": [
+          "directMessage_senderId_fkey",
+          "public",
+          "\"public\".\"directMessage\""
+        ]
+      }
+    ]
+  },
+  {
+    "id": "foreignKey.directMessage.directMessage_recipientId_fkey",
+    "label": "Add foreign key \"directMessage_recipientId_fkey\" on \"directMessage\"",
+    "operationClass": "additive",
+    "target": {
+      "id": "postgres",
+      "details": {
+        "schema": "public",
+        "objectType": "foreignKey",
+        "name": "directMessage_recipientId_fkey",
+        "table": "directMessage"
+      }
+    },
+    "precheck": [
+      {
+        "description": "ensure FK \"directMessage_recipientId_fkey\" does not exist",
+        "sql": "SELECT NOT EXISTS (SELECT 1 AS \"one\" FROM \"pg_constraint\" AS \"c\" INNER JOIN \"pg_namespace\" AS \"n\" ON \"n\".\"oid\" = \"c\".\"connamespace\" WHERE (\"c\".\"conname\" = $1 AND \"n\".\"nspname\" = $2 AND \"c\".\"conrelid\" = to_regclass($3))) AS \"result\"",
+        "params": [
+          "directMessage_recipientId_fkey",
+          "public",
+          "\"public\".\"directMessage\""
+        ]
+      }
+    ],
+    "execute": [
+      {
+        "description": "add FK \"directMessage_recipientId_fkey\"",
+        "sql": "ALTER TABLE \"public\".\"directMessage\"\nADD CONSTRAINT \"directMessage_recipientId_fkey\"\nFOREIGN KEY (\"recipientId\")\nREFERENCES \"public\".\"user\" (\"id\")"
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "verify FK \"directMessage_recipientId_fkey\" exists",
+        "sql": "SELECT EXISTS (SELECT 1 AS \"one\" FROM \"pg_constraint\" AS \"c\" INNER JOIN \"pg_namespace\" AS \"n\" ON \"n\".\"oid\" = \"c\".\"connamespace\" WHERE (\"c\".\"conname\" = $1 AND \"n\".\"nspname\" = $2 AND \"c\".\"conrelid\" = to_regclass($3))) AS \"result\"",
+        "params": [
+          "directMessage_recipientId_fkey",
+          "public",
+          "\"public\".\"directMessage\""
+        ]
+      }
+    ]
+  }
+]

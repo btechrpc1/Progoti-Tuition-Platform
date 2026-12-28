@@ -1,0 +1,86 @@
+[
+  {
+    "id": "column.public.tutorProfile.qualification",
+    "label": "Add column \"qualification\" to \"tutorProfile\"",
+    "operationClass": "additive",
+    "target": {
+      "id": "postgres",
+      "details": {
+        "schema": "public",
+        "objectType": "column",
+        "name": "qualification",
+        "table": "tutorProfile"
+      }
+    },
+    "precheck": [
+      {
+        "description": "ensure column \"qualification\" is missing",
+        "sql": "SELECT NOT EXISTS (SELECT 1 AS \"one\" FROM \"information_schema\".\"columns\" WHERE (\"table_schema\" = $1 AND \"table_name\" = $2 AND \"column_name\" = $3)) AS \"result\"",
+        "params": [
+          "public",
+          "tutorProfile",
+          "qualification"
+        ]
+      }
+    ],
+    "execute": [
+      {
+        "description": "add column \"qualification\"",
+        "sql": "ALTER TABLE \"public\".\"tutorProfile\" ADD COLUMN \"qualification\" text"
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "verify column \"qualification\" exists",
+        "sql": "SELECT EXISTS (SELECT 1 AS \"one\" FROM \"information_schema\".\"columns\" WHERE (\"table_schema\" = $1 AND \"table_name\" = $2 AND \"column_name\" = $3)) AS \"result\"",
+        "params": [
+          "public",
+          "tutorProfile",
+          "qualification"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "column.public.tutorProfile.teachingLanguage",
+    "label": "Add column \"teachingLanguage\" to \"tutorProfile\"",
+    "operationClass": "additive",
+    "target": {
+      "id": "postgres",
+      "details": {
+        "schema": "public",
+        "objectType": "column",
+        "name": "teachingLanguage",
+        "table": "tutorProfile"
+      }
+    },
+    "precheck": [
+      {
+        "description": "ensure column \"teachingLanguage\" is missing",
+        "sql": "SELECT NOT EXISTS (SELECT 1 AS \"one\" FROM \"information_schema\".\"columns\" WHERE (\"table_schema\" = $1 AND \"table_name\" = $2 AND \"column_name\" = $3)) AS \"result\"",
+        "params": [
+          "public",
+          "tutorProfile",
+          "teachingLanguage"
+        ]
+      }
+    ],
+    "execute": [
+      {
+        "description": "add column \"teachingLanguage\"",
+        "sql": "ALTER TABLE \"public\".\"tutorProfile\" ADD COLUMN \"teachingLanguage\" text"
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "verify column \"teachingLanguage\" exists",
+        "sql": "SELECT EXISTS (SELECT 1 AS \"one\" FROM \"information_schema\".\"columns\" WHERE (\"table_schema\" = $1 AND \"table_name\" = $2 AND \"column_name\" = $3)) AS \"result\"",
+        "params": [
+          "public",
+          "tutorProfile",
+          "teachingLanguage"
+        ]
+      }
+    ]
+  }
+]

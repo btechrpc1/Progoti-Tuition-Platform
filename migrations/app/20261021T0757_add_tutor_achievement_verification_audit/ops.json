@@ -1,0 +1,2612 @@
+[
+  {
+    "id": "table.attendance",
+    "label": "Create table \"attendance\"",
+    "summary": "Creates table \"attendance\"",
+    "operationClass": "additive",
+    "target": {
+      "id": "postgres",
+      "details": {
+        "schema": "public",
+        "objectType": "table",
+        "name": "attendance"
+      }
+    },
+    "precheck": [
+      {
+        "description": "ensure table \"attendance\" does not exist",
+        "sql": "SELECT (to_regclass($1)) IS NULL AS \"result\"",
+        "params": [
+          "\"public\".\"attendance\""
+        ]
+      }
+    ],
+    "execute": [
+      {
+        "description": "create table \"attendance\"",
+        "sql": "CREATE TABLE \"public\".\"attendance\" (\n  \"attendanceDate\" timestamptz NOT NULL,\n  \"batchId\" text NOT NULL,\n  \"createdAt\" timestamptz DEFAULT (now()) NOT NULL,\n  \"id\" text NOT NULL,\n  \"note\" text,\n  \"status\" text DEFAULT 'PRESENT' NOT NULL,\n  \"studentId\" text NOT NULL,\n  \"updatedAt\" timestamptz DEFAULT (now()) NOT NULL,\n  PRIMARY KEY (\"id\")\n)",
+        "params": []
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "verify table \"attendance\" exists",
+        "sql": "SELECT (to_regclass($1)) IS NOT NULL AS \"result\"",
+        "params": [
+          "\"public\".\"attendance\""
+        ]
+      }
+    ]
+  },
+  {
+    "id": "table.batch",
+    "label": "Create table \"batch\"",
+    "summary": "Creates table \"batch\"",
+    "operationClass": "additive",
+    "target": {
+      "id": "postgres",
+      "details": {
+        "schema": "public",
+        "objectType": "table",
+        "name": "batch"
+      }
+    },
+    "precheck": [
+      {
+        "description": "ensure table \"batch\" does not exist",
+        "sql": "SELECT (to_regclass($1)) IS NULL AS \"result\"",
+        "params": [
+          "\"public\".\"batch\""
+        ]
+      }
+    ],
+    "execute": [
+      {
+        "description": "create table \"batch\"",
+        "sql": "CREATE TABLE \"public\".\"batch\" (\n  \"className\" text,\n  \"createdAt\" timestamptz DEFAULT (now()) NOT NULL,\n  \"description\" text,\n  \"id\" text NOT NULL,\n  \"mode\" text DEFAULT 'OFFLINE' NOT NULL,\n  \"name\" text NOT NULL,\n  \"schedule\" text,\n  \"status\" text DEFAULT 'ACTIVE' NOT NULL,\n  \"subject\" text,\n  \"tutorId\" text NOT NULL,\n  \"updatedAt\" timestamptz DEFAULT (now()) NOT NULL,\n  PRIMARY KEY (\"id\")\n)",
+        "params": []
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "verify table \"batch\" exists",
+        "sql": "SELECT (to_regclass($1)) IS NOT NULL AS \"result\"",
+        "params": [
+          "\"public\".\"batch\""
+        ]
+      }
+    ]
+  },
+  {
+    "id": "table.batchStudent",
+    "label": "Create table \"batchStudent\"",
+    "summary": "Creates table \"batchStudent\"",
+    "operationClass": "additive",
+    "target": {
+      "id": "postgres",
+      "details": {
+        "schema": "public",
+        "objectType": "table",
+        "name": "batchStudent"
+      }
+    },
+    "precheck": [
+      {
+        "description": "ensure table \"batchStudent\" does not exist",
+        "sql": "SELECT (to_regclass($1)) IS NULL AS \"result\"",
+        "params": [
+          "\"public\".\"batchStudent\""
+        ]
+      }
+    ],
+    "execute": [
+      {
+        "description": "create table \"batchStudent\"",
+        "sql": "CREATE TABLE \"public\".\"batchStudent\" (\n  \"batchId\" text NOT NULL,\n  \"id\" text NOT NULL,\n  \"joinedAt\" timestamptz DEFAULT (now()) NOT NULL,\n  \"status\" text DEFAULT 'ACTIVE' NOT NULL,\n  \"studentId\" text NOT NULL,\n  PRIMARY KEY (\"id\")\n)",
+        "params": []
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "verify table \"batchStudent\" exists",
+        "sql": "SELECT (to_regclass($1)) IS NOT NULL AS \"result\"",
+        "params": [
+          "\"public\".\"batchStudent\""
+        ]
+      }
+    ]
+  },
+  {
+    "id": "table.directMessage",
+    "label": "Create table \"directMessage\"",
+    "summary": "Creates table \"directMessage\"",
+    "operationClass": "additive",
+    "target": {
+      "id": "postgres",
+      "details": {
+        "schema": "public",
+        "objectType": "table",
+        "name": "directMessage"
+      }
+    },
+    "precheck": [
+      {
+        "description": "ensure table \"directMessage\" does not exist",
+        "sql": "SELECT (to_regclass($1)) IS NULL AS \"result\"",
+        "params": [
+          "\"public\".\"directMessage\""
+        ]
+      }
+    ],
+    "execute": [
+      {
+        "description": "create table \"directMessage\"",
+        "sql": "CREATE TABLE \"public\".\"directMessage\" (\n  \"body\" text NOT NULL,\n  \"createdAt\" timestamptz DEFAULT (now()) NOT NULL,\n  \"id\" text NOT NULL,\n  \"readAt\" timestamptz,\n  \"recipientId\" text NOT NULL,\n  \"senderId\" text NOT NULL,\n  PRIMARY KEY (\"id\")\n)",
+        "params": []
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "verify table \"directMessage\" exists",
+        "sql": "SELECT (to_regclass($1)) IS NOT NULL AS \"result\"",
+        "params": [
+          "\"public\".\"directMessage\""
+        ]
+      }
+    ]
+  },
+  {
+    "id": "table.feePayment",
+    "label": "Create table \"feePayment\"",
+    "summary": "Creates table \"feePayment\"",
+    "operationClass": "additive",
+    "target": {
+      "id": "postgres",
+      "details": {
+        "schema": "public",
+        "objectType": "table",
+        "name": "feePayment"
+      }
+    },
+    "precheck": [
+      {
+        "description": "ensure table \"feePayment\" does not exist",
+        "sql": "SELECT (to_regclass($1)) IS NULL AS \"result\"",
+        "params": [
+          "\"public\".\"feePayment\""
+        ]
+      }
+    ],
+    "execute": [
+      {
+        "description": "create table \"feePayment\"",
+        "sql": "CREATE TABLE \"public\".\"feePayment\" (\n  \"amount\" int4 NOT NULL,\n  \"createdAt\" timestamptz DEFAULT (now()) NOT NULL,\n  \"feePlanId\" text NOT NULL,\n  \"id\" text NOT NULL,\n  \"note\" text,\n  \"paymentDate\" timestamptz NOT NULL,\n  \"paymentMethod\" text DEFAULT 'CASH' NOT NULL,\n  \"reference\" text,\n  \"status\" text DEFAULT 'PENDING' NOT NULL,\n  \"studentId\" text NOT NULL,\n  \"updatedAt\" timestamptz DEFAULT (now()) NOT NULL,\n  PRIMARY KEY (\"id\")\n)",
+        "params": []
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "verify table \"feePayment\" exists",
+        "sql": "SELECT (to_regclass($1)) IS NOT NULL AS \"result\"",
+        "params": [
+          "\"public\".\"feePayment\""
+        ]
+      }
+    ]
+  },
+  {
+    "id": "table.feePaymentAudit",
+    "label": "Create table \"feePaymentAudit\"",
+    "summary": "Creates table \"feePaymentAudit\"",
+    "operationClass": "additive",
+    "target": {
+      "id": "postgres",
+      "details": {
+        "schema": "public",
+        "objectType": "table",
+        "name": "feePaymentAudit"
+      }
+    },
+    "precheck": [
+      {
+        "description": "ensure table \"feePaymentAudit\" does not exist",
+        "sql": "SELECT (to_regclass($1)) IS NULL AS \"result\"",
+        "params": [
+          "\"public\".\"feePaymentAudit\""
+        ]
+      }
+    ],
+    "execute": [
+      {
+        "description": "create table \"feePaymentAudit\"",
+        "sql": "CREATE TABLE \"public\".\"feePaymentAudit\" (\n  \"action\" text NOT NULL,\n  \"actorId\" text NOT NULL,\n  \"createdAt\" timestamptz DEFAULT (now()) NOT NULL,\n  \"id\" text NOT NULL,\n  \"newStatus\" text NOT NULL,\n  \"note\" text,\n  \"paymentId\" text NOT NULL,\n  \"paymentMethod\" text,\n  \"previousStatus\" text,\n  \"reference\" text,\n  PRIMARY KEY (\"id\")\n)",
+        "params": []
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "verify table \"feePaymentAudit\" exists",
+        "sql": "SELECT (to_regclass($1)) IS NOT NULL AS \"result\"",
+        "params": [
+          "\"public\".\"feePaymentAudit\""
+        ]
+      }
+    ]
+  },
+  {
+    "id": "table.feePlan",
+    "label": "Create table \"feePlan\"",
+    "summary": "Creates table \"feePlan\"",
+    "operationClass": "additive",
+    "target": {
+      "id": "postgres",
+      "details": {
+        "schema": "public",
+        "objectType": "table",
+        "name": "feePlan"
+      }
+    },
+    "precheck": [
+      {
+        "description": "ensure table \"feePlan\" does not exist",
+        "sql": "SELECT (to_regclass($1)) IS NULL AS \"result\"",
+        "params": [
+          "\"public\".\"feePlan\""
+        ]
+      }
+    ],
+    "execute": [
+      {
+        "description": "create table \"feePlan\"",
+        "sql": "CREATE TABLE \"public\".\"feePlan\" (\n  \"amount\" int4 NOT NULL,\n  \"batchId\" text NOT NULL,\n  \"billingCycle\" text DEFAULT 'MONTHLY' NOT NULL,\n  \"createdAt\" timestamptz DEFAULT (now()) NOT NULL,\n  \"discount\" int4 DEFAULT 0 NOT NULL,\n  \"dueDay\" int4,\n  \"endDate\" timestamptz,\n  \"id\" text NOT NULL,\n  \"note\" text,\n  \"startDate\" timestamptz NOT NULL,\n  \"status\" text DEFAULT 'ACTIVE' NOT NULL,\n  \"studentId\" text NOT NULL,\n  \"title\" text NOT NULL,\n  \"updatedAt\" timestamptz DEFAULT (now()) NOT NULL,\n  PRIMARY KEY (\"id\")\n)",
+        "params": []
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "verify table \"feePlan\" exists",
+        "sql": "SELECT (to_regclass($1)) IS NOT NULL AS \"result\"",
+        "params": [
+          "\"public\".\"feePlan\""
+        ]
+      }
+    ]
+  },
+  {
+    "id": "table.schedule",
+    "label": "Create table \"schedule\"",
+    "summary": "Creates table \"schedule\"",
+    "operationClass": "additive",
+    "target": {
+      "id": "postgres",
+      "details": {
+        "schema": "public",
+        "objectType": "table",
+        "name": "schedule"
+      }
+    },
+    "precheck": [
+      {
+        "description": "ensure table \"schedule\" does not exist",
+        "sql": "SELECT (to_regclass($1)) IS NULL AS \"result\"",
+        "params": [
+          "\"public\".\"schedule\""
+        ]
+      }
+    ],
+    "execute": [
+      {
+        "description": "create table \"schedule\"",
+        "sql": "CREATE TABLE \"public\".\"schedule\" (\n  \"batchId\" text NOT NULL,\n  \"createdAt\" timestamptz DEFAULT (now()) NOT NULL,\n  \"dayOfWeek\" text NOT NULL,\n  \"endTime\" text NOT NULL,\n  \"id\" text NOT NULL,\n  \"location\" text,\n  \"meetingUrl\" text,\n  \"mode\" text DEFAULT 'OFFLINE' NOT NULL,\n  \"startTime\" text NOT NULL,\n  \"status\" text DEFAULT 'ACTIVE' NOT NULL,\n  \"updatedAt\" timestamptz DEFAULT (now()) NOT NULL,\n  PRIMARY KEY (\"id\")\n)",
+        "params": []
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "verify table \"schedule\" exists",
+        "sql": "SELECT (to_regclass($1)) IS NOT NULL AS \"result\"",
+        "params": [
+          "\"public\".\"schedule\""
+        ]
+      }
+    ]
+  },
+  {
+    "id": "table.tutorAchievement",
+    "label": "Create table \"tutorAchievement\"",
+    "summary": "Creates table \"tutorAchievement\"",
+    "operationClass": "additive",
+    "target": {
+      "id": "postgres",
+      "details": {
+        "schema": "public",
+        "objectType": "table",
+        "name": "tutorAchievement"
+      }
+    },
+    "precheck": [
+      {
+        "description": "ensure table \"tutorAchievement\" does not exist",
+        "sql": "SELECT (to_regclass($1)) IS NULL AS \"result\"",
+        "params": [
+          "\"public\".\"tutorAchievement\""
+        ]
+      }
+    ],
+    "execute": [
+      {
+        "description": "create table \"tutorAchievement\"",
+        "sql": "CREATE TABLE \"public\".\"tutorAchievement\" (\n  \"category\" text NOT NULL,\n  \"createdAt\" timestamptz DEFAULT (now()) NOT NULL,\n  \"description\" text,\n  \"evidenceRef\" text,\n  \"examName\" text,\n  \"id\" text NOT NULL,\n  \"institution\" text,\n  \"isPublic\" bool DEFAULT false NOT NULL,\n  \"result\" text,\n  \"studentConsentGranted\" bool DEFAULT false NOT NULL,\n  \"studentConsentRecordedAt\" timestamptz,\n  \"studentDisplayName\" text,\n  \"title\" text NOT NULL,\n  \"tutorProfileId\" text NOT NULL,\n  \"updatedAt\" timestamptz DEFAULT (now()) NOT NULL,\n  \"verificationStatus\" text DEFAULT 'PENDING' NOT NULL,\n  \"year\" int4,\n  PRIMARY KEY (\"id\"),\n  CONSTRAINT \"tutorAchievement_category_check_9ec68418\" CHECK (\"category\" IN ('QUALIFICATION_AWARD', 'COMPETITIVE_EXAM', 'STUDENT_SUCCESS')),\n  CONSTRAINT \"tutorAchievement_verificationStatus_check_1196a235\" CHECK (\"verificationStatus\" IN ('PENDING', 'VERIFIED', 'UNVERIFIED'))\n)",
+        "params": []
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "verify table \"tutorAchievement\" exists",
+        "sql": "SELECT (to_regclass($1)) IS NOT NULL AS \"result\"",
+        "params": [
+          "\"public\".\"tutorAchievement\""
+        ]
+      }
+    ]
+  },
+  {
+    "id": "table.tutorAchievementVerificationAudit",
+    "label": "Create table \"tutorAchievementVerificationAudit\"",
+    "summary": "Creates table \"tutorAchievementVerificationAudit\"",
+    "operationClass": "additive",
+    "target": {
+      "id": "postgres",
+      "details": {
+        "schema": "public",
+        "objectType": "table",
+        "name": "tutorAchievementVerificationAudit"
+      }
+    },
+    "precheck": [
+      {
+        "description": "ensure table \"tutorAchievementVerificationAudit\" does not exist",
+        "sql": "SELECT (to_regclass($1)) IS NULL AS \"result\"",
+        "params": [
+          "\"public\".\"tutorAchievementVerificationAudit\""
+        ]
+      }
+    ],
+    "execute": [
+      {
+        "description": "create table \"tutorAchievementVerificationAudit\"",
+        "sql": "CREATE TABLE \"public\".\"tutorAchievementVerificationAudit\" (\n  \"achievementId\" text NOT NULL,\n  \"createdAt\" timestamptz DEFAULT (now()) NOT NULL,\n  \"id\" text NOT NULL,\n  \"newStatus\" text NOT NULL,\n  \"note\" text,\n  \"previousStatus\" text NOT NULL,\n  \"reviewerId\" text NOT NULL,\n  PRIMARY KEY (\"id\"),\n  CONSTRAINT \"tutorAchievementVerificationAudit_newStatus_check_91d734d6\" CHECK (\"newStatus\" IN ('PENDING', 'VERIFIED', 'UNVERIFIED')),\n  CONSTRAINT \"tutorAchievementVerificationAudit_previousStatus_check_671c54d8\" CHECK (\"previousStatus\" IN ('PENDING', 'VERIFIED', 'UNVERIFIED'))\n)",
+        "params": []
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "verify table \"tutorAchievementVerificationAudit\" exists",
+        "sql": "SELECT (to_regclass($1)) IS NOT NULL AS \"result\"",
+        "params": [
+          "\"public\".\"tutorAchievementVerificationAudit\""
+        ]
+      }
+    ]
+  },
+  {
+    "id": "table.tutorStudent",
+    "label": "Create table \"tutorStudent\"",
+    "summary": "Creates table \"tutorStudent\"",
+    "operationClass": "additive",
+    "target": {
+      "id": "postgres",
+      "details": {
+        "schema": "public",
+        "objectType": "table",
+        "name": "tutorStudent"
+      }
+    },
+    "precheck": [
+      {
+        "description": "ensure table \"tutorStudent\" does not exist",
+        "sql": "SELECT (to_regclass($1)) IS NULL AS \"result\"",
+        "params": [
+          "\"public\".\"tutorStudent\""
+        ]
+      }
+    ],
+    "execute": [
+      {
+        "description": "create table \"tutorStudent\"",
+        "sql": "CREATE TABLE \"public\".\"tutorStudent\" (\n  \"id\" text NOT NULL,\n  \"joinedAt\" timestamptz DEFAULT (now()) NOT NULL,\n  \"status\" text DEFAULT 'ACTIVE' NOT NULL,\n  \"studentId\" text NOT NULL,\n  \"tutorId\" text NOT NULL,\n  PRIMARY KEY (\"id\")\n)",
+        "params": []
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "verify table \"tutorStudent\" exists",
+        "sql": "SELECT (to_regclass($1)) IS NOT NULL AS \"result\"",
+        "params": [
+          "\"public\".\"tutorStudent\""
+        ]
+      }
+    ]
+  },
+  {
+    "id": "column.public.tutorProfile.qualification",
+    "label": "Add column \"qualification\" to \"tutorProfile\"",
+    "operationClass": "additive",
+    "target": {
+      "id": "postgres",
+      "details": {
+        "schema": "public",
+        "objectType": "column",
+        "name": "qualification",
+        "table": "tutorProfile"
+      }
+    },
+    "precheck": [
+      {
+        "description": "ensure column \"qualification\" is missing",
+        "sql": "SELECT NOT EXISTS (SELECT 1 AS \"one\" FROM \"information_schema\".\"columns\" WHERE (\"table_schema\" = $1 AND \"table_name\" = $2 AND \"column_name\" = $3)) AS \"result\"",
+        "params": [
+          "public",
+          "tutorProfile",
+          "qualification"
+        ]
+      }
+    ],
+    "execute": [
+      {
+        "description": "add column \"qualification\"",
+        "sql": "ALTER TABLE \"public\".\"tutorProfile\" ADD COLUMN \"qualification\" text"
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "verify column \"qualification\" exists",
+        "sql": "SELECT EXISTS (SELECT 1 AS \"one\" FROM \"information_schema\".\"columns\" WHERE (\"table_schema\" = $1 AND \"table_name\" = $2 AND \"column_name\" = $3)) AS \"result\"",
+        "params": [
+          "public",
+          "tutorProfile",
+          "qualification"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "column.public.tutorProfile.teachingLanguage",
+    "label": "Add column \"teachingLanguage\" to \"tutorProfile\"",
+    "operationClass": "additive",
+    "target": {
+      "id": "postgres",
+      "details": {
+        "schema": "public",
+        "objectType": "column",
+        "name": "teachingLanguage",
+        "table": "tutorProfile"
+      }
+    },
+    "precheck": [
+      {
+        "description": "ensure column \"teachingLanguage\" is missing",
+        "sql": "SELECT NOT EXISTS (SELECT 1 AS \"one\" FROM \"information_schema\".\"columns\" WHERE (\"table_schema\" = $1 AND \"table_name\" = $2 AND \"column_name\" = $3)) AS \"result\"",
+        "params": [
+          "public",
+          "tutorProfile",
+          "teachingLanguage"
+        ]
+      }
+    ],
+    "execute": [
+      {
+        "description": "add column \"teachingLanguage\"",
+        "sql": "ALTER TABLE \"public\".\"tutorProfile\" ADD COLUMN \"teachingLanguage\" text"
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "verify column \"teachingLanguage\" exists",
+        "sql": "SELECT EXISTS (SELECT 1 AS \"one\" FROM \"information_schema\".\"columns\" WHERE (\"table_schema\" = $1 AND \"table_name\" = $2 AND \"column_name\" = $3)) AS \"result\"",
+        "params": [
+          "public",
+          "tutorProfile",
+          "teachingLanguage"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "unique.attendance.attendance_batchId_studentId_attendanceDate_key",
+    "label": "Add unique constraint on \"attendance\" (batchId, studentId, attendanceDate)",
+    "operationClass": "additive",
+    "target": {
+      "id": "postgres",
+      "details": {
+        "schema": "public",
+        "objectType": "unique",
+        "name": "attendance_batchId_studentId_attendanceDate_key",
+        "table": "attendance"
+      }
+    },
+    "precheck": [
+      {
+        "description": "ensure constraint \"attendance_batchId_studentId_attendanceDate_key\" does not exist",
+        "sql": "SELECT NOT EXISTS (SELECT 1 AS \"one\" FROM \"pg_constraint\" AS \"c\" INNER JOIN \"pg_namespace\" AS \"n\" ON \"n\".\"oid\" = \"c\".\"connamespace\" WHERE (\"c\".\"conname\" = $1 AND \"n\".\"nspname\" = $2 AND \"c\".\"conrelid\" = to_regclass($3))) AS \"result\"",
+        "params": [
+          "attendance_batchId_studentId_attendanceDate_key",
+          "public",
+          "\"public\".\"attendance\""
+        ]
+      }
+    ],
+    "execute": [
+      {
+        "description": "add unique constraint \"attendance_batchId_studentId_attendanceDate_key\"",
+        "sql": "ALTER TABLE \"public\".\"attendance\" ADD CONSTRAINT \"attendance_batchId_studentId_attendanceDate_key\" UNIQUE (\"batchId\", \"studentId\", \"attendanceDate\")"
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "verify constraint \"attendance_batchId_studentId_attendanceDate_key\" exists",
+        "sql": "SELECT EXISTS (SELECT 1 AS \"one\" FROM \"pg_constraint\" AS \"c\" INNER JOIN \"pg_namespace\" AS \"n\" ON \"n\".\"oid\" = \"c\".\"connamespace\" WHERE (\"c\".\"conname\" = $1 AND \"n\".\"nspname\" = $2 AND \"c\".\"conrelid\" = to_regclass($3))) AS \"result\"",
+        "params": [
+          "attendance_batchId_studentId_attendanceDate_key",
+          "public",
+          "\"public\".\"attendance\""
+        ]
+      }
+    ]
+  },
+  {
+    "id": "unique.batchStudent.batchStudent_batchId_studentId_key",
+    "label": "Add unique constraint on \"batchStudent\" (batchId, studentId)",
+    "operationClass": "additive",
+    "target": {
+      "id": "postgres",
+      "details": {
+        "schema": "public",
+        "objectType": "unique",
+        "name": "batchStudent_batchId_studentId_key",
+        "table": "batchStudent"
+      }
+    },
+    "precheck": [
+      {
+        "description": "ensure constraint \"batchStudent_batchId_studentId_key\" does not exist",
+        "sql": "SELECT NOT EXISTS (SELECT 1 AS \"one\" FROM \"pg_constraint\" AS \"c\" INNER JOIN \"pg_namespace\" AS \"n\" ON \"n\".\"oid\" = \"c\".\"connamespace\" WHERE (\"c\".\"conname\" = $1 AND \"n\".\"nspname\" = $2 AND \"c\".\"conrelid\" = to_regclass($3))) AS \"result\"",
+        "params": [
+          "batchStudent_batchId_studentId_key",
+          "public",
+          "\"public\".\"batchStudent\""
+        ]
+      }
+    ],
+    "execute": [
+      {
+        "description": "add unique constraint \"batchStudent_batchId_studentId_key\"",
+        "sql": "ALTER TABLE \"public\".\"batchStudent\" ADD CONSTRAINT \"batchStudent_batchId_studentId_key\" UNIQUE (\"batchId\", \"studentId\")"
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "verify constraint \"batchStudent_batchId_studentId_key\" exists",
+        "sql": "SELECT EXISTS (SELECT 1 AS \"one\" FROM \"pg_constraint\" AS \"c\" INNER JOIN \"pg_namespace\" AS \"n\" ON \"n\".\"oid\" = \"c\".\"connamespace\" WHERE (\"c\".\"conname\" = $1 AND \"n\".\"nspname\" = $2 AND \"c\".\"conrelid\" = to_regclass($3))) AS \"result\"",
+        "params": [
+          "batchStudent_batchId_studentId_key",
+          "public",
+          "\"public\".\"batchStudent\""
+        ]
+      }
+    ]
+  },
+  {
+    "id": "unique.schedule.schedule_batchId_dayOfWeek_startTime_key",
+    "label": "Add unique constraint on \"schedule\" (batchId, dayOfWeek, startTime)",
+    "operationClass": "additive",
+    "target": {
+      "id": "postgres",
+      "details": {
+        "schema": "public",
+        "objectType": "unique",
+        "name": "schedule_batchId_dayOfWeek_startTime_key",
+        "table": "schedule"
+      }
+    },
+    "precheck": [
+      {
+        "description": "ensure constraint \"schedule_batchId_dayOfWeek_startTime_key\" does not exist",
+        "sql": "SELECT NOT EXISTS (SELECT 1 AS \"one\" FROM \"pg_constraint\" AS \"c\" INNER JOIN \"pg_namespace\" AS \"n\" ON \"n\".\"oid\" = \"c\".\"connamespace\" WHERE (\"c\".\"conname\" = $1 AND \"n\".\"nspname\" = $2 AND \"c\".\"conrelid\" = to_regclass($3))) AS \"result\"",
+        "params": [
+          "schedule_batchId_dayOfWeek_startTime_key",
+          "public",
+          "\"public\".\"schedule\""
+        ]
+      }
+    ],
+    "execute": [
+      {
+        "description": "add unique constraint \"schedule_batchId_dayOfWeek_startTime_key\"",
+        "sql": "ALTER TABLE \"public\".\"schedule\" ADD CONSTRAINT \"schedule_batchId_dayOfWeek_startTime_key\" UNIQUE (\"batchId\", \"dayOfWeek\", \"startTime\")"
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "verify constraint \"schedule_batchId_dayOfWeek_startTime_key\" exists",
+        "sql": "SELECT EXISTS (SELECT 1 AS \"one\" FROM \"pg_constraint\" AS \"c\" INNER JOIN \"pg_namespace\" AS \"n\" ON \"n\".\"oid\" = \"c\".\"connamespace\" WHERE (\"c\".\"conname\" = $1 AND \"n\".\"nspname\" = $2 AND \"c\".\"conrelid\" = to_regclass($3))) AS \"result\"",
+        "params": [
+          "schedule_batchId_dayOfWeek_startTime_key",
+          "public",
+          "\"public\".\"schedule\""
+        ]
+      }
+    ]
+  },
+  {
+    "id": "unique.tutorStudent.tutorStudent_tutorId_studentId_key",
+    "label": "Add unique constraint on \"tutorStudent\" (tutorId, studentId)",
+    "operationClass": "additive",
+    "target": {
+      "id": "postgres",
+      "details": {
+        "schema": "public",
+        "objectType": "unique",
+        "name": "tutorStudent_tutorId_studentId_key",
+        "table": "tutorStudent"
+      }
+    },
+    "precheck": [
+      {
+        "description": "ensure constraint \"tutorStudent_tutorId_studentId_key\" does not exist",
+        "sql": "SELECT NOT EXISTS (SELECT 1 AS \"one\" FROM \"pg_constraint\" AS \"c\" INNER JOIN \"pg_namespace\" AS \"n\" ON \"n\".\"oid\" = \"c\".\"connamespace\" WHERE (\"c\".\"conname\" = $1 AND \"n\".\"nspname\" = $2 AND \"c\".\"conrelid\" = to_regclass($3))) AS \"result\"",
+        "params": [
+          "tutorStudent_tutorId_studentId_key",
+          "public",
+          "\"public\".\"tutorStudent\""
+        ]
+      }
+    ],
+    "execute": [
+      {
+        "description": "add unique constraint \"tutorStudent_tutorId_studentId_key\"",
+        "sql": "ALTER TABLE \"public\".\"tutorStudent\" ADD CONSTRAINT \"tutorStudent_tutorId_studentId_key\" UNIQUE (\"tutorId\", \"studentId\")"
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "verify constraint \"tutorStudent_tutorId_studentId_key\" exists",
+        "sql": "SELECT EXISTS (SELECT 1 AS \"one\" FROM \"pg_constraint\" AS \"c\" INNER JOIN \"pg_namespace\" AS \"n\" ON \"n\".\"oid\" = \"c\".\"connamespace\" WHERE (\"c\".\"conname\" = $1 AND \"n\".\"nspname\" = $2 AND \"c\".\"conrelid\" = to_regclass($3))) AS \"result\"",
+        "params": [
+          "tutorStudent_tutorId_studentId_key",
+          "public",
+          "\"public\".\"tutorStudent\""
+        ]
+      }
+    ]
+  },
+  {
+    "id": "index.attendance.attendance_batchId_idx_84d4b0b9",
+    "label": "Create index \"attendance_batchId_idx_84d4b0b9\" on \"attendance\"",
+    "operationClass": "additive",
+    "target": {
+      "id": "postgres",
+      "details": {
+        "schema": "public",
+        "objectType": "index",
+        "name": "attendance_batchId_idx_84d4b0b9",
+        "table": "attendance"
+      }
+    },
+    "precheck": [
+      {
+        "description": "ensure index \"attendance_batchId_idx_84d4b0b9\" does not exist",
+        "sql": "SELECT (to_regclass($1)) IS NULL AS \"result\"",
+        "params": [
+          "\"public\".\"attendance_batchId_idx_84d4b0b9\""
+        ]
+      }
+    ],
+    "execute": [
+      {
+        "description": "create index \"attendance_batchId_idx_84d4b0b9\"",
+        "sql": "CREATE INDEX \"attendance_batchId_idx_84d4b0b9\" ON \"public\".\"attendance\" (\"batchId\")",
+        "params": []
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "verify index \"attendance_batchId_idx_84d4b0b9\" exists",
+        "sql": "SELECT (to_regclass($1)) IS NOT NULL AS \"result\"",
+        "params": [
+          "\"public\".\"attendance_batchId_idx_84d4b0b9\""
+        ]
+      }
+    ]
+  },
+  {
+    "id": "index.attendance.attendance_studentId_idx_bf255322",
+    "label": "Create index \"attendance_studentId_idx_bf255322\" on \"attendance\"",
+    "operationClass": "additive",
+    "target": {
+      "id": "postgres",
+      "details": {
+        "schema": "public",
+        "objectType": "index",
+        "name": "attendance_studentId_idx_bf255322",
+        "table": "attendance"
+      }
+    },
+    "precheck": [
+      {
+        "description": "ensure index \"attendance_studentId_idx_bf255322\" does not exist",
+        "sql": "SELECT (to_regclass($1)) IS NULL AS \"result\"",
+        "params": [
+          "\"public\".\"attendance_studentId_idx_bf255322\""
+        ]
+      }
+    ],
+    "execute": [
+      {
+        "description": "create index \"attendance_studentId_idx_bf255322\"",
+        "sql": "CREATE INDEX \"attendance_studentId_idx_bf255322\" ON \"public\".\"attendance\" (\"studentId\")",
+        "params": []
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "verify index \"attendance_studentId_idx_bf255322\" exists",
+        "sql": "SELECT (to_regclass($1)) IS NOT NULL AS \"result\"",
+        "params": [
+          "\"public\".\"attendance_studentId_idx_bf255322\""
+        ]
+      }
+    ]
+  },
+  {
+    "id": "index.batch.batch_tutorId_idx_b1180547",
+    "label": "Create index \"batch_tutorId_idx_b1180547\" on \"batch\"",
+    "operationClass": "additive",
+    "target": {
+      "id": "postgres",
+      "details": {
+        "schema": "public",
+        "objectType": "index",
+        "name": "batch_tutorId_idx_b1180547",
+        "table": "batch"
+      }
+    },
+    "precheck": [
+      {
+        "description": "ensure index \"batch_tutorId_idx_b1180547\" does not exist",
+        "sql": "SELECT (to_regclass($1)) IS NULL AS \"result\"",
+        "params": [
+          "\"public\".\"batch_tutorId_idx_b1180547\""
+        ]
+      }
+    ],
+    "execute": [
+      {
+        "description": "create index \"batch_tutorId_idx_b1180547\"",
+        "sql": "CREATE INDEX \"batch_tutorId_idx_b1180547\" ON \"public\".\"batch\" (\"tutorId\")",
+        "params": []
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "verify index \"batch_tutorId_idx_b1180547\" exists",
+        "sql": "SELECT (to_regclass($1)) IS NOT NULL AS \"result\"",
+        "params": [
+          "\"public\".\"batch_tutorId_idx_b1180547\""
+        ]
+      }
+    ]
+  },
+  {
+    "id": "index.batchStudent.batchStudent_batchId_idx_84d4b0b9",
+    "label": "Create index \"batchStudent_batchId_idx_84d4b0b9\" on \"batchStudent\"",
+    "operationClass": "additive",
+    "target": {
+      "id": "postgres",
+      "details": {
+        "schema": "public",
+        "objectType": "index",
+        "name": "batchStudent_batchId_idx_84d4b0b9",
+        "table": "batchStudent"
+      }
+    },
+    "precheck": [
+      {
+        "description": "ensure index \"batchStudent_batchId_idx_84d4b0b9\" does not exist",
+        "sql": "SELECT (to_regclass($1)) IS NULL AS \"result\"",
+        "params": [
+          "\"public\".\"batchStudent_batchId_idx_84d4b0b9\""
+        ]
+      }
+    ],
+    "execute": [
+      {
+        "description": "create index \"batchStudent_batchId_idx_84d4b0b9\"",
+        "sql": "CREATE INDEX \"batchStudent_batchId_idx_84d4b0b9\" ON \"public\".\"batchStudent\" (\"batchId\")",
+        "params": []
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "verify index \"batchStudent_batchId_idx_84d4b0b9\" exists",
+        "sql": "SELECT (to_regclass($1)) IS NOT NULL AS \"result\"",
+        "params": [
+          "\"public\".\"batchStudent_batchId_idx_84d4b0b9\""
+        ]
+      }
+    ]
+  },
+  {
+    "id": "index.batchStudent.batchStudent_studentId_idx_bf255322",
+    "label": "Create index \"batchStudent_studentId_idx_bf255322\" on \"batchStudent\"",
+    "operationClass": "additive",
+    "target": {
+      "id": "postgres",
+      "details": {
+        "schema": "public",
+        "objectType": "index",
+        "name": "batchStudent_studentId_idx_bf255322",
+        "table": "batchStudent"
+      }
+    },
+    "precheck": [
+      {
+        "description": "ensure index \"batchStudent_studentId_idx_bf255322\" does not exist",
+        "sql": "SELECT (to_regclass($1)) IS NULL AS \"result\"",
+        "params": [
+          "\"public\".\"batchStudent_studentId_idx_bf255322\""
+        ]
+      }
+    ],
+    "execute": [
+      {
+        "description": "create index \"batchStudent_studentId_idx_bf255322\"",
+        "sql": "CREATE INDEX \"batchStudent_studentId_idx_bf255322\" ON \"public\".\"batchStudent\" (\"studentId\")",
+        "params": []
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "verify index \"batchStudent_studentId_idx_bf255322\" exists",
+        "sql": "SELECT (to_regclass($1)) IS NOT NULL AS \"result\"",
+        "params": [
+          "\"public\".\"batchStudent_studentId_idx_bf255322\""
+        ]
+      }
+    ]
+  },
+  {
+    "id": "index.directMessage.directMessage_recipientId_idx_c9527cf8",
+    "label": "Create index \"directMessage_recipientId_idx_c9527cf8\" on \"directMessage\"",
+    "operationClass": "additive",
+    "target": {
+      "id": "postgres",
+      "details": {
+        "schema": "public",
+        "objectType": "index",
+        "name": "directMessage_recipientId_idx_c9527cf8",
+        "table": "directMessage"
+      }
+    },
+    "precheck": [
+      {
+        "description": "ensure index \"directMessage_recipientId_idx_c9527cf8\" does not exist",
+        "sql": "SELECT (to_regclass($1)) IS NULL AS \"result\"",
+        "params": [
+          "\"public\".\"directMessage_recipientId_idx_c9527cf8\""
+        ]
+      }
+    ],
+    "execute": [
+      {
+        "description": "create index \"directMessage_recipientId_idx_c9527cf8\"",
+        "sql": "CREATE INDEX \"directMessage_recipientId_idx_c9527cf8\" ON \"public\".\"directMessage\" (\"recipientId\")",
+        "params": []
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "verify index \"directMessage_recipientId_idx_c9527cf8\" exists",
+        "sql": "SELECT (to_regclass($1)) IS NOT NULL AS \"result\"",
+        "params": [
+          "\"public\".\"directMessage_recipientId_idx_c9527cf8\""
+        ]
+      }
+    ]
+  },
+  {
+    "id": "index.directMessage.directMessage_recipientId_readAt_idx_51a86344",
+    "label": "Create index \"directMessage_recipientId_readAt_idx_51a86344\" on \"directMessage\"",
+    "operationClass": "additive",
+    "target": {
+      "id": "postgres",
+      "details": {
+        "schema": "public",
+        "objectType": "index",
+        "name": "directMessage_recipientId_readAt_idx_51a86344",
+        "table": "directMessage"
+      }
+    },
+    "precheck": [
+      {
+        "description": "ensure index \"directMessage_recipientId_readAt_idx_51a86344\" does not exist",
+        "sql": "SELECT (to_regclass($1)) IS NULL AS \"result\"",
+        "params": [
+          "\"public\".\"directMessage_recipientId_readAt_idx_51a86344\""
+        ]
+      }
+    ],
+    "execute": [
+      {
+        "description": "create index \"directMessage_recipientId_readAt_idx_51a86344\"",
+        "sql": "CREATE INDEX \"directMessage_recipientId_readAt_idx_51a86344\" ON \"public\".\"directMessage\" (\"recipientId\", \"readAt\")",
+        "params": []
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "verify index \"directMessage_recipientId_readAt_idx_51a86344\" exists",
+        "sql": "SELECT (to_regclass($1)) IS NOT NULL AS \"result\"",
+        "params": [
+          "\"public\".\"directMessage_recipientId_readAt_idx_51a86344\""
+        ]
+      }
+    ]
+  },
+  {
+    "id": "index.directMessage.directMessage_senderId_idx_4689c490",
+    "label": "Create index \"directMessage_senderId_idx_4689c490\" on \"directMessage\"",
+    "operationClass": "additive",
+    "target": {
+      "id": "postgres",
+      "details": {
+        "schema": "public",
+        "objectType": "index",
+        "name": "directMessage_senderId_idx_4689c490",
+        "table": "directMessage"
+      }
+    },
+    "precheck": [
+      {
+        "description": "ensure index \"directMessage_senderId_idx_4689c490\" does not exist",
+        "sql": "SELECT (to_regclass($1)) IS NULL AS \"result\"",
+        "params": [
+          "\"public\".\"directMessage_senderId_idx_4689c490\""
+        ]
+      }
+    ],
+    "execute": [
+      {
+        "description": "create index \"directMessage_senderId_idx_4689c490\"",
+        "sql": "CREATE INDEX \"directMessage_senderId_idx_4689c490\" ON \"public\".\"directMessage\" (\"senderId\")",
+        "params": []
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "verify index \"directMessage_senderId_idx_4689c490\" exists",
+        "sql": "SELECT (to_regclass($1)) IS NOT NULL AS \"result\"",
+        "params": [
+          "\"public\".\"directMessage_senderId_idx_4689c490\""
+        ]
+      }
+    ]
+  },
+  {
+    "id": "index.directMessage.directMessage_senderId_recipientId_createdAt_idx_6cf1f7d2",
+    "label": "Create index \"directMessage_senderId_recipientId_createdAt_idx_6cf1f7d2\" on \"directMessage\"",
+    "operationClass": "additive",
+    "target": {
+      "id": "postgres",
+      "details": {
+        "schema": "public",
+        "objectType": "index",
+        "name": "directMessage_senderId_recipientId_createdAt_idx_6cf1f7d2",
+        "table": "directMessage"
+      }
+    },
+    "precheck": [
+      {
+        "description": "ensure index \"directMessage_senderId_recipientId_createdAt_idx_6cf1f7d2\" does not exist",
+        "sql": "SELECT (to_regclass($1)) IS NULL AS \"result\"",
+        "params": [
+          "\"public\".\"directMessage_senderId_recipientId_createdAt_idx_6cf1f7d2\""
+        ]
+      }
+    ],
+    "execute": [
+      {
+        "description": "create index \"directMessage_senderId_recipientId_createdAt_idx_6cf1f7d2\"",
+        "sql": "CREATE INDEX \"directMessage_senderId_recipientId_createdAt_idx_6cf1f7d2\" ON \"public\".\"directMessage\" (\"senderId\", \"recipientId\", \"createdAt\")",
+        "params": []
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "verify index \"directMessage_senderId_recipientId_createdAt_idx_6cf1f7d2\" exists",
+        "sql": "SELECT (to_regclass($1)) IS NOT NULL AS \"result\"",
+        "params": [
+          "\"public\".\"directMessage_senderId_recipientId_createdAt_idx_6cf1f7d2\""
+        ]
+      }
+    ]
+  },
+  {
+    "id": "index.feePayment.feePayment_feePlanId_idx_57925fee",
+    "label": "Create index \"feePayment_feePlanId_idx_57925fee\" on \"feePayment\"",
+    "operationClass": "additive",
+    "target": {
+      "id": "postgres",
+      "details": {
+        "schema": "public",
+        "objectType": "index",
+        "name": "feePayment_feePlanId_idx_57925fee",
+        "table": "feePayment"
+      }
+    },
+    "precheck": [
+      {
+        "description": "ensure index \"feePayment_feePlanId_idx_57925fee\" does not exist",
+        "sql": "SELECT (to_regclass($1)) IS NULL AS \"result\"",
+        "params": [
+          "\"public\".\"feePayment_feePlanId_idx_57925fee\""
+        ]
+      }
+    ],
+    "execute": [
+      {
+        "description": "create index \"feePayment_feePlanId_idx_57925fee\"",
+        "sql": "CREATE INDEX \"feePayment_feePlanId_idx_57925fee\" ON \"public\".\"feePayment\" (\"feePlanId\")",
+        "params": []
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "verify index \"feePayment_feePlanId_idx_57925fee\" exists",
+        "sql": "SELECT (to_regclass($1)) IS NOT NULL AS \"result\"",
+        "params": [
+          "\"public\".\"feePayment_feePlanId_idx_57925fee\""
+        ]
+      }
+    ]
+  },
+  {
+    "id": "index.feePayment.feePayment_paymentDate_idx_51c3a9f5",
+    "label": "Create index \"feePayment_paymentDate_idx_51c3a9f5\" on \"feePayment\"",
+    "operationClass": "additive",
+    "target": {
+      "id": "postgres",
+      "details": {
+        "schema": "public",
+        "objectType": "index",
+        "name": "feePayment_paymentDate_idx_51c3a9f5",
+        "table": "feePayment"
+      }
+    },
+    "precheck": [
+      {
+        "description": "ensure index \"feePayment_paymentDate_idx_51c3a9f5\" does not exist",
+        "sql": "SELECT (to_regclass($1)) IS NULL AS \"result\"",
+        "params": [
+          "\"public\".\"feePayment_paymentDate_idx_51c3a9f5\""
+        ]
+      }
+    ],
+    "execute": [
+      {
+        "description": "create index \"feePayment_paymentDate_idx_51c3a9f5\"",
+        "sql": "CREATE INDEX \"feePayment_paymentDate_idx_51c3a9f5\" ON \"public\".\"feePayment\" (\"paymentDate\")",
+        "params": []
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "verify index \"feePayment_paymentDate_idx_51c3a9f5\" exists",
+        "sql": "SELECT (to_regclass($1)) IS NOT NULL AS \"result\"",
+        "params": [
+          "\"public\".\"feePayment_paymentDate_idx_51c3a9f5\""
+        ]
+      }
+    ]
+  },
+  {
+    "id": "index.feePayment.feePayment_status_idx_e98638ab",
+    "label": "Create index \"feePayment_status_idx_e98638ab\" on \"feePayment\"",
+    "operationClass": "additive",
+    "target": {
+      "id": "postgres",
+      "details": {
+        "schema": "public",
+        "objectType": "index",
+        "name": "feePayment_status_idx_e98638ab",
+        "table": "feePayment"
+      }
+    },
+    "precheck": [
+      {
+        "description": "ensure index \"feePayment_status_idx_e98638ab\" does not exist",
+        "sql": "SELECT (to_regclass($1)) IS NULL AS \"result\"",
+        "params": [
+          "\"public\".\"feePayment_status_idx_e98638ab\""
+        ]
+      }
+    ],
+    "execute": [
+      {
+        "description": "create index \"feePayment_status_idx_e98638ab\"",
+        "sql": "CREATE INDEX \"feePayment_status_idx_e98638ab\" ON \"public\".\"feePayment\" (\"status\")",
+        "params": []
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "verify index \"feePayment_status_idx_e98638ab\" exists",
+        "sql": "SELECT (to_regclass($1)) IS NOT NULL AS \"result\"",
+        "params": [
+          "\"public\".\"feePayment_status_idx_e98638ab\""
+        ]
+      }
+    ]
+  },
+  {
+    "id": "index.feePayment.feePayment_studentId_idx_bf255322",
+    "label": "Create index \"feePayment_studentId_idx_bf255322\" on \"feePayment\"",
+    "operationClass": "additive",
+    "target": {
+      "id": "postgres",
+      "details": {
+        "schema": "public",
+        "objectType": "index",
+        "name": "feePayment_studentId_idx_bf255322",
+        "table": "feePayment"
+      }
+    },
+    "precheck": [
+      {
+        "description": "ensure index \"feePayment_studentId_idx_bf255322\" does not exist",
+        "sql": "SELECT (to_regclass($1)) IS NULL AS \"result\"",
+        "params": [
+          "\"public\".\"feePayment_studentId_idx_bf255322\""
+        ]
+      }
+    ],
+    "execute": [
+      {
+        "description": "create index \"feePayment_studentId_idx_bf255322\"",
+        "sql": "CREATE INDEX \"feePayment_studentId_idx_bf255322\" ON \"public\".\"feePayment\" (\"studentId\")",
+        "params": []
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "verify index \"feePayment_studentId_idx_bf255322\" exists",
+        "sql": "SELECT (to_regclass($1)) IS NOT NULL AS \"result\"",
+        "params": [
+          "\"public\".\"feePayment_studentId_idx_bf255322\""
+        ]
+      }
+    ]
+  },
+  {
+    "id": "index.feePaymentAudit.feePaymentAudit_actorId_idx_a58f6b4b",
+    "label": "Create index \"feePaymentAudit_actorId_idx_a58f6b4b\" on \"feePaymentAudit\"",
+    "operationClass": "additive",
+    "target": {
+      "id": "postgres",
+      "details": {
+        "schema": "public",
+        "objectType": "index",
+        "name": "feePaymentAudit_actorId_idx_a58f6b4b",
+        "table": "feePaymentAudit"
+      }
+    },
+    "precheck": [
+      {
+        "description": "ensure index \"feePaymentAudit_actorId_idx_a58f6b4b\" does not exist",
+        "sql": "SELECT (to_regclass($1)) IS NULL AS \"result\"",
+        "params": [
+          "\"public\".\"feePaymentAudit_actorId_idx_a58f6b4b\""
+        ]
+      }
+    ],
+    "execute": [
+      {
+        "description": "create index \"feePaymentAudit_actorId_idx_a58f6b4b\"",
+        "sql": "CREATE INDEX \"feePaymentAudit_actorId_idx_a58f6b4b\" ON \"public\".\"feePaymentAudit\" (\"actorId\")",
+        "params": []
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "verify index \"feePaymentAudit_actorId_idx_a58f6b4b\" exists",
+        "sql": "SELECT (to_regclass($1)) IS NOT NULL AS \"result\"",
+        "params": [
+          "\"public\".\"feePaymentAudit_actorId_idx_a58f6b4b\""
+        ]
+      }
+    ]
+  },
+  {
+    "id": "index.feePaymentAudit.feePaymentAudit_createdAt_idx_9575dbd7",
+    "label": "Create index \"feePaymentAudit_createdAt_idx_9575dbd7\" on \"feePaymentAudit\"",
+    "operationClass": "additive",
+    "target": {
+      "id": "postgres",
+      "details": {
+        "schema": "public",
+        "objectType": "index",
+        "name": "feePaymentAudit_createdAt_idx_9575dbd7",
+        "table": "feePaymentAudit"
+      }
+    },
+    "precheck": [
+      {
+        "description": "ensure index \"feePaymentAudit_createdAt_idx_9575dbd7\" does not exist",
+        "sql": "SELECT (to_regclass($1)) IS NULL AS \"result\"",
+        "params": [
+          "\"public\".\"feePaymentAudit_createdAt_idx_9575dbd7\""
+        ]
+      }
+    ],
+    "execute": [
+      {
+        "description": "create index \"feePaymentAudit_createdAt_idx_9575dbd7\"",
+        "sql": "CREATE INDEX \"feePaymentAudit_createdAt_idx_9575dbd7\" ON \"public\".\"feePaymentAudit\" (\"createdAt\")",
+        "params": []
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "verify index \"feePaymentAudit_createdAt_idx_9575dbd7\" exists",
+        "sql": "SELECT (to_regclass($1)) IS NOT NULL AS \"result\"",
+        "params": [
+          "\"public\".\"feePaymentAudit_createdAt_idx_9575dbd7\""
+        ]
+      }
+    ]
+  },
+  {
+    "id": "index.feePaymentAudit.feePaymentAudit_paymentId_idx_b2fe9a10",
+    "label": "Create index \"feePaymentAudit_paymentId_idx_b2fe9a10\" on \"feePaymentAudit\"",
+    "operationClass": "additive",
+    "target": {
+      "id": "postgres",
+      "details": {
+        "schema": "public",
+        "objectType": "index",
+        "name": "feePaymentAudit_paymentId_idx_b2fe9a10",
+        "table": "feePaymentAudit"
+      }
+    },
+    "precheck": [
+      {
+        "description": "ensure index \"feePaymentAudit_paymentId_idx_b2fe9a10\" does not exist",
+        "sql": "SELECT (to_regclass($1)) IS NULL AS \"result\"",
+        "params": [
+          "\"public\".\"feePaymentAudit_paymentId_idx_b2fe9a10\""
+        ]
+      }
+    ],
+    "execute": [
+      {
+        "description": "create index \"feePaymentAudit_paymentId_idx_b2fe9a10\"",
+        "sql": "CREATE INDEX \"feePaymentAudit_paymentId_idx_b2fe9a10\" ON \"public\".\"feePaymentAudit\" (\"paymentId\")",
+        "params": []
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "verify index \"feePaymentAudit_paymentId_idx_b2fe9a10\" exists",
+        "sql": "SELECT (to_regclass($1)) IS NOT NULL AS \"result\"",
+        "params": [
+          "\"public\".\"feePaymentAudit_paymentId_idx_b2fe9a10\""
+        ]
+      }
+    ]
+  },
+  {
+    "id": "index.feePlan.feePlan_batchId_idx_84d4b0b9",
+    "label": "Create index \"feePlan_batchId_idx_84d4b0b9\" on \"feePlan\"",
+    "operationClass": "additive",
+    "target": {
+      "id": "postgres",
+      "details": {
+        "schema": "public",
+        "objectType": "index",
+        "name": "feePlan_batchId_idx_84d4b0b9",
+        "table": "feePlan"
+      }
+    },
+    "precheck": [
+      {
+        "description": "ensure index \"feePlan_batchId_idx_84d4b0b9\" does not exist",
+        "sql": "SELECT (to_regclass($1)) IS NULL AS \"result\"",
+        "params": [
+          "\"public\".\"feePlan_batchId_idx_84d4b0b9\""
+        ]
+      }
+    ],
+    "execute": [
+      {
+        "description": "create index \"feePlan_batchId_idx_84d4b0b9\"",
+        "sql": "CREATE INDEX \"feePlan_batchId_idx_84d4b0b9\" ON \"public\".\"feePlan\" (\"batchId\")",
+        "params": []
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "verify index \"feePlan_batchId_idx_84d4b0b9\" exists",
+        "sql": "SELECT (to_regclass($1)) IS NOT NULL AS \"result\"",
+        "params": [
+          "\"public\".\"feePlan_batchId_idx_84d4b0b9\""
+        ]
+      }
+    ]
+  },
+  {
+    "id": "index.feePlan.feePlan_status_idx_e98638ab",
+    "label": "Create index \"feePlan_status_idx_e98638ab\" on \"feePlan\"",
+    "operationClass": "additive",
+    "target": {
+      "id": "postgres",
+      "details": {
+        "schema": "public",
+        "objectType": "index",
+        "name": "feePlan_status_idx_e98638ab",
+        "table": "feePlan"
+      }
+    },
+    "precheck": [
+      {
+        "description": "ensure index \"feePlan_status_idx_e98638ab\" does not exist",
+        "sql": "SELECT (to_regclass($1)) IS NULL AS \"result\"",
+        "params": [
+          "\"public\".\"feePlan_status_idx_e98638ab\""
+        ]
+      }
+    ],
+    "execute": [
+      {
+        "description": "create index \"feePlan_status_idx_e98638ab\"",
+        "sql": "CREATE INDEX \"feePlan_status_idx_e98638ab\" ON \"public\".\"feePlan\" (\"status\")",
+        "params": []
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "verify index \"feePlan_status_idx_e98638ab\" exists",
+        "sql": "SELECT (to_regclass($1)) IS NOT NULL AS \"result\"",
+        "params": [
+          "\"public\".\"feePlan_status_idx_e98638ab\""
+        ]
+      }
+    ]
+  },
+  {
+    "id": "index.feePlan.feePlan_studentId_idx_bf255322",
+    "label": "Create index \"feePlan_studentId_idx_bf255322\" on \"feePlan\"",
+    "operationClass": "additive",
+    "target": {
+      "id": "postgres",
+      "details": {
+        "schema": "public",
+        "objectType": "index",
+        "name": "feePlan_studentId_idx_bf255322",
+        "table": "feePlan"
+      }
+    },
+    "precheck": [
+      {
+        "description": "ensure index \"feePlan_studentId_idx_bf255322\" does not exist",
+        "sql": "SELECT (to_regclass($1)) IS NULL AS \"result\"",
+        "params": [
+          "\"public\".\"feePlan_studentId_idx_bf255322\""
+        ]
+      }
+    ],
+    "execute": [
+      {
+        "description": "create index \"feePlan_studentId_idx_bf255322\"",
+        "sql": "CREATE INDEX \"feePlan_studentId_idx_bf255322\" ON \"public\".\"feePlan\" (\"studentId\")",
+        "params": []
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "verify index \"feePlan_studentId_idx_bf255322\" exists",
+        "sql": "SELECT (to_regclass($1)) IS NOT NULL AS \"result\"",
+        "params": [
+          "\"public\".\"feePlan_studentId_idx_bf255322\""
+        ]
+      }
+    ]
+  },
+  {
+    "id": "index.schedule.schedule_batchId_idx_84d4b0b9",
+    "label": "Create index \"schedule_batchId_idx_84d4b0b9\" on \"schedule\"",
+    "operationClass": "additive",
+    "target": {
+      "id": "postgres",
+      "details": {
+        "schema": "public",
+        "objectType": "index",
+        "name": "schedule_batchId_idx_84d4b0b9",
+        "table": "schedule"
+      }
+    },
+    "precheck": [
+      {
+        "description": "ensure index \"schedule_batchId_idx_84d4b0b9\" does not exist",
+        "sql": "SELECT (to_regclass($1)) IS NULL AS \"result\"",
+        "params": [
+          "\"public\".\"schedule_batchId_idx_84d4b0b9\""
+        ]
+      }
+    ],
+    "execute": [
+      {
+        "description": "create index \"schedule_batchId_idx_84d4b0b9\"",
+        "sql": "CREATE INDEX \"schedule_batchId_idx_84d4b0b9\" ON \"public\".\"schedule\" (\"batchId\")",
+        "params": []
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "verify index \"schedule_batchId_idx_84d4b0b9\" exists",
+        "sql": "SELECT (to_regclass($1)) IS NOT NULL AS \"result\"",
+        "params": [
+          "\"public\".\"schedule_batchId_idx_84d4b0b9\""
+        ]
+      }
+    ]
+  },
+  {
+    "id": "index.tutorAchievement.tutorAchievement_category_idx_f2600f8e",
+    "label": "Create index \"tutorAchievement_category_idx_f2600f8e\" on \"tutorAchievement\"",
+    "operationClass": "additive",
+    "target": {
+      "id": "postgres",
+      "details": {
+        "schema": "public",
+        "objectType": "index",
+        "name": "tutorAchievement_category_idx_f2600f8e",
+        "table": "tutorAchievement"
+      }
+    },
+    "precheck": [
+      {
+        "description": "ensure index \"tutorAchievement_category_idx_f2600f8e\" does not exist",
+        "sql": "SELECT (to_regclass($1)) IS NULL AS \"result\"",
+        "params": [
+          "\"public\".\"tutorAchievement_category_idx_f2600f8e\""
+        ]
+      }
+    ],
+    "execute": [
+      {
+        "description": "create index \"tutorAchievement_category_idx_f2600f8e\"",
+        "sql": "CREATE INDEX \"tutorAchievement_category_idx_f2600f8e\" ON \"public\".\"tutorAchievement\" (\"category\")",
+        "params": []
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "verify index \"tutorAchievement_category_idx_f2600f8e\" exists",
+        "sql": "SELECT (to_regclass($1)) IS NOT NULL AS \"result\"",
+        "params": [
+          "\"public\".\"tutorAchievement_category_idx_f2600f8e\""
+        ]
+      }
+    ]
+  },
+  {
+    "id": "index.tutorAchievement.tutorAchievement_isPublic_idx_ceb5dcf6",
+    "label": "Create index \"tutorAchievement_isPublic_idx_ceb5dcf6\" on \"tutorAchievement\"",
+    "operationClass": "additive",
+    "target": {
+      "id": "postgres",
+      "details": {
+        "schema": "public",
+        "objectType": "index",
+        "name": "tutorAchievement_isPublic_idx_ceb5dcf6",
+        "table": "tutorAchievement"
+      }
+    },
+    "precheck": [
+      {
+        "description": "ensure index \"tutorAchievement_isPublic_idx_ceb5dcf6\" does not exist",
+        "sql": "SELECT (to_regclass($1)) IS NULL AS \"result\"",
+        "params": [
+          "\"public\".\"tutorAchievement_isPublic_idx_ceb5dcf6\""
+        ]
+      }
+    ],
+    "execute": [
+      {
+        "description": "create index \"tutorAchievement_isPublic_idx_ceb5dcf6\"",
+        "sql": "CREATE INDEX \"tutorAchievement_isPublic_idx_ceb5dcf6\" ON \"public\".\"tutorAchievement\" (\"isPublic\")",
+        "params": []
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "verify index \"tutorAchievement_isPublic_idx_ceb5dcf6\" exists",
+        "sql": "SELECT (to_regclass($1)) IS NOT NULL AS \"result\"",
+        "params": [
+          "\"public\".\"tutorAchievement_isPublic_idx_ceb5dcf6\""
+        ]
+      }
+    ]
+  },
+  {
+    "id": "index.tutorAchievement.tutorAchievement_tutorProfileId_idx_c9a9af10",
+    "label": "Create index \"tutorAchievement_tutorProfileId_idx_c9a9af10\" on \"tutorAchievement\"",
+    "operationClass": "additive",
+    "target": {
+      "id": "postgres",
+      "details": {
+        "schema": "public",
+        "objectType": "index",
+        "name": "tutorAchievement_tutorProfileId_idx_c9a9af10",
+        "table": "tutorAchievement"
+      }
+    },
+    "precheck": [
+      {
+        "description": "ensure index \"tutorAchievement_tutorProfileId_idx_c9a9af10\" does not exist",
+        "sql": "SELECT (to_regclass($1)) IS NULL AS \"result\"",
+        "params": [
+          "\"public\".\"tutorAchievement_tutorProfileId_idx_c9a9af10\""
+        ]
+      }
+    ],
+    "execute": [
+      {
+        "description": "create index \"tutorAchievement_tutorProfileId_idx_c9a9af10\"",
+        "sql": "CREATE INDEX \"tutorAchievement_tutorProfileId_idx_c9a9af10\" ON \"public\".\"tutorAchievement\" (\"tutorProfileId\")",
+        "params": []
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "verify index \"tutorAchievement_tutorProfileId_idx_c9a9af10\" exists",
+        "sql": "SELECT (to_regclass($1)) IS NOT NULL AS \"result\"",
+        "params": [
+          "\"public\".\"tutorAchievement_tutorProfileId_idx_c9a9af10\""
+        ]
+      }
+    ]
+  },
+  {
+    "id": "index.tutorAchievement.tutorAchievement_verificationStatus_idx_d9c050e0",
+    "label": "Create index \"tutorAchievement_verificationStatus_idx_d9c050e0\" on \"tutorAchievement\"",
+    "operationClass": "additive",
+    "target": {
+      "id": "postgres",
+      "details": {
+        "schema": "public",
+        "objectType": "index",
+        "name": "tutorAchievement_verificationStatus_idx_d9c050e0",
+        "table": "tutorAchievement"
+      }
+    },
+    "precheck": [
+      {
+        "description": "ensure index \"tutorAchievement_verificationStatus_idx_d9c050e0\" does not exist",
+        "sql": "SELECT (to_regclass($1)) IS NULL AS \"result\"",
+        "params": [
+          "\"public\".\"tutorAchievement_verificationStatus_idx_d9c050e0\""
+        ]
+      }
+    ],
+    "execute": [
+      {
+        "description": "create index \"tutorAchievement_verificationStatus_idx_d9c050e0\"",
+        "sql": "CREATE INDEX \"tutorAchievement_verificationStatus_idx_d9c050e0\" ON \"public\".\"tutorAchievement\" (\"verificationStatus\")",
+        "params": []
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "verify index \"tutorAchievement_verificationStatus_idx_d9c050e0\" exists",
+        "sql": "SELECT (to_regclass($1)) IS NOT NULL AS \"result\"",
+        "params": [
+          "\"public\".\"tutorAchievement_verificationStatus_idx_d9c050e0\""
+        ]
+      }
+    ]
+  },
+  {
+    "id": "index.tutorAchievementVerificationAudit.tav_audit_achievement_created_idx",
+    "label": "Create index \"tav_audit_achievement_created_idx\" on \"tutorAchievementVerificationAudit\"",
+    "operationClass": "additive",
+    "target": {
+      "id": "postgres",
+      "details": {
+        "schema": "public",
+        "objectType": "index",
+        "name": "tav_audit_achievement_created_idx",
+        "table": "tutorAchievementVerificationAudit"
+      }
+    },
+    "precheck": [
+      {
+        "description": "ensure index \"tav_audit_achievement_created_idx\" does not exist",
+        "sql": "SELECT (to_regclass($1)) IS NULL AS \"result\"",
+        "params": [
+          "\"public\".\"tav_audit_achievement_created_idx\""
+        ]
+      }
+    ],
+    "execute": [
+      {
+        "description": "create index \"tav_audit_achievement_created_idx\"",
+        "sql": "CREATE INDEX \"tav_audit_achievement_created_idx\" ON \"public\".\"tutorAchievementVerificationAudit\" (\"achievementId\", \"createdAt\")",
+        "params": []
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "verify index \"tav_audit_achievement_created_idx\" exists",
+        "sql": "SELECT (to_regclass($1)) IS NOT NULL AS \"result\"",
+        "params": [
+          "\"public\".\"tav_audit_achievement_created_idx\""
+        ]
+      }
+    ]
+  },
+  {
+    "id": "index.tutorAchievementVerificationAudit.tutorAchievementVerificationAudit_achievementId_idx_05a27a05",
+    "label": "Create index \"tutorAchievementVerificationAudit_achievementId_idx_05a27a05\" on \"tutorAchievementVerificationAudit\"",
+    "operationClass": "additive",
+    "target": {
+      "id": "postgres",
+      "details": {
+        "schema": "public",
+        "objectType": "index",
+        "name": "tutorAchievementVerificationAudit_achievementId_idx_05a27a05",
+        "table": "tutorAchievementVerificationAudit"
+      }
+    },
+    "precheck": [
+      {
+        "description": "ensure index \"tutorAchievementVerificationAudit_achievementId_idx_05a27a05\" does not exist",
+        "sql": "SELECT (to_regclass($1)) IS NULL AS \"result\"",
+        "params": [
+          "\"public\".\"tutorAchievementVerificationAudit_achievementId_idx_05a27a05\""
+        ]
+      }
+    ],
+    "execute": [
+      {
+        "description": "create index \"tutorAchievementVerificationAudit_achievementId_idx_05a27a05\"",
+        "sql": "CREATE INDEX \"tutorAchievementVerificationAudit_achievementId_idx_05a27a05\" ON \"public\".\"tutorAchievementVerificationAudit\" (\"achievementId\")",
+        "params": []
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "verify index \"tutorAchievementVerificationAudit_achievementId_idx_05a27a05\" exists",
+        "sql": "SELECT (to_regclass($1)) IS NOT NULL AS \"result\"",
+        "params": [
+          "\"public\".\"tutorAchievementVerificationAudit_achievementId_idx_05a27a05\""
+        ]
+      }
+    ]
+  },
+  {
+    "id": "index.tutorAchievementVerificationAudit.tutorAchievementVerificationAudit_reviewerId_idx_25a27b4e",
+    "label": "Create index \"tutorAchievementVerificationAudit_reviewerId_idx_25a27b4e\" on \"tutorAchievementVerificationAudit\"",
+    "operationClass": "additive",
+    "target": {
+      "id": "postgres",
+      "details": {
+        "schema": "public",
+        "objectType": "index",
+        "name": "tutorAchievementVerificationAudit_reviewerId_idx_25a27b4e",
+        "table": "tutorAchievementVerificationAudit"
+      }
+    },
+    "precheck": [
+      {
+        "description": "ensure index \"tutorAchievementVerificationAudit_reviewerId_idx_25a27b4e\" does not exist",
+        "sql": "SELECT (to_regclass($1)) IS NULL AS \"result\"",
+        "params": [
+          "\"public\".\"tutorAchievementVerificationAudit_reviewerId_idx_25a27b4e\""
+        ]
+      }
+    ],
+    "execute": [
+      {
+        "description": "create index \"tutorAchievementVerificationAudit_reviewerId_idx_25a27b4e\"",
+        "sql": "CREATE INDEX \"tutorAchievementVerificationAudit_reviewerId_idx_25a27b4e\" ON \"public\".\"tutorAchievementVerificationAudit\" (\"reviewerId\")",
+        "params": []
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "verify index \"tutorAchievementVerificationAudit_reviewerId_idx_25a27b4e\" exists",
+        "sql": "SELECT (to_regclass($1)) IS NOT NULL AS \"result\"",
+        "params": [
+          "\"public\".\"tutorAchievementVerificationAudit_reviewerId_idx_25a27b4e\""
+        ]
+      }
+    ]
+  },
+  {
+    "id": "index.tutorStudent.tutorStudent_studentId_idx_bf255322",
+    "label": "Create index \"tutorStudent_studentId_idx_bf255322\" on \"tutorStudent\"",
+    "operationClass": "additive",
+    "target": {
+      "id": "postgres",
+      "details": {
+        "schema": "public",
+        "objectType": "index",
+        "name": "tutorStudent_studentId_idx_bf255322",
+        "table": "tutorStudent"
+      }
+    },
+    "precheck": [
+      {
+        "description": "ensure index \"tutorStudent_studentId_idx_bf255322\" does not exist",
+        "sql": "SELECT (to_regclass($1)) IS NULL AS \"result\"",
+        "params": [
+          "\"public\".\"tutorStudent_studentId_idx_bf255322\""
+        ]
+      }
+    ],
+    "execute": [
+      {
+        "description": "create index \"tutorStudent_studentId_idx_bf255322\"",
+        "sql": "CREATE INDEX \"tutorStudent_studentId_idx_bf255322\" ON \"public\".\"tutorStudent\" (\"studentId\")",
+        "params": []
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "verify index \"tutorStudent_studentId_idx_bf255322\" exists",
+        "sql": "SELECT (to_regclass($1)) IS NOT NULL AS \"result\"",
+        "params": [
+          "\"public\".\"tutorStudent_studentId_idx_bf255322\""
+        ]
+      }
+    ]
+  },
+  {
+    "id": "index.tutorStudent.tutorStudent_tutorId_idx_b1180547",
+    "label": "Create index \"tutorStudent_tutorId_idx_b1180547\" on \"tutorStudent\"",
+    "operationClass": "additive",
+    "target": {
+      "id": "postgres",
+      "details": {
+        "schema": "public",
+        "objectType": "index",
+        "name": "tutorStudent_tutorId_idx_b1180547",
+        "table": "tutorStudent"
+      }
+    },
+    "precheck": [
+      {
+        "description": "ensure index \"tutorStudent_tutorId_idx_b1180547\" does not exist",
+        "sql": "SELECT (to_regclass($1)) IS NULL AS \"result\"",
+        "params": [
+          "\"public\".\"tutorStudent_tutorId_idx_b1180547\""
+        ]
+      }
+    ],
+    "execute": [
+      {
+        "description": "create index \"tutorStudent_tutorId_idx_b1180547\"",
+        "sql": "CREATE INDEX \"tutorStudent_tutorId_idx_b1180547\" ON \"public\".\"tutorStudent\" (\"tutorId\")",
+        "params": []
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "verify index \"tutorStudent_tutorId_idx_b1180547\" exists",
+        "sql": "SELECT (to_regclass($1)) IS NOT NULL AS \"result\"",
+        "params": [
+          "\"public\".\"tutorStudent_tutorId_idx_b1180547\""
+        ]
+      }
+    ]
+  },
+  {
+    "id": "foreignKey.attendance.attendance_batchId_fkey",
+    "label": "Add foreign key \"attendance_batchId_fkey\" on \"attendance\"",
+    "operationClass": "additive",
+    "target": {
+      "id": "postgres",
+      "details": {
+        "schema": "public",
+        "objectType": "foreignKey",
+        "name": "attendance_batchId_fkey",
+        "table": "attendance"
+      }
+    },
+    "precheck": [
+      {
+        "description": "ensure FK \"attendance_batchId_fkey\" does not exist",
+        "sql": "SELECT NOT EXISTS (SELECT 1 AS \"one\" FROM \"pg_constraint\" AS \"c\" INNER JOIN \"pg_namespace\" AS \"n\" ON \"n\".\"oid\" = \"c\".\"connamespace\" WHERE (\"c\".\"conname\" = $1 AND \"n\".\"nspname\" = $2 AND \"c\".\"conrelid\" = to_regclass($3))) AS \"result\"",
+        "params": [
+          "attendance_batchId_fkey",
+          "public",
+          "\"public\".\"attendance\""
+        ]
+      }
+    ],
+    "execute": [
+      {
+        "description": "add FK \"attendance_batchId_fkey\"",
+        "sql": "ALTER TABLE \"public\".\"attendance\"\nADD CONSTRAINT \"attendance_batchId_fkey\"\nFOREIGN KEY (\"batchId\")\nREFERENCES \"public\".\"batch\" (\"id\")"
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "verify FK \"attendance_batchId_fkey\" exists",
+        "sql": "SELECT EXISTS (SELECT 1 AS \"one\" FROM \"pg_constraint\" AS \"c\" INNER JOIN \"pg_namespace\" AS \"n\" ON \"n\".\"oid\" = \"c\".\"connamespace\" WHERE (\"c\".\"conname\" = $1 AND \"n\".\"nspname\" = $2 AND \"c\".\"conrelid\" = to_regclass($3))) AS \"result\"",
+        "params": [
+          "attendance_batchId_fkey",
+          "public",
+          "\"public\".\"attendance\""
+        ]
+      }
+    ]
+  },
+  {
+    "id": "foreignKey.attendance.attendance_studentId_fkey",
+    "label": "Add foreign key \"attendance_studentId_fkey\" on \"attendance\"",
+    "operationClass": "additive",
+    "target": {
+      "id": "postgres",
+      "details": {
+        "schema": "public",
+        "objectType": "foreignKey",
+        "name": "attendance_studentId_fkey",
+        "table": "attendance"
+      }
+    },
+    "precheck": [
+      {
+        "description": "ensure FK \"attendance_studentId_fkey\" does not exist",
+        "sql": "SELECT NOT EXISTS (SELECT 1 AS \"one\" FROM \"pg_constraint\" AS \"c\" INNER JOIN \"pg_namespace\" AS \"n\" ON \"n\".\"oid\" = \"c\".\"connamespace\" WHERE (\"c\".\"conname\" = $1 AND \"n\".\"nspname\" = $2 AND \"c\".\"conrelid\" = to_regclass($3))) AS \"result\"",
+        "params": [
+          "attendance_studentId_fkey",
+          "public",
+          "\"public\".\"attendance\""
+        ]
+      }
+    ],
+    "execute": [
+      {
+        "description": "add FK \"attendance_studentId_fkey\"",
+        "sql": "ALTER TABLE \"public\".\"attendance\"\nADD CONSTRAINT \"attendance_studentId_fkey\"\nFOREIGN KEY (\"studentId\")\nREFERENCES \"public\".\"user\" (\"id\")"
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "verify FK \"attendance_studentId_fkey\" exists",
+        "sql": "SELECT EXISTS (SELECT 1 AS \"one\" FROM \"pg_constraint\" AS \"c\" INNER JOIN \"pg_namespace\" AS \"n\" ON \"n\".\"oid\" = \"c\".\"connamespace\" WHERE (\"c\".\"conname\" = $1 AND \"n\".\"nspname\" = $2 AND \"c\".\"conrelid\" = to_regclass($3))) AS \"result\"",
+        "params": [
+          "attendance_studentId_fkey",
+          "public",
+          "\"public\".\"attendance\""
+        ]
+      }
+    ]
+  },
+  {
+    "id": "foreignKey.batch.batch_tutorId_fkey",
+    "label": "Add foreign key \"batch_tutorId_fkey\" on \"batch\"",
+    "operationClass": "additive",
+    "target": {
+      "id": "postgres",
+      "details": {
+        "schema": "public",
+        "objectType": "foreignKey",
+        "name": "batch_tutorId_fkey",
+        "table": "batch"
+      }
+    },
+    "precheck": [
+      {
+        "description": "ensure FK \"batch_tutorId_fkey\" does not exist",
+        "sql": "SELECT NOT EXISTS (SELECT 1 AS \"one\" FROM \"pg_constraint\" AS \"c\" INNER JOIN \"pg_namespace\" AS \"n\" ON \"n\".\"oid\" = \"c\".\"connamespace\" WHERE (\"c\".\"conname\" = $1 AND \"n\".\"nspname\" = $2 AND \"c\".\"conrelid\" = to_regclass($3))) AS \"result\"",
+        "params": [
+          "batch_tutorId_fkey",
+          "public",
+          "\"public\".\"batch\""
+        ]
+      }
+    ],
+    "execute": [
+      {
+        "description": "add FK \"batch_tutorId_fkey\"",
+        "sql": "ALTER TABLE \"public\".\"batch\"\nADD CONSTRAINT \"batch_tutorId_fkey\"\nFOREIGN KEY (\"tutorId\")\nREFERENCES \"public\".\"user\" (\"id\")"
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "verify FK \"batch_tutorId_fkey\" exists",
+        "sql": "SELECT EXISTS (SELECT 1 AS \"one\" FROM \"pg_constraint\" AS \"c\" INNER JOIN \"pg_namespace\" AS \"n\" ON \"n\".\"oid\" = \"c\".\"connamespace\" WHERE (\"c\".\"conname\" = $1 AND \"n\".\"nspname\" = $2 AND \"c\".\"conrelid\" = to_regclass($3))) AS \"result\"",
+        "params": [
+          "batch_tutorId_fkey",
+          "public",
+          "\"public\".\"batch\""
+        ]
+      }
+    ]
+  },
+  {
+    "id": "foreignKey.batchStudent.batchStudent_batchId_fkey",
+    "label": "Add foreign key \"batchStudent_batchId_fkey\" on \"batchStudent\"",
+    "operationClass": "additive",
+    "target": {
+      "id": "postgres",
+      "details": {
+        "schema": "public",
+        "objectType": "foreignKey",
+        "name": "batchStudent_batchId_fkey",
+        "table": "batchStudent"
+      }
+    },
+    "precheck": [
+      {
+        "description": "ensure FK \"batchStudent_batchId_fkey\" does not exist",
+        "sql": "SELECT NOT EXISTS (SELECT 1 AS \"one\" FROM \"pg_constraint\" AS \"c\" INNER JOIN \"pg_namespace\" AS \"n\" ON \"n\".\"oid\" = \"c\".\"connamespace\" WHERE (\"c\".\"conname\" = $1 AND \"n\".\"nspname\" = $2 AND \"c\".\"conrelid\" = to_regclass($3))) AS \"result\"",
+        "params": [
+          "batchStudent_batchId_fkey",
+          "public",
+          "\"public\".\"batchStudent\""
+        ]
+      }
+    ],
+    "execute": [
+      {
+        "description": "add FK \"batchStudent_batchId_fkey\"",
+        "sql": "ALTER TABLE \"public\".\"batchStudent\"\nADD CONSTRAINT \"batchStudent_batchId_fkey\"\nFOREIGN KEY (\"batchId\")\nREFERENCES \"public\".\"batch\" (\"id\")"
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "verify FK \"batchStudent_batchId_fkey\" exists",
+        "sql": "SELECT EXISTS (SELECT 1 AS \"one\" FROM \"pg_constraint\" AS \"c\" INNER JOIN \"pg_namespace\" AS \"n\" ON \"n\".\"oid\" = \"c\".\"connamespace\" WHERE (\"c\".\"conname\" = $1 AND \"n\".\"nspname\" = $2 AND \"c\".\"conrelid\" = to_regclass($3))) AS \"result\"",
+        "params": [
+          "batchStudent_batchId_fkey",
+          "public",
+          "\"public\".\"batchStudent\""
+        ]
+      }
+    ]
+  },
+  {
+    "id": "foreignKey.batchStudent.batchStudent_studentId_fkey",
+    "label": "Add foreign key \"batchStudent_studentId_fkey\" on \"batchStudent\"",
+    "operationClass": "additive",
+    "target": {
+      "id": "postgres",
+      "details": {
+        "schema": "public",
+        "objectType": "foreignKey",
+        "name": "batchStudent_studentId_fkey",
+        "table": "batchStudent"
+      }
+    },
+    "precheck": [
+      {
+        "description": "ensure FK \"batchStudent_studentId_fkey\" does not exist",
+        "sql": "SELECT NOT EXISTS (SELECT 1 AS \"one\" FROM \"pg_constraint\" AS \"c\" INNER JOIN \"pg_namespace\" AS \"n\" ON \"n\".\"oid\" = \"c\".\"connamespace\" WHERE (\"c\".\"conname\" = $1 AND \"n\".\"nspname\" = $2 AND \"c\".\"conrelid\" = to_regclass($3))) AS \"result\"",
+        "params": [
+          "batchStudent_studentId_fkey",
+          "public",
+          "\"public\".\"batchStudent\""
+        ]
+      }
+    ],
+    "execute": [
+      {
+        "description": "add FK \"batchStudent_studentId_fkey\"",
+        "sql": "ALTER TABLE \"public\".\"batchStudent\"\nADD CONSTRAINT \"batchStudent_studentId_fkey\"\nFOREIGN KEY (\"studentId\")\nREFERENCES \"public\".\"user\" (\"id\")"
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "verify FK \"batchStudent_studentId_fkey\" exists",
+        "sql": "SELECT EXISTS (SELECT 1 AS \"one\" FROM \"pg_constraint\" AS \"c\" INNER JOIN \"pg_namespace\" AS \"n\" ON \"n\".\"oid\" = \"c\".\"connamespace\" WHERE (\"c\".\"conname\" = $1 AND \"n\".\"nspname\" = $2 AND \"c\".\"conrelid\" = to_regclass($3))) AS \"result\"",
+        "params": [
+          "batchStudent_studentId_fkey",
+          "public",
+          "\"public\".\"batchStudent\""
+        ]
+      }
+    ]
+  },
+  {
+    "id": "foreignKey.directMessage.directMessage_senderId_fkey",
+    "label": "Add foreign key \"directMessage_senderId_fkey\" on \"directMessage\"",
+    "operationClass": "additive",
+    "target": {
+      "id": "postgres",
+      "details": {
+        "schema": "public",
+        "objectType": "foreignKey",
+        "name": "directMessage_senderId_fkey",
+        "table": "directMessage"
+      }
+    },
+    "precheck": [
+      {
+        "description": "ensure FK \"directMessage_senderId_fkey\" does not exist",
+        "sql": "SELECT NOT EXISTS (SELECT 1 AS \"one\" FROM \"pg_constraint\" AS \"c\" INNER JOIN \"pg_namespace\" AS \"n\" ON \"n\".\"oid\" = \"c\".\"connamespace\" WHERE (\"c\".\"conname\" = $1 AND \"n\".\"nspname\" = $2 AND \"c\".\"conrelid\" = to_regclass($3))) AS \"result\"",
+        "params": [
+          "directMessage_senderId_fkey",
+          "public",
+          "\"public\".\"directMessage\""
+        ]
+      }
+    ],
+    "execute": [
+      {
+        "description": "add FK \"directMessage_senderId_fkey\"",
+        "sql": "ALTER TABLE \"public\".\"directMessage\"\nADD CONSTRAINT \"directMessage_senderId_fkey\"\nFOREIGN KEY (\"senderId\")\nREFERENCES \"public\".\"user\" (\"id\")"
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "verify FK \"directMessage_senderId_fkey\" exists",
+        "sql": "SELECT EXISTS (SELECT 1 AS \"one\" FROM \"pg_constraint\" AS \"c\" INNER JOIN \"pg_namespace\" AS \"n\" ON \"n\".\"oid\" = \"c\".\"connamespace\" WHERE (\"c\".\"conname\" = $1 AND \"n\".\"nspname\" = $2 AND \"c\".\"conrelid\" = to_regclass($3))) AS \"result\"",
+        "params": [
+          "directMessage_senderId_fkey",
+          "public",
+          "\"public\".\"directMessage\""
+        ]
+      }
+    ]
+  },
+  {
+    "id": "foreignKey.directMessage.directMessage_recipientId_fkey",
+    "label": "Add foreign key \"directMessage_recipientId_fkey\" on \"directMessage\"",
+    "operationClass": "additive",
+    "target": {
+      "id": "postgres",
+      "details": {
+        "schema": "public",
+        "objectType": "foreignKey",
+        "name": "directMessage_recipientId_fkey",
+        "table": "directMessage"
+      }
+    },
+    "precheck": [
+      {
+        "description": "ensure FK \"directMessage_recipientId_fkey\" does not exist",
+        "sql": "SELECT NOT EXISTS (SELECT 1 AS \"one\" FROM \"pg_constraint\" AS \"c\" INNER JOIN \"pg_namespace\" AS \"n\" ON \"n\".\"oid\" = \"c\".\"connamespace\" WHERE (\"c\".\"conname\" = $1 AND \"n\".\"nspname\" = $2 AND \"c\".\"conrelid\" = to_regclass($3))) AS \"result\"",
+        "params": [
+          "directMessage_recipientId_fkey",
+          "public",
+          "\"public\".\"directMessage\""
+        ]
+      }
+    ],
+    "execute": [
+      {
+        "description": "add FK \"directMessage_recipientId_fkey\"",
+        "sql": "ALTER TABLE \"public\".\"directMessage\"\nADD CONSTRAINT \"directMessage_recipientId_fkey\"\nFOREIGN KEY (\"recipientId\")\nREFERENCES \"public\".\"user\" (\"id\")"
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "verify FK \"directMessage_recipientId_fkey\" exists",
+        "sql": "SELECT EXISTS (SELECT 1 AS \"one\" FROM \"pg_constraint\" AS \"c\" INNER JOIN \"pg_namespace\" AS \"n\" ON \"n\".\"oid\" = \"c\".\"connamespace\" WHERE (\"c\".\"conname\" = $1 AND \"n\".\"nspname\" = $2 AND \"c\".\"conrelid\" = to_regclass($3))) AS \"result\"",
+        "params": [
+          "directMessage_recipientId_fkey",
+          "public",
+          "\"public\".\"directMessage\""
+        ]
+      }
+    ]
+  },
+  {
+    "id": "foreignKey.feePayment.feePayment_studentId_fkey",
+    "label": "Add foreign key \"feePayment_studentId_fkey\" on \"feePayment\"",
+    "operationClass": "additive",
+    "target": {
+      "id": "postgres",
+      "details": {
+        "schema": "public",
+        "objectType": "foreignKey",
+        "name": "feePayment_studentId_fkey",
+        "table": "feePayment"
+      }
+    },
+    "precheck": [
+      {
+        "description": "ensure FK \"feePayment_studentId_fkey\" does not exist",
+        "sql": "SELECT NOT EXISTS (SELECT 1 AS \"one\" FROM \"pg_constraint\" AS \"c\" INNER JOIN \"pg_namespace\" AS \"n\" ON \"n\".\"oid\" = \"c\".\"connamespace\" WHERE (\"c\".\"conname\" = $1 AND \"n\".\"nspname\" = $2 AND \"c\".\"conrelid\" = to_regclass($3))) AS \"result\"",
+        "params": [
+          "feePayment_studentId_fkey",
+          "public",
+          "\"public\".\"feePayment\""
+        ]
+      }
+    ],
+    "execute": [
+      {
+        "description": "add FK \"feePayment_studentId_fkey\"",
+        "sql": "ALTER TABLE \"public\".\"feePayment\"\nADD CONSTRAINT \"feePayment_studentId_fkey\"\nFOREIGN KEY (\"studentId\")\nREFERENCES \"public\".\"user\" (\"id\")"
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "verify FK \"feePayment_studentId_fkey\" exists",
+        "sql": "SELECT EXISTS (SELECT 1 AS \"one\" FROM \"pg_constraint\" AS \"c\" INNER JOIN \"pg_namespace\" AS \"n\" ON \"n\".\"oid\" = \"c\".\"connamespace\" WHERE (\"c\".\"conname\" = $1 AND \"n\".\"nspname\" = $2 AND \"c\".\"conrelid\" = to_regclass($3))) AS \"result\"",
+        "params": [
+          "feePayment_studentId_fkey",
+          "public",
+          "\"public\".\"feePayment\""
+        ]
+      }
+    ]
+  },
+  {
+    "id": "foreignKey.feePayment.feePayment_feePlanId_fkey",
+    "label": "Add foreign key \"feePayment_feePlanId_fkey\" on \"feePayment\"",
+    "operationClass": "additive",
+    "target": {
+      "id": "postgres",
+      "details": {
+        "schema": "public",
+        "objectType": "foreignKey",
+        "name": "feePayment_feePlanId_fkey",
+        "table": "feePayment"
+      }
+    },
+    "precheck": [
+      {
+        "description": "ensure FK \"feePayment_feePlanId_fkey\" does not exist",
+        "sql": "SELECT NOT EXISTS (SELECT 1 AS \"one\" FROM \"pg_constraint\" AS \"c\" INNER JOIN \"pg_namespace\" AS \"n\" ON \"n\".\"oid\" = \"c\".\"connamespace\" WHERE (\"c\".\"conname\" = $1 AND \"n\".\"nspname\" = $2 AND \"c\".\"conrelid\" = to_regclass($3))) AS \"result\"",
+        "params": [
+          "feePayment_feePlanId_fkey",
+          "public",
+          "\"public\".\"feePayment\""
+        ]
+      }
+    ],
+    "execute": [
+      {
+        "description": "add FK \"feePayment_feePlanId_fkey\"",
+        "sql": "ALTER TABLE \"public\".\"feePayment\"\nADD CONSTRAINT \"feePayment_feePlanId_fkey\"\nFOREIGN KEY (\"feePlanId\")\nREFERENCES \"public\".\"feePlan\" (\"id\")"
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "verify FK \"feePayment_feePlanId_fkey\" exists",
+        "sql": "SELECT EXISTS (SELECT 1 AS \"one\" FROM \"pg_constraint\" AS \"c\" INNER JOIN \"pg_namespace\" AS \"n\" ON \"n\".\"oid\" = \"c\".\"connamespace\" WHERE (\"c\".\"conname\" = $1 AND \"n\".\"nspname\" = $2 AND \"c\".\"conrelid\" = to_regclass($3))) AS \"result\"",
+        "params": [
+          "feePayment_feePlanId_fkey",
+          "public",
+          "\"public\".\"feePayment\""
+        ]
+      }
+    ]
+  },
+  {
+    "id": "foreignKey.feePaymentAudit.feePaymentAudit_paymentId_fkey",
+    "label": "Add foreign key \"feePaymentAudit_paymentId_fkey\" on \"feePaymentAudit\"",
+    "operationClass": "additive",
+    "target": {
+      "id": "postgres",
+      "details": {
+        "schema": "public",
+        "objectType": "foreignKey",
+        "name": "feePaymentAudit_paymentId_fkey",
+        "table": "feePaymentAudit"
+      }
+    },
+    "precheck": [
+      {
+        "description": "ensure FK \"feePaymentAudit_paymentId_fkey\" does not exist",
+        "sql": "SELECT NOT EXISTS (SELECT 1 AS \"one\" FROM \"pg_constraint\" AS \"c\" INNER JOIN \"pg_namespace\" AS \"n\" ON \"n\".\"oid\" = \"c\".\"connamespace\" WHERE (\"c\".\"conname\" = $1 AND \"n\".\"nspname\" = $2 AND \"c\".\"conrelid\" = to_regclass($3))) AS \"result\"",
+        "params": [
+          "feePaymentAudit_paymentId_fkey",
+          "public",
+          "\"public\".\"feePaymentAudit\""
+        ]
+      }
+    ],
+    "execute": [
+      {
+        "description": "add FK \"feePaymentAudit_paymentId_fkey\"",
+        "sql": "ALTER TABLE \"public\".\"feePaymentAudit\"\nADD CONSTRAINT \"feePaymentAudit_paymentId_fkey\"\nFOREIGN KEY (\"paymentId\")\nREFERENCES \"public\".\"feePayment\" (\"id\")"
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "verify FK \"feePaymentAudit_paymentId_fkey\" exists",
+        "sql": "SELECT EXISTS (SELECT 1 AS \"one\" FROM \"pg_constraint\" AS \"c\" INNER JOIN \"pg_namespace\" AS \"n\" ON \"n\".\"oid\" = \"c\".\"connamespace\" WHERE (\"c\".\"conname\" = $1 AND \"n\".\"nspname\" = $2 AND \"c\".\"conrelid\" = to_regclass($3))) AS \"result\"",
+        "params": [
+          "feePaymentAudit_paymentId_fkey",
+          "public",
+          "\"public\".\"feePaymentAudit\""
+        ]
+      }
+    ]
+  },
+  {
+    "id": "foreignKey.feePaymentAudit.feePaymentAudit_actorId_fkey",
+    "label": "Add foreign key \"feePaymentAudit_actorId_fkey\" on \"feePaymentAudit\"",
+    "operationClass": "additive",
+    "target": {
+      "id": "postgres",
+      "details": {
+        "schema": "public",
+        "objectType": "foreignKey",
+        "name": "feePaymentAudit_actorId_fkey",
+        "table": "feePaymentAudit"
+      }
+    },
+    "precheck": [
+      {
+        "description": "ensure FK \"feePaymentAudit_actorId_fkey\" does not exist",
+        "sql": "SELECT NOT EXISTS (SELECT 1 AS \"one\" FROM \"pg_constraint\" AS \"c\" INNER JOIN \"pg_namespace\" AS \"n\" ON \"n\".\"oid\" = \"c\".\"connamespace\" WHERE (\"c\".\"conname\" = $1 AND \"n\".\"nspname\" = $2 AND \"c\".\"conrelid\" = to_regclass($3))) AS \"result\"",
+        "params": [
+          "feePaymentAudit_actorId_fkey",
+          "public",
+          "\"public\".\"feePaymentAudit\""
+        ]
+      }
+    ],
+    "execute": [
+      {
+        "description": "add FK \"feePaymentAudit_actorId_fkey\"",
+        "sql": "ALTER TABLE \"public\".\"feePaymentAudit\"\nADD CONSTRAINT \"feePaymentAudit_actorId_fkey\"\nFOREIGN KEY (\"actorId\")\nREFERENCES \"public\".\"user\" (\"id\")"
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "verify FK \"feePaymentAudit_actorId_fkey\" exists",
+        "sql": "SELECT EXISTS (SELECT 1 AS \"one\" FROM \"pg_constraint\" AS \"c\" INNER JOIN \"pg_namespace\" AS \"n\" ON \"n\".\"oid\" = \"c\".\"connamespace\" WHERE (\"c\".\"conname\" = $1 AND \"n\".\"nspname\" = $2 AND \"c\".\"conrelid\" = to_regclass($3))) AS \"result\"",
+        "params": [
+          "feePaymentAudit_actorId_fkey",
+          "public",
+          "\"public\".\"feePaymentAudit\""
+        ]
+      }
+    ]
+  },
+  {
+    "id": "foreignKey.feePlan.feePlan_studentId_fkey",
+    "label": "Add foreign key \"feePlan_studentId_fkey\" on \"feePlan\"",
+    "operationClass": "additive",
+    "target": {
+      "id": "postgres",
+      "details": {
+        "schema": "public",
+        "objectType": "foreignKey",
+        "name": "feePlan_studentId_fkey",
+        "table": "feePlan"
+      }
+    },
+    "precheck": [
+      {
+        "description": "ensure FK \"feePlan_studentId_fkey\" does not exist",
+        "sql": "SELECT NOT EXISTS (SELECT 1 AS \"one\" FROM \"pg_constraint\" AS \"c\" INNER JOIN \"pg_namespace\" AS \"n\" ON \"n\".\"oid\" = \"c\".\"connamespace\" WHERE (\"c\".\"conname\" = $1 AND \"n\".\"nspname\" = $2 AND \"c\".\"conrelid\" = to_regclass($3))) AS \"result\"",
+        "params": [
+          "feePlan_studentId_fkey",
+          "public",
+          "\"public\".\"feePlan\""
+        ]
+      }
+    ],
+    "execute": [
+      {
+        "description": "add FK \"feePlan_studentId_fkey\"",
+        "sql": "ALTER TABLE \"public\".\"feePlan\"\nADD CONSTRAINT \"feePlan_studentId_fkey\"\nFOREIGN KEY (\"studentId\")\nREFERENCES \"public\".\"user\" (\"id\")"
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "verify FK \"feePlan_studentId_fkey\" exists",
+        "sql": "SELECT EXISTS (SELECT 1 AS \"one\" FROM \"pg_constraint\" AS \"c\" INNER JOIN \"pg_namespace\" AS \"n\" ON \"n\".\"oid\" = \"c\".\"connamespace\" WHERE (\"c\".\"conname\" = $1 AND \"n\".\"nspname\" = $2 AND \"c\".\"conrelid\" = to_regclass($3))) AS \"result\"",
+        "params": [
+          "feePlan_studentId_fkey",
+          "public",
+          "\"public\".\"feePlan\""
+        ]
+      }
+    ]
+  },
+  {
+    "id": "foreignKey.feePlan.feePlan_batchId_fkey",
+    "label": "Add foreign key \"feePlan_batchId_fkey\" on \"feePlan\"",
+    "operationClass": "additive",
+    "target": {
+      "id": "postgres",
+      "details": {
+        "schema": "public",
+        "objectType": "foreignKey",
+        "name": "feePlan_batchId_fkey",
+        "table": "feePlan"
+      }
+    },
+    "precheck": [
+      {
+        "description": "ensure FK \"feePlan_batchId_fkey\" does not exist",
+        "sql": "SELECT NOT EXISTS (SELECT 1 AS \"one\" FROM \"pg_constraint\" AS \"c\" INNER JOIN \"pg_namespace\" AS \"n\" ON \"n\".\"oid\" = \"c\".\"connamespace\" WHERE (\"c\".\"conname\" = $1 AND \"n\".\"nspname\" = $2 AND \"c\".\"conrelid\" = to_regclass($3))) AS \"result\"",
+        "params": [
+          "feePlan_batchId_fkey",
+          "public",
+          "\"public\".\"feePlan\""
+        ]
+      }
+    ],
+    "execute": [
+      {
+        "description": "add FK \"feePlan_batchId_fkey\"",
+        "sql": "ALTER TABLE \"public\".\"feePlan\"\nADD CONSTRAINT \"feePlan_batchId_fkey\"\nFOREIGN KEY (\"batchId\")\nREFERENCES \"public\".\"batch\" (\"id\")"
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "verify FK \"feePlan_batchId_fkey\" exists",
+        "sql": "SELECT EXISTS (SELECT 1 AS \"one\" FROM \"pg_constraint\" AS \"c\" INNER JOIN \"pg_namespace\" AS \"n\" ON \"n\".\"oid\" = \"c\".\"connamespace\" WHERE (\"c\".\"conname\" = $1 AND \"n\".\"nspname\" = $2 AND \"c\".\"conrelid\" = to_regclass($3))) AS \"result\"",
+        "params": [
+          "feePlan_batchId_fkey",
+          "public",
+          "\"public\".\"feePlan\""
+        ]
+      }
+    ]
+  },
+  {
+    "id": "foreignKey.schedule.schedule_batchId_fkey",
+    "label": "Add foreign key \"schedule_batchId_fkey\" on \"schedule\"",
+    "operationClass": "additive",
+    "target": {
+      "id": "postgres",
+      "details": {
+        "schema": "public",
+        "objectType": "foreignKey",
+        "name": "schedule_batchId_fkey",
+        "table": "schedule"
+      }
+    },
+    "precheck": [
+      {
+        "description": "ensure FK \"schedule_batchId_fkey\" does not exist",
+        "sql": "SELECT NOT EXISTS (SELECT 1 AS \"one\" FROM \"pg_constraint\" AS \"c\" INNER JOIN \"pg_namespace\" AS \"n\" ON \"n\".\"oid\" = \"c\".\"connamespace\" WHERE (\"c\".\"conname\" = $1 AND \"n\".\"nspname\" = $2 AND \"c\".\"conrelid\" = to_regclass($3))) AS \"result\"",
+        "params": [
+          "schedule_batchId_fkey",
+          "public",
+          "\"public\".\"schedule\""
+        ]
+      }
+    ],
+    "execute": [
+      {
+        "description": "add FK \"schedule_batchId_fkey\"",
+        "sql": "ALTER TABLE \"public\".\"schedule\"\nADD CONSTRAINT \"schedule_batchId_fkey\"\nFOREIGN KEY (\"batchId\")\nREFERENCES \"public\".\"batch\" (\"id\")"
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "verify FK \"schedule_batchId_fkey\" exists",
+        "sql": "SELECT EXISTS (SELECT 1 AS \"one\" FROM \"pg_constraint\" AS \"c\" INNER JOIN \"pg_namespace\" AS \"n\" ON \"n\".\"oid\" = \"c\".\"connamespace\" WHERE (\"c\".\"conname\" = $1 AND \"n\".\"nspname\" = $2 AND \"c\".\"conrelid\" = to_regclass($3))) AS \"result\"",
+        "params": [
+          "schedule_batchId_fkey",
+          "public",
+          "\"public\".\"schedule\""
+        ]
+      }
+    ]
+  },
+  {
+    "id": "foreignKey.tutorAchievement.tutorAchievement_tutorProfileId_fkey",
+    "label": "Add foreign key \"tutorAchievement_tutorProfileId_fkey\" on \"tutorAchievement\"",
+    "operationClass": "additive",
+    "target": {
+      "id": "postgres",
+      "details": {
+        "schema": "public",
+        "objectType": "foreignKey",
+        "name": "tutorAchievement_tutorProfileId_fkey",
+        "table": "tutorAchievement"
+      }
+    },
+    "precheck": [
+      {
+        "description": "ensure FK \"tutorAchievement_tutorProfileId_fkey\" does not exist",
+        "sql": "SELECT NOT EXISTS (SELECT 1 AS \"one\" FROM \"pg_constraint\" AS \"c\" INNER JOIN \"pg_namespace\" AS \"n\" ON \"n\".\"oid\" = \"c\".\"connamespace\" WHERE (\"c\".\"conname\" = $1 AND \"n\".\"nspname\" = $2 AND \"c\".\"conrelid\" = to_regclass($3))) AS \"result\"",
+        "params": [
+          "tutorAchievement_tutorProfileId_fkey",
+          "public",
+          "\"public\".\"tutorAchievement\""
+        ]
+      }
+    ],
+    "execute": [
+      {
+        "description": "add FK \"tutorAchievement_tutorProfileId_fkey\"",
+        "sql": "ALTER TABLE \"public\".\"tutorAchievement\"\nADD CONSTRAINT \"tutorAchievement_tutorProfileId_fkey\"\nFOREIGN KEY (\"tutorProfileId\")\nREFERENCES \"public\".\"tutorProfile\" (\"id\")"
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "verify FK \"tutorAchievement_tutorProfileId_fkey\" exists",
+        "sql": "SELECT EXISTS (SELECT 1 AS \"one\" FROM \"pg_constraint\" AS \"c\" INNER JOIN \"pg_namespace\" AS \"n\" ON \"n\".\"oid\" = \"c\".\"connamespace\" WHERE (\"c\".\"conname\" = $1 AND \"n\".\"nspname\" = $2 AND \"c\".\"conrelid\" = to_regclass($3))) AS \"result\"",
+        "params": [
+          "tutorAchievement_tutorProfileId_fkey",
+          "public",
+          "\"public\".\"tutorAchievement\""
+        ]
+      }
+    ]
+  },
+  {
+    "id": "foreignKey.tutorAchievementVerificationAudit.tutorAchievementVerificationAudit_achievementId_fkey",
+    "label": "Add foreign key \"tutorAchievementVerificationAudit_achievementId_fkey\" on \"tutorAchievementVerificationAudit\"",
+    "operationClass": "additive",
+    "target": {
+      "id": "postgres",
+      "details": {
+        "schema": "public",
+        "objectType": "foreignKey",
+        "name": "tutorAchievementVerificationAudit_achievementId_fkey",
+        "table": "tutorAchievementVerificationAudit"
+      }
+    },
+    "precheck": [
+      {
+        "description": "ensure FK \"tutorAchievementVerificationAudit_achievementId_fkey\" does not exist",
+        "sql": "SELECT NOT EXISTS (SELECT 1 AS \"one\" FROM \"pg_constraint\" AS \"c\" INNER JOIN \"pg_namespace\" AS \"n\" ON \"n\".\"oid\" = \"c\".\"connamespace\" WHERE (\"c\".\"conname\" = $1 AND \"n\".\"nspname\" = $2 AND \"c\".\"conrelid\" = to_regclass($3))) AS \"result\"",
+        "params": [
+          "tutorAchievementVerificationAudit_achievementId_fkey",
+          "public",
+          "\"public\".\"tutorAchievementVerificationAudit\""
+        ]
+      }
+    ],
+    "execute": [
+      {
+        "description": "add FK \"tutorAchievementVerificationAudit_achievementId_fkey\"",
+        "sql": "ALTER TABLE \"public\".\"tutorAchievementVerificationAudit\"\nADD CONSTRAINT \"tutorAchievementVerificationAudit_achievementId_fkey\"\nFOREIGN KEY (\"achievementId\")\nREFERENCES \"public\".\"tutorAchievement\" (\"id\")"
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "verify FK \"tutorAchievementVerificationAudit_achievementId_fkey\" exists",
+        "sql": "SELECT EXISTS (SELECT 1 AS \"one\" FROM \"pg_constraint\" AS \"c\" INNER JOIN \"pg_namespace\" AS \"n\" ON \"n\".\"oid\" = \"c\".\"connamespace\" WHERE (\"c\".\"conname\" = $1 AND \"n\".\"nspname\" = $2 AND \"c\".\"conrelid\" = to_regclass($3))) AS \"result\"",
+        "params": [
+          "tutorAchievementVerificationAudit_achievementId_fkey",
+          "public",
+          "\"public\".\"tutorAchievementVerificationAudit\""
+        ]
+      }
+    ]
+  },
+  {
+    "id": "foreignKey.tutorAchievementVerificationAudit.tutorAchievementVerificationAudit_reviewerId_fkey",
+    "label": "Add foreign key \"tutorAchievementVerificationAudit_reviewerId_fkey\" on \"tutorAchievementVerificationAudit\"",
+    "operationClass": "additive",
+    "target": {
+      "id": "postgres",
+      "details": {
+        "schema": "public",
+        "objectType": "foreignKey",
+        "name": "tutorAchievementVerificationAudit_reviewerId_fkey",
+        "table": "tutorAchievementVerificationAudit"
+      }
+    },
+    "precheck": [
+      {
+        "description": "ensure FK \"tutorAchievementVerificationAudit_reviewerId_fkey\" does not exist",
+        "sql": "SELECT NOT EXISTS (SELECT 1 AS \"one\" FROM \"pg_constraint\" AS \"c\" INNER JOIN \"pg_namespace\" AS \"n\" ON \"n\".\"oid\" = \"c\".\"connamespace\" WHERE (\"c\".\"conname\" = $1 AND \"n\".\"nspname\" = $2 AND \"c\".\"conrelid\" = to_regclass($3))) AS \"result\"",
+        "params": [
+          "tutorAchievementVerificationAudit_reviewerId_fkey",
+          "public",
+          "\"public\".\"tutorAchievementVerificationAudit\""
+        ]
+      }
+    ],
+    "execute": [
+      {
+        "description": "add FK \"tutorAchievementVerificationAudit_reviewerId_fkey\"",
+        "sql": "ALTER TABLE \"public\".\"tutorAchievementVerificationAudit\"\nADD CONSTRAINT \"tutorAchievementVerificationAudit_reviewerId_fkey\"\nFOREIGN KEY (\"reviewerId\")\nREFERENCES \"public\".\"user\" (\"id\")"
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "verify FK \"tutorAchievementVerificationAudit_reviewerId_fkey\" exists",
+        "sql": "SELECT EXISTS (SELECT 1 AS \"one\" FROM \"pg_constraint\" AS \"c\" INNER JOIN \"pg_namespace\" AS \"n\" ON \"n\".\"oid\" = \"c\".\"connamespace\" WHERE (\"c\".\"conname\" = $1 AND \"n\".\"nspname\" = $2 AND \"c\".\"conrelid\" = to_regclass($3))) AS \"result\"",
+        "params": [
+          "tutorAchievementVerificationAudit_reviewerId_fkey",
+          "public",
+          "\"public\".\"tutorAchievementVerificationAudit\""
+        ]
+      }
+    ]
+  },
+  {
+    "id": "foreignKey.tutorStudent.tutorStudent_tutorId_fkey",
+    "label": "Add foreign key \"tutorStudent_tutorId_fkey\" on \"tutorStudent\"",
+    "operationClass": "additive",
+    "target": {
+      "id": "postgres",
+      "details": {
+        "schema": "public",
+        "objectType": "foreignKey",
+        "name": "tutorStudent_tutorId_fkey",
+        "table": "tutorStudent"
+      }
+    },
+    "precheck": [
+      {
+        "description": "ensure FK \"tutorStudent_tutorId_fkey\" does not exist",
+        "sql": "SELECT NOT EXISTS (SELECT 1 AS \"one\" FROM \"pg_constraint\" AS \"c\" INNER JOIN \"pg_namespace\" AS \"n\" ON \"n\".\"oid\" = \"c\".\"connamespace\" WHERE (\"c\".\"conname\" = $1 AND \"n\".\"nspname\" = $2 AND \"c\".\"conrelid\" = to_regclass($3))) AS \"result\"",
+        "params": [
+          "tutorStudent_tutorId_fkey",
+          "public",
+          "\"public\".\"tutorStudent\""
+        ]
+      }
+    ],
+    "execute": [
+      {
+        "description": "add FK \"tutorStudent_tutorId_fkey\"",
+        "sql": "ALTER TABLE \"public\".\"tutorStudent\"\nADD CONSTRAINT \"tutorStudent_tutorId_fkey\"\nFOREIGN KEY (\"tutorId\")\nREFERENCES \"public\".\"user\" (\"id\")"
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "verify FK \"tutorStudent_tutorId_fkey\" exists",
+        "sql": "SELECT EXISTS (SELECT 1 AS \"one\" FROM \"pg_constraint\" AS \"c\" INNER JOIN \"pg_namespace\" AS \"n\" ON \"n\".\"oid\" = \"c\".\"connamespace\" WHERE (\"c\".\"conname\" = $1 AND \"n\".\"nspname\" = $2 AND \"c\".\"conrelid\" = to_regclass($3))) AS \"result\"",
+        "params": [
+          "tutorStudent_tutorId_fkey",
+          "public",
+          "\"public\".\"tutorStudent\""
+        ]
+      }
+    ]
+  },
+  {
+    "id": "foreignKey.tutorStudent.tutorStudent_studentId_fkey",
+    "label": "Add foreign key \"tutorStudent_studentId_fkey\" on \"tutorStudent\"",
+    "operationClass": "additive",
+    "target": {
+      "id": "postgres",
+      "details": {
+        "schema": "public",
+        "objectType": "foreignKey",
+        "name": "tutorStudent_studentId_fkey",
+        "table": "tutorStudent"
+      }
+    },
+    "precheck": [
+      {
+        "description": "ensure FK \"tutorStudent_studentId_fkey\" does not exist",
+        "sql": "SELECT NOT EXISTS (SELECT 1 AS \"one\" FROM \"pg_constraint\" AS \"c\" INNER JOIN \"pg_namespace\" AS \"n\" ON \"n\".\"oid\" = \"c\".\"connamespace\" WHERE (\"c\".\"conname\" = $1 AND \"n\".\"nspname\" = $2 AND \"c\".\"conrelid\" = to_regclass($3))) AS \"result\"",
+        "params": [
+          "tutorStudent_studentId_fkey",
+          "public",
+          "\"public\".\"tutorStudent\""
+        ]
+      }
+    ],
+    "execute": [
+      {
+        "description": "add FK \"tutorStudent_studentId_fkey\"",
+        "sql": "ALTER TABLE \"public\".\"tutorStudent\"\nADD CONSTRAINT \"tutorStudent_studentId_fkey\"\nFOREIGN KEY (\"studentId\")\nREFERENCES \"public\".\"user\" (\"id\")"
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "verify FK \"tutorStudent_studentId_fkey\" exists",
+        "sql": "SELECT EXISTS (SELECT 1 AS \"one\" FROM \"pg_constraint\" AS \"c\" INNER JOIN \"pg_namespace\" AS \"n\" ON \"n\".\"oid\" = \"c\".\"connamespace\" WHERE (\"c\".\"conname\" = $1 AND \"n\".\"nspname\" = $2 AND \"c\".\"conrelid\" = to_regclass($3))) AS \"result\"",
+        "params": [
+          "tutorStudent_studentId_fkey",
+          "public",
+          "\"public\".\"tutorStudent\""
+        ]
+      }
+    ]
+  }
+]

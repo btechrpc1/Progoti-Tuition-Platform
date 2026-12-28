@@ -39,3 +39,56 @@ yarn-error.log*
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+
+# Local backups and database dumps
+/backups/
+/.organization-backups/
+*.dump
+
+# Historical source and schema backups (keep locally, do not commit)
+/src/**/*.bak
+/src/**/*.backup*
+/src/**/*.pre-*
+/src/**/*.before-*
+/prisma/*.bak
+/prisma/*.backup*
+/prisma/*.pre-*
+/prisma/*.before-*
+/prisma/schema.prisma.before-*
+/migrations/snapshots/**/contract.d.ts.backup
+
+# Timestamped backup files
+/src/**/*.bak-*
+/prisma/*.bak-*
+
+# Named historical backup files
+/src/**/*-backup
+/src/**/*-backup-*
+/src/**/*-backup.*
+/src/**/*-status-backup
+/src/**/*step*-backup
+
+# Locally generated Prisma AI skill bundles
+/.agents/
+/.claude/
+/.cursor/
+/.devin/
+
+# Generated contract validation output
+/.organization-contract-validation/
+/prisma/generated/
+
+# Temporary local compile tests
+/.refund-compile-test.ts
+/.refund-contract-rc11-test.d.ts
+
+# Accidental empty root files
+/next
+/tuition-platform@0.1.0
+
+# Historical Prisma contract backups
+/prisma/contract-source-backup-*/
+/prisma/contract-artifacts-backup-*/
+
+# Legacy Prisma schema (current source of truth is contract.prisma)
+/prisma/schema.prisma

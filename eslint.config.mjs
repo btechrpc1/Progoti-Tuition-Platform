@@ -12,6 +12,25 @@ const eslintConfig = defineConfig([
     "out/**",
     "build/**",
     "next-env.d.ts",
+    "backups/**", // Archived historical backups
+    ".agents/**",
+    ".claude/**",
+    ".cursor/**",
+    ".devin/**",
+    ".organization-backups/**",
+    ".organization-contract-validation/**",
+    ".refund-contract-rc11-test.d.ts",
+
+    // Prisma-generated contracts and immutable migration snapshots.
+    "prisma/contract.d.ts",
+    "prisma/generated/**",
+    "prisma/contract-artifacts-backup-*/**",
+    "migrations/snapshots/**",
+
+    // Historical source backups; lint the active source files instead.
+    "**/*.bak",
+    "**/*.backup*",
+    "**/*.pre-*",
   ]),
 ]);
 
